@@ -1,5 +1,5 @@
 {
- "version": "3.7",
+ "version": "3.8",
  "actualizado": "2026-11-27",
  "nota": "Hallazgos = insights CURADOS sobre la evidencia. Cada uno enlaza la evidencia que lo respalda y declara su confianza y sus caveats. Un hallazgo NO es un hecho crudo (eso está en evidencia/): es una interpretación verificable. Regla de rigor: no citar un hallazgo sin su ventana_temporal y sus caveats. El campo no_implica marca explícitamente lo que el hallazgo NO permite concluir.",
  "esquema": {
@@ -387,7 +387,7 @@
   {
    "id": "h-2026-09-el-alza-tambien-es-femenina",
    "tipo": "brecha",
-   "enunciado": "La desocupación sube en los dos sexos y las dos alzas exceden el muestreo: mujeres 10,68 % (+1,89 pp) y hombres 9,42 % (+1,24 pp). En nivel de empleo, en cambio, la caída es masculina: los hombres pierden 43.355 ocupados y las mujeres ganan 7.942. Y la participación va en direcciones opuestas: la femenina sube a 53,77 % (+0,76 pp), máximo de la serie ASO como estimador puntual, mientras la masculina CAE a 70,89 % (−0,23 pp). Las mujeres entran a la fuerza de trabajo más rápido de lo que esta las absorbe; entre los hombres la fuerza de trabajo creció +31.262 cuando la sola demografía habría dado +50.508, así que la participación a la baja restó unas 19 mil personas al denominador de su tasa.",
+   "enunciado": "La desocupación sube en los dos sexos y las dos alzas exceden el muestreo: mujeres 10,68 % (+1,89 pp) y hombres 9,42 % (+1,24 pp). En nivel de empleo, en cambio, la caída es masculina: los hombres pierden 43.355 ocupados y las mujeres ganan 7.942. Y la participación va en direcciones opuestas: la femenina sube a 53,77 % (+0,76 pp), máximo de la serie ASO como estimador puntual, mientras la masculina cae a 70,89 % (−0,23 pp) — ninguna de las dos variaciones se distingue de cero. La que sí lo hace es la tasa de OCUPACIÓN masculina: −1,10 pp con intervalo [−2,04; −0,16], la única de las cuatro variaciones de participación y ocupación por sexo que supera su propio muestreo, y más exigente que la nacional (−0,70 pp), que no lo supera. La proporción de hombres en edad de trabajar con empleo bajó más de lo que explica el azar de la muestra.",
    "cifras": {
     "td_mujeres": 10.68,
     "delta_pp_mujeres": 1.89,
@@ -409,7 +409,31 @@
     "delta_pp_tp_hombres": -0.23,
     "delta_ft_mujeres": 103517,
     "delta_ft_hombres": 31262,
-    "ft_hombres_si_solo_demografia": 50508
+    "ft_hombres_si_solo_demografia": 50508,
+    "ic95_variacion_tp_mujeres": [
+     -0.23,
+     1.75
+    ],
+    "tp_mujeres_distinto_de_cero": false,
+    "ic95_variacion_tp_hombres": [
+     -1.11,
+     0.65
+    ],
+    "tp_hombres_distinto_de_cero": false,
+    "to_mujeres": 48.03,
+    "delta_pp_to_mujeres": -0.32,
+    "ic95_variacion_to_mujeres": [
+     -1.32,
+     0.68
+    ],
+    "to_mujeres_distinto_de_cero": false,
+    "to_hombres": 64.21,
+    "delta_pp_to_hombres": -1.1,
+    "ic95_variacion_to_hombres": [
+     -2.04,
+     -0.16
+    ],
+    "to_hombres_distinto_de_cero": true
    },
    "evidencia_refs": [
     "evidencia/snapshot.json#/cortes/sexo",
@@ -422,9 +446,10 @@
     "media-movil-trimestral",
     "comparar-exige-el-intervalo-de-la-diferencia",
     "Que la cifra femenina sea mayor en puntos NO establece que haya subido más: eso exigiría el intervalo de la DIFERENCIA entre ambas, que no está publicado. Y no es un patrón nuevo — en la serie ASO la TD femenina ya subió más que la masculina en 2021, 2022 y 2024.",
-    "Que la participación femenina sea el máximo de la serie ASO es el estimador puntual: la evidencia publicada no trae intervalo para la VARIACIÓN de la tasa de participación por corte, solo para la de desocupación. A nivel nacional esa variación (+0,28 pp) tiene intervalo [−0,47; 1,03] y no se distingue de cero, así que un alza de +0,76 pp en un solo sexo no se puede dar por establecida sin su propio intervalo. Lo sólido es la trayectoria: la serie ASO femenina sube seis años consecutivos, de 46,90 % en 2021 a 53,77 % en 2026."
+    "Que la participación femenina sea el máximo de la serie ASO es el estimador puntual: su alza de este año (+0,76 pp) tiene intervalo [−0,23; 1,75] y no se distingue de cero, igual que la nacional (+0,28 pp, [−0,47; 1,03]). Lo sólido es la trayectoria: la serie ASO femenina sube seis años consecutivos, de 46,90 % en 2021 a 53,77 % en 2026.",
+    "Que la caída de la ocupación masculina supere su intervalo y la nacional no, no significa que la nacional sea menor: significa que la del país, al mezclar los dos sexos, queda con un movimiento más chico frente a un error de magnitud parecida. Son dos preguntas distintas, no una más precisa que la otra."
    ],
-   "no_implica": "No implica que el empleo femenino esté bien: implica que su desocupación sube por el lado de la oferta y la masculina por el lado de la destrucción de empleo. Tampoco implica que los hombres que dejaron de participar sean desalentados: salir de la fuerza de trabajo puede ser estudio, cuidado o jubilación, y cuál de ellos no es derivable de esta capa.",
+   "no_implica": "No implica que el empleo femenino esté bien: implica que su desocupación sube por el lado de la oferta y la masculina por el lado de la destrucción de empleo. Tampoco implica que los hombres que dejaron de participar sean desalentados: salir de la fuerza de trabajo puede ser estudio, cuidado o jubilación, y cuál de ellos no es derivable de esta capa. Y que la variación femenina de participación no se distinga de cero no dice que no haya subido: dice que una sola medición no basta para afirmarlo, mientras la trayectoria de seis años sí.",
    "release": "2026-09-aso",
    "vigencia": "vigente",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
