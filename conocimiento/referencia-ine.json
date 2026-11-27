@@ -54,7 +54,41 @@
         "r08": {
           "ine": 8.3,
           "base": 8.94,
-          "nota": "El boletín atribuye 8,3 % a «transporte» entre los principales incrementos. La sección H de CAENES rev. 4 (transporte y almacenamiento) da 8,94 % en esta base: una brecha de 0,64 pp, un orden de magnitud mayor que la de las otras seis ramas del boletín, que calzan dentro de 0,04 pp. La causa no está establecida y no se resuelve agrupando con secciones vecinas. Se deja registrada en vez de ensanchar la tolerancia, que taparía también a las que sí calzan."
+          "nota": "El boletín atribuye 8,3 % a «transporte» entre los principales incrementos. La sección H de CAENES rev. 4 (transporte y almacenamiento) da 8,94 % en esta base: una brecha de 0,64 pp frente a las otras seis ramas del boletín, que calzan dentro de 0,04 pp. Revisado contra los microdatos: no es un problema de esta base.",
+          "revisado_contra_microdatos": {
+            "fecha": "2026-11-27",
+            "descartado": [
+              "Variable equivocada: b14_rev4cl_caenes da 8,94 %, r_p_rev4cl_caenes 10,73 % y b13_rev4cl_caenes es otro universo. Ninguna se acerca a 8,3 %.",
+              "Revisión del año base: la actualización de datos no movió ni una celda de rama de los periodos ya publicados; ASO 2025 vale 599.423 antes y después.",
+              "Otra sección: ninguna de las 21 cae en el rango 7,8-8,8 %.",
+              "Otro trimestre de comparación: contra ASO 2024 daría 16,83 %."
+            ],
+            "universo_y_ponderacion_verificados": {
+              "nota": "Cinco cifras del mismo boletín que NO dependen de la etiqueta del sector calzan con esta base, así que el universo de ocupados y la ponderación son los mismos que usa el INE. La discrepancia no está en cómo se cuenta.",
+              "informales_total": {
+                "ine": 2.7,
+                "base": 2.68
+              },
+              "informales_mujeres": {
+                "ine": 4.1,
+                "base": 4.13
+              },
+              "informales_hombres": {
+                "ine": 1.4,
+                "base": 1.4
+              },
+              "manufactura_total": {
+                "ine": -4.7,
+                "base": -4.72
+              },
+              "manufactura_hombres": {
+                "ine": -7.8,
+                "base": -7.74
+              }
+            },
+            "hipotesis": "Las dos cifras del boletín que no calzan son las dos cuya etiqueta deja fuera un componente del nombre de la sección: «transporte» por H «Transporte y almacenamiento» (8,3 % contra 8,94 %) y «actividades de salud» por Q «Salud humana y asistencia social» (informales: 26,7 % contra 22,04 %). Las que llevan el nombre completo de la sección calzan todas, incluida «industria manufacturera», que solo cambia el número gramatical. Lo más probable es que esas dos cifras correspondan a un agregado de divisiones más chico que la sección.",
+            "no_derivable": "Los microdatos públicos de la ENE traen la rama solo a nivel de SECCIÓN (b13/b14/r_p_rev4cl_caenes). Sin el nivel de división no se puede reproducir un agregado menor que la sección, así que la hipótesis no es verificable desde aquí y la brecha queda abierta, no explicada."
+          }
         }
       },
       "ciso18_niveles": {
