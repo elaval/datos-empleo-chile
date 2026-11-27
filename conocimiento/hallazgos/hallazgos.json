@@ -177,7 +177,7 @@
   {
    "id": "h-2026-09-asalariados-por-cuenta-propia",
    "tipo": "composicion",
-   "enunciado": "El total apenas baja 35 mil, pero por debajo hay un reemplazo: los asalariados caen −141.693 (privados −102.182, públicos −39.511) y el cuenta propia sube +106.913 (+5,7 %). Los independientes crecen +105.315 mientras los empleadores bajan −1.598 y el servicio doméstico −5.454. Es la composición la que se mueve, más que el nivel.",
+   "enunciado": "El empleo total cae 35.413 personas, pero por debajo hay un movimiento cuatro veces mayor: los asalariados caen −141.693 (privados −102.182, públicos −39.511) y el cuenta propia sube +106.913 (+5,7 %). Los independientes crecen +105.315 mientras los empleadores bajan −1.598 y el servicio doméstico −5.454. La composición se mueve mucho más que el nivel, y el nivel también se mueve: esa caída es la cuarta consecutiva a doce meses (ver h-2026-09-cuarto-trimestre-de-caida).",
    "cifras": {
     "asalariados": 6807635,
     "delta_asalariados": -141693,
