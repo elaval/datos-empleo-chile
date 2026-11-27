@@ -799,6 +799,100 @@ def main() -> int:
                       f"residuo máximo {res} persona(s) sobre {len(serie)} trimestres "
                       f"(1 es el redondeo de tres cifras por separado)")
 
+        # --- desagregación por sexo de la misma planilla (hojas `niveles_h` y `niveles_m`)
+        # Las dos hojas tienen la MISMA forma y solo se distinguen por el rótulo de su fila 3,
+        # así que el error que hay que cazar es la transcripción cruzada o desplazada. Tres
+        # controles lo cazan, y ninguno se apoya en el otro.
+        AE_SEXO = {"hombres": 1, "mujeres": 2}
+        campos_sx = [f"{k}_{sx}_{c}" for k in AE_MAG for sx in AE_SEXO
+                     for c in ("sin_ajustar", "ajustada")]
+        faltan_sx = [c for c in campos_sx if any(c not in d for d in serie)]
+        check(not faltan_sx,
+              "ajuste estacional · las tres magnitudes están por sexo en toda la serie",
+              f"{len(campos_sx)} campos × {len(serie)} trimestres"
+              + (f" · faltan {_recorta(faltan_sx)}" if faltan_sx else ""))
+
+        if faltan_sx:
+            print("  (faltan campos por sexo: se omiten los contrastes por sexo)")
+        else:
+            # (1) la identidad dentro de cada sexo: una hoja cruzada la rompe de inmediato.
+            for sx in AE_SEXO:
+                for c, etiq in (("sin_ajustar", "sin ajustar"), ("ajustada", "ajustadas")):
+                    res = max(abs(d[f"ft_{sx}_{c}"] - d[f"o_{sx}_{c}"] - d[f"do_{sx}_{c}"])
+                              for d in serie)
+                    check(res <= 1,
+                          f"ajuste estacional · identidad ft = o + do en {sx}, cifras {etiq}",
+                          f"residuo máximo {res} persona(s) sobre {len(serie)} trimestres")
+
+            # (2) el cierre `total = hombres + mujeres`. En las columnas sin ajustar es
+            # definitorio; en las AJUSTADAS no tenía por qué cumplirse y se cumple exacto, lo
+            # que dice que el INE no desestacionaliza por sexo por separado (ver
+            # `cierre_por_sexo` en el archivo). Si una publicación futura cambiara de método,
+            # se nota aquí y no en una lámina ya publicada.
+            for k, nombre in AE_MAG.items():
+                for c, etiq in (("sin_ajustar", "sin ajustar"), ("ajustada", "ajustadas")):
+                    res = max(abs(d[f"{k}_hombres_{c}"] + d[f"{k}_mujeres_{c}"] - d[f"{k}_{c}"])
+                              for d in serie)
+                    check(res <= 1,
+                          f"ajuste estacional · {nombre} {etiq}: total = hombres + mujeres",
+                          f"residuo máximo {res} persona(s) sobre {len(serie)} trimestres "
+                          f"(1 es el redondeo de tres cifras por separado)")
+
+            # (3) el ancla externa: las seis columnas sin ajustar contra un recómputo desde los
+            # microdatos. La tabla integrada solo trae las ocupadas por sexo, así que la fuerza
+            # de trabajo y las desocupadas por sexo únicamente se pueden verificar así.
+            micro_sx = sorted(MICRO_DIR.glob("ene-*.parquet"))
+            if len(micro_sx) < 12:
+                print(f"  (solo {len(micro_sx)} de 12 archivos de microdatos: se omite el "
+                      "contraste por sexo contra microdatos)")
+            else:
+                partes = []
+                for p in micro_sx:
+                    md = pd.read_parquet(p, columns=["ano_trimestre", "mes_central", "sexo",
+                                                     "activ", "fact_cal"])
+                    md = md[md.activ.isin([1, 2])]
+                    partes.append(md.groupby(["ano_trimestre", "mes_central", "sexo", "activ"],
+                                             observed=True).fact_cal.sum().reset_index())
+                mg = pd.concat(partes)
+                recalc: dict[tuple, dict[str, float]] = {}
+                for r in mg.itertuples():
+                    cel = recalc.setdefault((int(r.ano_trimestre), int(r.mes_central),
+                                             int(r.sexo)), {"o": 0.0, "do": 0.0})
+                    cel["o" if r.activ == 1 else "do"] += float(r.fact_cal)
+                for cel in recalc.values():
+                    cel["ft"] = cel["o"] + cel["do"]
+
+                decl = ae["verificacion"]["por_sexo"]["por_magnitud"]
+                sin_par = [(d["ano_trimestre"], d["mes_central"]) for d in serie
+                           for cod in AE_SEXO.values()
+                           if (d["ano_trimestre"], d["mes_central"], cod) not in recalc]
+                check(not sin_par,
+                      "ajuste estacional · todo trimestre de la serie tiene recómputo de "
+                      "microdatos para los dos sexos",
+                      f"{len(serie)} trimestres × 2 sexos"
+                      + (f" · sin pareja {_recorta(sin_par)}" if sin_par else ""))
+                for sx, cod in AE_SEXO.items():
+                    for k, nombre in AE_MAG.items():
+                        desv = [(abs(d[f"{k}_{sx}_sin_ajustar"]
+                                     - recalc[(d["ano_trimestre"], d["mes_central"], cod)][k]),
+                                 (d["ano_trimestre"], d["mes_central"])) for d in serie
+                                if (d["ano_trimestre"], d["mes_central"], cod) in recalc]
+                        if not desv:
+                            continue
+                        peor = max(x for x, _ in desv)
+                        check(peor <= TOL_PLANILLA,
+                              f"ajuste estacional · {nombre} de {sx} sin ajustar reproduce los "
+                              f"microdatos",
+                              f"{len(desv)} trimestres, peor desvío {peor:.2f} personas")
+                        # Igual que en el total: el desvío que supera una persona está
+                        # declarado trimestre por trimestre, y la tolerancia no lo tapa.
+                        sobre = sorted(f"{a} / mes_central {m}" for x, (a, m) in desv if x >= 1)
+                        declarados = sorted(decl[sx][k]["trimestres_sobre_una_persona"])
+                        check(sobre == declarados,
+                              f"ajuste estacional · {nombre} de {sx}: los desvíos sobre una "
+                              f"persona son los declarados",
+                              f"medidos {_recorta(sobre)} · declarados {_recorta(declarados)}")
+
         ultimo = serie[-1]
         check((ultimo["ano_trimestre"], ultimo["mes_central"]) == (ano, mes),
               "ajuste estacional · la serie llega al release vigente",
