@@ -1,5 +1,5 @@
 {
- "version": "3.6",
+ "version": "3.7",
  "actualizado": "2026-11-27",
  "nota": "Hallazgos = insights CURADOS sobre la evidencia. Cada uno enlaza la evidencia que lo respalda y declara su confianza y sus caveats. Un hallazgo NO es un hecho crudo (eso está en evidencia/): es una interpretación verificable. Regla de rigor: no citar un hallazgo sin su ventana_temporal y sus caveats. El campo no_implica marca explícitamente lo que el hallazgo NO permite concluir.",
  "esquema": {
@@ -175,6 +175,79 @@
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
+   "id": "h-2026-09-el-alza-no-es-de-composicion",
+   "tipo": "identidad",
+   "enunciado": "El alza de la desocupación no viene de un cambio en quién compone la fuerza de trabajo. En las cuatro dimensiones con corte publicado el efecto de composición aporta entre −0,005 y +0,004 pp de los +1,53 pp: más del 99 % del movimiento es alza DENTRO de los grupos, no redistribución entre ellos. Y sube en casi todos: los dos sexos, cinco de los seis tramos de edad, trece de las dieciséis regiones y las dos nacionalidades. En niveles, de los +170.194 desocupados el 52 % corresponde al crecimiento de la población en edad de trabajar, el 27 % al alza de la participación y el 21 % a la caída del empleo; pero esa alza de participación (+0,28 pp) tiene intervalo [−0,47; 1,03] y no se distingue de cero, mientras la de la desocupación (+1,53 pp, [1,00; 2,06]) sí.",
+   "cifras": {
+    "delta_pp_td": 1.53,
+    "ic95_delta_td": [
+     1.0,
+     2.06
+    ],
+    "delta_pp_tp": 0.28,
+    "ic95_delta_tp": [
+     -0.47,
+     1.03
+    ],
+    "efecto_composicion_pp": {
+     "sexo": 0.004,
+     "edad": -0.005,
+     "region": 0.0,
+     "nacionalidad": -0.001
+    },
+    "efecto_intra_pp": {
+     "sexo": 1.525,
+     "edad": 1.533,
+     "region": 1.529,
+     "nacionalidad": 1.53
+    },
+    "grupos_con_alza_de_td": {
+     "sexo": "2 de 2",
+     "edad": "5 de 6",
+     "region": "13 de 16",
+     "nacionalidad": "2 de 2"
+    },
+    "grupos_cuya_alza_excede_su_intervalo": {
+     "sexo": 2,
+     "edad": 3,
+     "region": 4,
+     "nacionalidad": 1
+    },
+    "reparto_del_nivel": {
+     "delta_do": 170194,
+     "por_poblacion_en_edad_de_trabajar": 88727,
+     "por_tasa_de_participacion": 46053,
+     "por_caida_del_empleo": 35413,
+     "formula": "ΔDO = ΔFT − ΔO, con ΔFT = tp₀·ΔPET + pet₁·ΔTP y tp₀ = ft₀/pet₀ = 61,8840 %"
+    },
+    "delta_ft": 134780,
+    "delta_o": -35413
+   },
+   "evidencia_refs": [
+    "evidencia/descomposicion.json#/horizontes/0/tasas/td/dimensiones",
+    "evidencia/snapshot.json#/nacional",
+    "evidencia/precision.json#/nacional/td/variacion",
+    "evidencia/precision.json#/nacional/tp/variacion",
+    "evidencia/series-cortes.json#/cortes"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "descomposicion-de-una-dimension",
+    "composicion-no-es-causa",
+    "identidad-aritmetica-no-causal",
+    "intervalo-cubre-solo-muestreo",
+    "El reparto del nivel (52 / 27 / 21 %) es una derivación de las cifras publicadas, no un bloque de la evidencia: se obtiene de snapshot.json con la fórmula declarada en `cifras`. La suma da 170.193 contra los 170.194 publicados, por redondeo de los deltas.",
+    "Que la desocupación suba en trece de dieciséis regiones es el signo del estimador puntual: solo cuatro de esas alzas exceden su propio intervalo (ver h-2026-09-dispersion-regional). El resultado de composición no depende de eso — es aritmética exacta sobre los pesos—, pero el recuento de grupos con alza sí.",
+    "Los seis tramos de edad y las dieciséis regiones no son particiones de la misma tabla: cada dimensión se descompone por separado y sus efectos no se suman entre sí."
+   ],
+   "no_implica": "No implica una causa del alza, ni que la fuerza de trabajo no haya crecido: creció +134.780 personas. Implica que el movimiento de la tasa no se explica por un cambio en los pesos de los grupos, y que una fuerza de trabajo más grande sube la tasa solo en la medida en que quienes entran no encuentran empleo —si la encontraran, suben numerador y denominador y la tasa baja—. Tampoco implica que la participación no haya subido: implica que su alza de este trimestre no se distingue del muestreo, y que no puede sostener por sí sola el alza de la desocupación, que sí lo hace. Para el reparto por sexo, que va en direcciones opuestas, ver h-2026-09-el-alza-tambien-es-femenina.",
+   "release": "2026-09-aso",
+   "vigencia": "vigente",
+   "ventana_temporal": "ASO 2026 vs ASO 2025"
+  },
+  {
    "id": "h-2026-09-asalariados-por-cuenta-propia",
    "tipo": "composicion",
    "enunciado": "El empleo total cae 35.413 personas, pero por debajo hay un movimiento cuatro veces mayor: los asalariados caen −141.693 (privados −102.182, públicos −39.511) y el cuenta propia sube +106.913 (+5,7 %). Los independientes crecen +105.315 mientras los empleadores bajan −1.598 y el servicio doméstico −5.454. La composición se mueve mucho más que el nivel, y el nivel también se mueve: esa caída es la cuarta consecutiva a doce meses (ver h-2026-09-cuarto-trimestre-de-caida).",
@@ -314,7 +387,7 @@
   {
    "id": "h-2026-09-el-alza-tambien-es-femenina",
    "tipo": "brecha",
-   "enunciado": "La desocupación sube en los dos sexos y las dos alzas exceden el muestreo: mujeres 10,68 % (+1,89 pp) y hombres 9,42 % (+1,24 pp). En nivel de empleo, en cambio, la caída es masculina: los hombres pierden 43.355 ocupados y las mujeres ganan 7.942. Las mujeres no pierden empleo: entran a la fuerza de trabajo más rápido de lo que esta las absorbe, con su participación en 53,77 %, máximo de la serie ASO.",
+   "enunciado": "La desocupación sube en los dos sexos y las dos alzas exceden el muestreo: mujeres 10,68 % (+1,89 pp) y hombres 9,42 % (+1,24 pp). En nivel de empleo, en cambio, la caída es masculina: los hombres pierden 43.355 ocupados y las mujeres ganan 7.942. Y la participación va en direcciones opuestas: la femenina sube a 53,77 % (+0,76 pp), máximo de la serie ASO como estimador puntual, mientras la masculina CAE a 70,89 % (−0,23 pp). Las mujeres entran a la fuerza de trabajo más rápido de lo que esta las absorbe; entre los hombres la fuerza de trabajo creció +31.262 cuando la sola demografía habría dado +50.508, así que la participación a la baja restó unas 19 mil personas al denominador de su tasa.",
    "cifras": {
     "td_mujeres": 10.68,
     "delta_pp_mujeres": 1.89,
@@ -331,7 +404,12 @@
     "delta_o_mujeres": 7942,
     "delta_o_hombres": -43355,
     "tp_mujeres": 53.77,
-    "tp_hombres": 70.89
+    "tp_hombres": 70.89,
+    "delta_pp_tp_mujeres": 0.76,
+    "delta_pp_tp_hombres": -0.23,
+    "delta_ft_mujeres": 103517,
+    "delta_ft_hombres": 31262,
+    "ft_hombres_si_solo_demografia": 50508
    },
    "evidencia_refs": [
     "evidencia/snapshot.json#/cortes/sexo",
@@ -343,9 +421,10 @@
     "recalibracion-censo-2017",
     "media-movil-trimestral",
     "comparar-exige-el-intervalo-de-la-diferencia",
-    "Que la cifra femenina sea mayor en puntos NO establece que haya subido más: eso exigiría el intervalo de la DIFERENCIA entre ambas, que no está publicado. Y no es un patrón nuevo — en la serie ASO la TD femenina ya subió más que la masculina en 2021, 2022 y 2024."
+    "Que la cifra femenina sea mayor en puntos NO establece que haya subido más: eso exigiría el intervalo de la DIFERENCIA entre ambas, que no está publicado. Y no es un patrón nuevo — en la serie ASO la TD femenina ya subió más que la masculina en 2021, 2022 y 2024.",
+    "Que la participación femenina sea el máximo de la serie ASO es el estimador puntual: la evidencia publicada no trae intervalo para la VARIACIÓN de la tasa de participación por corte, solo para la de desocupación. A nivel nacional esa variación (+0,28 pp) tiene intervalo [−0,47; 1,03] y no se distingue de cero, así que un alza de +0,76 pp en un solo sexo no se puede dar por establecida sin su propio intervalo. Lo sólido es la trayectoria: la serie ASO femenina sube seis años consecutivos, de 46,90 % en 2021 a 53,77 % en 2026."
    ],
-   "no_implica": "No implica que el empleo femenino esté bien: implica que su desocupación sube por el lado de la oferta y la masculina por el lado de la destrucción de empleo.",
+   "no_implica": "No implica que el empleo femenino esté bien: implica que su desocupación sube por el lado de la oferta y la masculina por el lado de la destrucción de empleo. Tampoco implica que los hombres que dejaron de participar sean desalentados: salir de la fuerza de trabajo puede ser estudio, cuidado o jubilación, y cuál de ellos no es derivable de esta capa.",
    "release": "2026-09-aso",
    "vigencia": "vigente",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
