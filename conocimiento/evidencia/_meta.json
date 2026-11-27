@@ -1,17 +1,17 @@
 {
-  "release": "2026-08-jas",
-  "generado": "2026-11-02",
+  "release": "2026-09-aso",
+  "generado": "2026-11-27",
   "generador": "scripts/generar_conocimiento.py",
   "fuentes": {
     "nacional": "data/processed/agregados/integrado/ene_trimestre_totales.parquet",
-    "cortes": "data/processed/microdatos/ene-08-jas.parquet"
+    "cortes": "data/processed/microdatos/ene-09-aso.parquet"
   },
   "cobertura_nacional": {
     "desde": "2010-02",
-    "hasta": "2026-08",
-    "periodos": 199
+    "hasta": "2026-09",
+    "periodos": 200
   },
-  "cortes_mes_central": 8,
+  "cortes_mes_central": 9,
   "cortes_anos": [
     2010,
     2011,

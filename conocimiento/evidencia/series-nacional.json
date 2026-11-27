@@ -1,5 +1,5 @@
 {
-  "release": "2026-08-jas",
+  "release": "2026-09-aso",
   "serie": [
     {
       "ano": 2010,
@@ -27769,6 +27769,152 @@
         "parcial_involuntario": 663374.0,
         "parcial_voluntario": 1289892.0,
         "o_declaran_horas": 9250709.0
+      }
+    },
+    {
+      "ano": 2026,
+      "mes_central": 9,
+      "trimestre": "ASO",
+      "pet": 16710681.0,
+      "ft": 10387288.0,
+      "o": 9350997.0,
+      "do": 1036291.0,
+      "td": 9.98,
+      "tp": 62.16,
+      "to": 55.96,
+      "composicion_ocupados": {
+        "empleador": 286512.0,
+        "cuenta_propia": 1988704.0,
+        "asalariado_sector_privado": 5628001.0,
+        "asalariado_sector_publico": 1179634.0,
+        "servicio_domestico": 209974.0,
+        "familiar_no_remunerado": 58173.0
+      },
+      "ciso18": {
+        "empleador": 286512.0,
+        "cuenta_propia": 1681777.0,
+        "contratista_dependiente": 778825.0,
+        "asalariado_sector_privado": 5287827.0,
+        "asalariado_sector_publico": 1074898.0,
+        "servicio_domestico": 182984.0,
+        "familiar_no_remunerado": 58173.0
+      },
+      "informalidad": {
+        "o_formal": 6825767.0,
+        "o_informal": 2525229.0,
+        "toi": 27.0
+      },
+      "sexo_ocupados": {
+        "hombres": 5256772.0,
+        "mujeres": 4094225.0
+      },
+      "composicion_desocupados": {
+        "cesantes": 942117.0,
+        "busca_trabajo_primera_vez": 94174.0
+      },
+      "rama_actividad": {
+        "r01": 501735.0,
+        "r02": 301030.0,
+        "r03": 858460.0,
+        "r04": 46362.0,
+        "r05": 73542.0,
+        "r06": 732622.0,
+        "r07": 1732290.0,
+        "r08": 653033.0,
+        "r09": 443727.0,
+        "r10": 191234.0,
+        "r11": 179540.0,
+        "r12": 111612.0,
+        "r13": 360020.0,
+        "r14": 313591.0,
+        "r15": 539180.0,
+        "r16": 857021.0,
+        "r17": 739280.0,
+        "r18": 117264.0,
+        "r19": 307959.0,
+        "r20": 257210.0,
+        "r21": 3344.0
+      },
+      "vinculo_contractual": {
+        "dependientes": 7017608.0,
+        "con_contrato_escrito": 6173356.0,
+        "sin_contrato_escrito": 827993.0,
+        "plazo_indefinido": 5313801.0,
+        "plazo_definido": 1665757.0,
+        "plazo_definido_por_tipo": {
+          "temporada": 223069.0,
+          "obra_o_proyecto": 575102.0,
+          "menos_de_3_meses": 340668.0,
+          "renovable_anual": 433481.0,
+          "reemplazo": 89501.0
+        },
+        "via_de_contratacion": {
+          "directo_con_la_empresa": 5722518.0,
+          "contratista_o_subcontratista": 733203.0,
+          "empresa_de_servicios_temporales": 307429.0,
+          "enganchador_agricola": 32724.0
+        }
+      },
+      "educacion": {
+        "sin_basica_completa": 424653.0,
+        "basica_completa": 1142993.0,
+        "media_completa": 3735156.0,
+        "superior_completa": 4040287.0
+      },
+      "educacion_superior": {
+        "cft": 242809.0,
+        "instituto_profesional": 1028524.0,
+        "universitaria": 2768954.0
+      },
+      "desajuste_educativo": {
+        "sup_en_puesto_alta_calificacion": 2733624.0,
+        "sup_en_puesto_no_alta_calificacion": 1306663.0,
+        "puestos_alta_calificacion_total": 3282450.0
+      },
+      "ocupacion_ciuo08": {
+        "g1_directivos_gerentes": 418001.0,
+        "g2_profesionales_cientificos": 1680147.0,
+        "g3_tecnicos_nivel_medio": 1184302.0,
+        "g4_apoyo_administrativo": 441611.0,
+        "g5_servicios_y_comercio": 1981279.0,
+        "g6_agropecuarios_pesqueros": 203822.0,
+        "g7_artesanos_operarios": 1142641.0,
+        "g8_operadores_maquinas": 758783.0,
+        "g9_ocupaciones_elementales": 1502735.0,
+        "g10_no_identificado": 30639.0,
+        "sin_clasificacion": 7036.0
+      },
+      "subutilizacion": {
+        "tasas": {
+          "su1": 10.23,
+          "su2": 16.78,
+          "su3": 17.56,
+          "su4": 23.57,
+          "tpl": 18.08
+        },
+        "componentes": {
+          "desocupados": 1036291.0,
+          "iniciadores_disponibles": 29539.0,
+          "parcial_involuntario": 681651.0,
+          "fuerza_trabajo_potencial": 925429.0,
+          "ocupados_que_buscaron_empleo": 817695.0,
+          "fuerza_trabajo": 10387288.0,
+          "fuerza_trabajo_ampliada": 11342256.0
+        }
+      },
+      "jornada": {
+        "tramos": {
+          "h_1_30": 2007446.0,
+          "h_31_39": 403337.0,
+          "h_40": 1487489.0,
+          "h_41_44": 3761653.0,
+          "h_45": 438710.0,
+          "h_46_mas": 1223516.0
+        },
+        "promedio_horas_habituales": 38.56,
+        "parcial_involuntario": 681651.0,
+        "parcial_voluntario": 1293297.0,
+        "o_declaran_horas": 9322152.0
       }
     }
   ]

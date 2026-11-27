@@ -1,6 +1,6 @@
 {
-  "release": "2026-08-jas",
-  "mes_central": 8,
+  "release": "2026-09-aso",
+  "mes_central": 9,
   "nota": "Separa cuánto del movimiento de una tasa nacional viene de que cambió la composición de la población y cuánto de que cambió la situación dentro de cada grupo. Es aritmética exacta sobre los cortes publicados: composición + intra = variación total, con residuo 0. No establece causas.",
   "metodo": "Descomposición simétrica (shift-share): el aporte de composición de cada grupo es Δpeso × (tasa promedio del grupo − tasa promedio nacional), y el aporte intra-grupo es peso promedio × Δtasa del grupo. La suma sobre los grupos reproduce exactamente la variación de la tasa nacional. El aporte de composición va CENTRADO en la tasa nacional: sin centrar, el signo de cada grupo lo dicta el nivel de su tasa y no su posición respecto del país, y el número por grupo se lee al revés (los pesos suman 1 en los dos años, así que Σ Δpeso = 0 y centrar no altera el total).",
   "advertencias": [
@@ -19,279 +19,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 8.53,
-              "tasa_hasta": 9.8,
-              "delta_pp": 1.27,
-              "efecto_composicion_pp": 0.005,
-              "efecto_intra_pp": 1.268,
-              "residuo_pp": 0.0,
+              "tasa_desde": 8.45,
+              "tasa_hasta": 9.98,
+              "delta_pp": 1.53,
+              "efecto_composicion_pp": 0.004,
+              "efecto_intra_pp": 1.525,
+              "residuo_pp": -0.0,
               "grupos": [
                 {
-                  "clave": "Hombre",
-                  "peso_desde_pct": 56.51,
-                  "peso_hasta_pct": 56.02,
-                  "tasa_desde": 8.09,
-                  "tasa_hasta": 9.28,
+                  "clave": "Mujer",
+                  "peso_desde_pct": 43.7,
+                  "peso_hasta_pct": 44.13,
+                  "tasa_desde": 8.79,
+                  "tasa_hasta": 10.68,
                   "aporte_composicion_pp": 0.002,
-                  "aporte_intra_pp": 0.669
+                  "aporte_intra_pp": 0.828
                 },
                 {
-                  "clave": "Mujer",
-                  "peso_desde_pct": 43.49,
-                  "peso_hasta_pct": 43.98,
-                  "tasa_desde": 9.09,
-                  "tasa_hasta": 10.46,
-                  "aporte_composicion_pp": 0.003,
-                  "aporte_intra_pp": 0.599
+                  "clave": "Hombre",
+                  "peso_desde_pct": 56.3,
+                  "peso_hasta_pct": 55.87,
+                  "tasa_desde": 8.18,
+                  "tasa_hasta": 9.42,
+                  "aporte_composicion_pp": 0.002,
+                  "aporte_intra_pp": 0.696
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 8.53,
-              "tasa_hasta": 9.8,
-              "delta_pp": 1.27,
-              "efecto_composicion_pp": -0.035,
-              "efecto_intra_pp": 1.309,
-              "residuo_pp": 0.0,
+              "tasa_desde": 8.45,
+              "tasa_hasta": 9.98,
+              "delta_pp": 1.53,
+              "efecto_composicion_pp": -0.005,
+              "efecto_intra_pp": 1.533,
+              "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "25-34",
-                  "peso_desde_pct": 25.24,
-                  "peso_hasta_pct": 24.56,
-                  "tasa_desde": 9.85,
-                  "tasa_hasta": 12.47,
+                  "peso_desde_pct": 25.11,
+                  "peso_hasta_pct": 24.39,
+                  "tasa_desde": 9.71,
+                  "tasa_hasta": 12.32,
                   "aporte_composicion_pp": -0.013,
-                  "aporte_intra_pp": 0.653
+                  "aporte_intra_pp": 0.646
                 },
                 {
                   "clave": "15-24",
-                  "peso_desde_pct": 7.11,
-                  "peso_hasta_pct": 7.06,
-                  "tasa_desde": 19.68,
-                  "tasa_hasta": 24.39,
-                  "aporte_composicion_pp": -0.006,
-                  "aporte_intra_pp": 0.334
-                },
-                {
-                  "clave": "35-44",
-                  "peso_desde_pct": 25.55,
-                  "peso_hasta_pct": 25.92,
-                  "tasa_desde": 6.9,
-                  "tasa_hasta": 7.72,
-                  "aporte_composicion_pp": -0.007,
-                  "aporte_intra_pp": 0.211
+                  "peso_desde_pct": 6.91,
+                  "peso_hasta_pct": 7.05,
+                  "tasa_desde": 20.41,
+                  "tasa_hasta": 25.38,
+                  "aporte_composicion_pp": 0.019,
+                  "aporte_intra_pp": 0.347
                 },
                 {
                   "clave": "45-54",
-                  "peso_desde_pct": 20.61,
-                  "peso_hasta_pct": 20.7,
-                  "tasa_desde": 7.3,
-                  "tasa_hasta": 7.88,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 0.119
+                  "peso_desde_pct": 20.75,
+                  "peso_hasta_pct": 20.75,
+                  "tasa_desde": 6.72,
+                  "tasa_hasta": 7.95,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": 0.255
                 },
                 {
-                  "clave": "65 y más",
-                  "peso_desde_pct": 6.19,
-                  "peso_hasta_pct": 6.29,
-                  "tasa_desde": 5.58,
-                  "tasa_hasta": 4.85,
-                  "aporte_composicion_pp": -0.004,
-                  "aporte_intra_pp": -0.045
+                  "clave": "35-44",
+                  "peso_desde_pct": 25.53,
+                  "peso_hasta_pct": 25.86,
+                  "tasa_desde": 7.16,
+                  "tasa_hasta": 7.98,
+                  "aporte_composicion_pp": -0.005,
+                  "aporte_intra_pp": 0.211
                 },
                 {
                   "clave": "55-64",
-                  "peso_desde_pct": 15.31,
-                  "peso_hasta_pct": 15.47,
-                  "tasa_desde": 6.75,
-                  "tasa_hasta": 6.99,
-                  "aporte_composicion_pp": -0.004,
-                  "aporte_intra_pp": 0.037
+                  "peso_desde_pct": 15.36,
+                  "peso_hasta_pct": 15.6,
+                  "tasa_desde": 6.66,
+                  "tasa_hasta": 7.33,
+                  "aporte_composicion_pp": -0.005,
+                  "aporte_intra_pp": 0.105
+                },
+                {
+                  "clave": "65 y más",
+                  "peso_desde_pct": 6.34,
+                  "peso_hasta_pct": 6.34,
+                  "tasa_desde": 5.58,
+                  "tasa_hasta": 5.11,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": -0.03
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 8.53,
-              "tasa_hasta": 9.8,
-              "delta_pp": 1.27,
-              "efecto_composicion_pp": 0.0,
-              "efecto_intra_pp": 1.273,
+              "tasa_desde": 8.45,
+              "tasa_hasta": 9.98,
+              "delta_pp": 1.53,
+              "efecto_composicion_pp": -0.0,
+              "efecto_intra_pp": 1.529,
               "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Metropolitana",
-                  "peso_desde_pct": 44.58,
-                  "peso_hasta_pct": 44.65,
-                  "tasa_desde": 8.79,
-                  "tasa_hasta": 10.35,
+                  "peso_desde_pct": 44.68,
+                  "peso_hasta_pct": 44.76,
+                  "tasa_desde": 8.6,
+                  "tasa_hasta": 10.53,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.696
-                },
-                {
-                  "clave": "Valparaíso",
-                  "peso_desde_pct": 9.78,
-                  "peso_hasta_pct": 9.91,
-                  "tasa_desde": 8.53,
-                  "tasa_hasta": 9.88,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.133
+                  "aporte_intra_pp": 0.863
                 },
                 {
                   "clave": "Maule",
-                  "peso_desde_pct": 5.36,
+                  "peso_desde_pct": 5.39,
                   "peso_hasta_pct": 5.34,
-                  "tasa_desde": 7.51,
-                  "tasa_hasta": 9.65,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.115
+                  "tasa_desde": 7.63,
+                  "tasa_hasta": 10.87,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": 0.173
+                },
+                {
+                  "clave": "Valparaíso",
+                  "peso_desde_pct": 9.75,
+                  "peso_hasta_pct": 9.86,
+                  "tasa_desde": 8.19,
+                  "tasa_hasta": 9.84,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": 0.162
                 },
                 {
                   "clave": "O'Higgins",
-                  "peso_desde_pct": 4.83,
-                  "peso_hasta_pct": 4.81,
-                  "tasa_desde": 8.82,
-                  "tasa_hasta": 10.89,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.1
+                  "peso_desde_pct": 4.78,
+                  "peso_hasta_pct": 4.82,
+                  "tasa_desde": 8.9,
+                  "tasa_hasta": 11.33,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": 0.117
                 },
                 {
                   "clave": "Los Lagos",
-                  "peso_desde_pct": 4.22,
-                  "peso_hasta_pct": 4.17,
-                  "tasa_desde": 5.49,
-                  "tasa_hasta": 7.69,
+                  "peso_desde_pct": 4.26,
+                  "peso_hasta_pct": 4.21,
+                  "tasa_desde": 6.59,
+                  "tasa_hasta": 7.76,
                   "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": 0.092
+                  "aporte_intra_pp": 0.05
                 },
                 {
                   "clave": "Coquimbo",
-                  "peso_desde_pct": 4.22,
+                  "peso_desde_pct": 4.18,
                   "peso_hasta_pct": 4.23,
-                  "tasa_desde": 7.6,
-                  "tasa_hasta": 8.97,
+                  "tasa_desde": 7.93,
+                  "tasa_hasta": 9.01,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.058
+                  "aporte_intra_pp": 0.046
+                },
+                {
+                  "clave": "Biobío",
+                  "peso_desde_pct": 7.73,
+                  "peso_hasta_pct": 7.62,
+                  "tasa_desde": 10.0,
+                  "tasa_hasta": 10.56,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.043
                 },
                 {
                   "clave": "Ñuble",
                   "peso_desde_pct": 2.36,
-                  "peso_hasta_pct": 2.35,
-                  "tasa_desde": 9.97,
-                  "tasa_hasta": 11.82,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.044
-                },
-                {
-                  "clave": "Antofagasta",
-                  "peso_desde_pct": 3.78,
-                  "peso_hasta_pct": 3.76,
-                  "tasa_desde": 7.88,
-                  "tasa_hasta": 6.74,
+                  "peso_hasta_pct": 2.39,
+                  "tasa_desde": 9.9,
+                  "tasa_hasta": 11.6,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.043
-                },
-                {
-                  "clave": "Biobío",
-                  "peso_desde_pct": 7.72,
-                  "peso_hasta_pct": 7.61,
-                  "tasa_desde": 10.07,
-                  "tasa_hasta": 10.48,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 0.031
+                  "aporte_intra_pp": 0.04
                 },
                 {
                   "clave": "Los Ríos",
-                  "peso_desde_pct": 1.98,
-                  "peso_hasta_pct": 1.96,
-                  "tasa_desde": 8.93,
-                  "tasa_hasta": 9.84,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.018
+                  "peso_desde_pct": 1.96,
+                  "peso_hasta_pct": 1.93,
+                  "tasa_desde": 8.38,
+                  "tasa_hasta": 9.94,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": 0.03
                 },
                 {
-                  "clave": "Arica y Parinacota",
-                  "peso_desde_pct": 1.25,
-                  "peso_hasta_pct": 1.26,
-                  "tasa_desde": 6.58,
-                  "tasa_hasta": 7.78,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.015
+                  "clave": "Antofagasta",
+                  "peso_desde_pct": 3.75,
+                  "peso_hasta_pct": 3.79,
+                  "tasa_desde": 7.36,
+                  "tasa_hasta": 6.98,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.014
                 },
                 {
                   "clave": "La Araucanía",
-                  "peso_desde_pct": 4.66,
-                  "peso_hasta_pct": 4.62,
-                  "tasa_desde": 9.09,
-                  "tasa_hasta": 9.36,
+                  "peso_desde_pct": 4.68,
+                  "peso_hasta_pct": 4.57,
+                  "tasa_desde": 9.16,
+                  "tasa_hasta": 9.4,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.012
+                  "aporte_intra_pp": 0.011
                 },
                 {
-                  "clave": "Tarapacá",
-                  "peso_desde_pct": 2.0,
-                  "peso_hasta_pct": 2.07,
-                  "tasa_desde": 8.05,
-                  "tasa_hasta": 8.54,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 0.01
-                },
-                {
-                  "clave": "Atacama",
-                  "peso_desde_pct": 1.63,
-                  "peso_hasta_pct": 1.64,
-                  "tasa_desde": 8.91,
-                  "tasa_hasta": 8.75,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.003
+                  "clave": "Magallanes",
+                  "peso_desde_pct": 1.02,
+                  "peso_hasta_pct": 1.02,
+                  "tasa_desde": 6.14,
+                  "tasa_hasta": 6.78,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": 0.007
                 },
                 {
                   "clave": "Aysén",
                   "peso_desde_pct": 0.6,
-                  "peso_hasta_pct": 0.58,
-                  "tasa_desde": 4.72,
-                  "tasa_hasta": 4.0,
+                  "peso_hasta_pct": 0.59,
+                  "tasa_desde": 3.86,
+                  "tasa_hasta": 4.47,
                   "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.004
+                  "aporte_intra_pp": 0.004
                 },
                 {
-                  "clave": "Magallanes",
-                  "peso_desde_pct": 1.03,
-                  "peso_hasta_pct": 1.02,
-                  "tasa_desde": 6.5,
-                  "tasa_hasta": 6.44,
+                  "clave": "Arica y Parinacota",
+                  "peso_desde_pct": 1.24,
+                  "peso_hasta_pct": 1.26,
+                  "tasa_desde": 6.93,
+                  "tasa_hasta": 6.69,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.003
+                },
+                {
+                  "clave": "Atacama",
+                  "peso_desde_pct": 1.62,
+                  "peso_hasta_pct": 1.6,
+                  "tasa_desde": 9.04,
+                  "tasa_hasta": 9.15,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.001
+                  "aporte_intra_pp": 0.002
+                },
+                {
+                  "clave": "Tarapacá",
+                  "peso_desde_pct": 1.99,
+                  "peso_hasta_pct": 2.03,
+                  "tasa_desde": 8.21,
+                  "tasa_hasta": 8.21,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": 0.0
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 8.53,
-              "tasa_hasta": 9.8,
-              "delta_pp": 1.27,
-              "efecto_composicion_pp": 0.004,
-              "efecto_intra_pp": 1.27,
-              "residuo_pp": 0.0,
+              "tasa_desde": 8.45,
+              "tasa_hasta": 9.98,
+              "delta_pp": 1.53,
+              "efecto_composicion_pp": -0.001,
+              "efecto_intra_pp": 1.53,
+              "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 89.18,
-                  "peso_hasta_pct": 89.36,
-                  "tasa_desde": 8.65,
-                  "tasa_hasta": 10.14,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 1.325
+                  "peso_desde_pct": 89.29,
+                  "peso_hasta_pct": 89.23,
+                  "tasa_desde": 8.62,
+                  "tasa_hasta": 10.26,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": 1.462
                 },
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 10.82,
-                  "peso_hasta_pct": 10.64,
-                  "tasa_desde": 7.51,
-                  "tasa_hasta": 7.0,
-                  "aporte_composicion_pp": 0.003,
-                  "aporte_intra_pp": -0.055
+                  "peso_desde_pct": 10.71,
+                  "peso_hasta_pct": 10.77,
+                  "tasa_desde": 7.0,
+                  "tasa_hasta": 7.63,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.068
                 }
               ]
             }
@@ -302,279 +302,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 61.93,
-              "tasa_hasta": 61.58,
-              "delta_pp": -0.35,
+              "tasa_desde": 61.88,
+              "tasa_hasta": 62.16,
+              "delta_pp": 0.28,
               "efecto_composicion_pp": 0.001,
-              "efecto_intra_pp": -0.35,
-              "residuo_pp": -0.0,
+              "efecto_intra_pp": 0.275,
+              "residuo_pp": 0.0,
               "grupos": [
-                {
-                  "clave": "Hombre",
-                  "peso_desde_pct": 48.99,
-                  "peso_hasta_pct": 48.99,
-                  "tasa_desde": 71.44,
-                  "tasa_hasta": 70.41,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.503
-                },
                 {
                   "clave": "Mujer",
                   "peso_desde_pct": 51.01,
                   "peso_hasta_pct": 51.01,
-                  "tasa_desde": 52.79,
-                  "tasa_hasta": 53.09,
+                  "tasa_desde": 53.01,
+                  "tasa_hasta": 53.77,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.153
+                  "aporte_intra_pp": 0.39
+                },
+                {
+                  "clave": "Hombre",
+                  "peso_desde_pct": 48.99,
+                  "peso_hasta_pct": 48.99,
+                  "tasa_desde": 71.12,
+                  "tasa_hasta": 70.89,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": -0.115
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 61.93,
-              "tasa_hasta": 61.58,
-              "delta_pp": -0.35,
+              "tasa_desde": 61.88,
+              "tasa_hasta": 62.16,
+              "delta_pp": 0.28,
               "efecto_composicion_pp": -0.216,
-              "efecto_intra_pp": -0.134,
+              "efecto_intra_pp": 0.491,
               "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "65 y más",
-                  "peso_desde_pct": 17.46,
-                  "peso_hasta_pct": 17.97,
-                  "tasa_desde": 21.97,
-                  "tasa_hasta": 21.56,
+                  "peso_desde_pct": 17.5,
+                  "peso_hasta_pct": 18.01,
+                  "tasa_desde": 22.43,
+                  "tasa_hasta": 21.89,
                   "aporte_composicion_pp": -0.204,
-                  "aporte_intra_pp": -0.072
+                  "aporte_intra_pp": -0.096
                 },
                 {
-                  "clave": "25-34",
-                  "peso_desde_pct": 18.95,
-                  "peso_hasta_pct": 18.31,
-                  "tasa_desde": 82.47,
-                  "tasa_hasta": 82.62,
-                  "aporte_composicion_pp": -0.133,
-                  "aporte_intra_pp": 0.027
-                },
-                {
-                  "clave": "45-54",
-                  "peso_desde_pct": 15.75,
-                  "peso_hasta_pct": 15.81,
-                  "tasa_desde": 81.03,
-                  "tasa_hasta": 80.61,
-                  "aporte_composicion_pp": 0.011,
-                  "aporte_intra_pp": -0.065
+                  "clave": "15-24",
+                  "peso_desde_pct": 15.34,
+                  "peso_hasta_pct": 15.18,
+                  "tasa_desde": 27.87,
+                  "tasa_hasta": 28.85,
+                  "aporte_composicion_pp": 0.053,
+                  "aporte_intra_pp": 0.15
                 },
                 {
                   "clave": "55-64",
                   "peso_desde_pct": 14.0,
-                  "peso_hasta_pct": 14.0,
-                  "tasa_desde": 67.7,
-                  "tasa_hasta": 68.06,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.049
-                },
-                {
-                  "clave": "15-24",
-                  "peso_desde_pct": 15.35,
-                  "peso_hasta_pct": 15.19,
-                  "tasa_desde": 28.67,
-                  "tasa_hasta": 28.63,
-                  "aporte_composicion_pp": 0.053,
-                  "aporte_intra_pp": -0.006
+                  "peso_hasta_pct": 13.99,
+                  "tasa_desde": 67.89,
+                  "tasa_hasta": 69.31,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.2
                 },
                 {
                   "clave": "35-44",
-                  "peso_desde_pct": 18.49,
-                  "peso_hasta_pct": 18.73,
-                  "tasa_desde": 85.57,
-                  "tasa_hasta": 85.21,
-                  "aporte_composicion_pp": 0.057,
-                  "aporte_intra_pp": -0.067
+                  "peso_desde_pct": 18.51,
+                  "peso_hasta_pct": 18.74,
+                  "tasa_desde": 85.38,
+                  "tasa_hasta": 85.76,
+                  "aporte_composicion_pp": 0.055,
+                  "aporte_intra_pp": 0.07
+                },
+                {
+                  "clave": "45-54",
+                  "peso_desde_pct": 15.76,
+                  "peso_hasta_pct": 15.82,
+                  "tasa_desde": 81.49,
+                  "tasa_hasta": 81.57,
+                  "aporte_composicion_pp": 0.012,
+                  "aporte_intra_pp": 0.012
+                },
+                {
+                  "clave": "25-34",
+                  "peso_desde_pct": 18.89,
+                  "peso_hasta_pct": 18.25,
+                  "tasa_desde": 82.23,
+                  "tasa_hasta": 83.07,
+                  "aporte_composicion_pp": -0.132,
+                  "aporte_intra_pp": 0.156
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 61.93,
-              "tasa_hasta": 61.58,
-              "delta_pp": -0.35,
+              "tasa_desde": 61.88,
+              "tasa_hasta": 62.16,
+              "delta_pp": 0.28,
               "efecto_composicion_pp": -0.002,
-              "efecto_intra_pp": -0.348,
+              "efecto_intra_pp": 0.278,
               "residuo_pp": 0.0,
               "grupos": [
-                {
-                  "clave": "Biobío",
-                  "peso_desde_pct": 8.41,
-                  "peso_hasta_pct": 8.39,
-                  "tasa_desde": 56.88,
-                  "tasa_hasta": 55.91,
-                  "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.082
-                },
                 {
                   "clave": "Metropolitana",
                   "peso_desde_pct": 42.01,
                   "peso_hasta_pct": 41.96,
-                  "tasa_desde": 65.71,
-                  "tasa_hasta": 65.52,
+                  "tasa_desde": 65.83,
+                  "tasa_hasta": 66.31,
                   "aporte_composicion_pp": -0.002,
-                  "aporte_intra_pp": -0.079
-                },
-                {
-                  "clave": "Los Lagos",
-                  "peso_desde_pct": 4.56,
-                  "peso_hasta_pct": 4.56,
-                  "tasa_desde": 57.33,
-                  "tasa_hasta": 56.33,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.046
-                },
-                {
-                  "clave": "Maule",
-                  "peso_desde_pct": 5.83,
-                  "peso_hasta_pct": 5.84,
-                  "tasa_desde": 56.9,
-                  "tasa_hasta": 56.3,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.035
-                },
-                {
-                  "clave": "O'Higgins",
-                  "peso_desde_pct": 5.11,
-                  "peso_hasta_pct": 5.12,
-                  "tasa_desde": 58.55,
-                  "tasa_hasta": 57.84,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.036
+                  "aporte_intra_pp": 0.204
                 },
                 {
                   "clave": "Valparaíso",
                   "peso_desde_pct": 10.21,
                   "peso_hasta_pct": 10.23,
-                  "tasa_desde": 59.32,
-                  "tasa_hasta": 59.64,
+                  "tasa_desde": 59.1,
+                  "tasa_hasta": 59.9,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.033
+                  "aporte_intra_pp": 0.082
                 },
                 {
                   "clave": "La Araucanía",
                   "peso_desde_pct": 5.09,
                   "peso_hasta_pct": 5.08,
-                  "tasa_desde": 56.66,
-                  "tasa_hasta": 56.02,
+                  "tasa_desde": 56.86,
+                  "tasa_hasta": 55.89,
                   "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.032
+                  "aporte_intra_pp": -0.049
                 },
                 {
-                  "clave": "Tarapacá",
-                  "peso_desde_pct": 1.95,
-                  "peso_hasta_pct": 1.96,
-                  "tasa_desde": 63.56,
-                  "tasa_hasta": 65.04,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.029
-                },
-                {
-                  "clave": "Coquimbo",
-                  "peso_desde_pct": 4.36,
-                  "peso_hasta_pct": 4.39,
-                  "tasa_desde": 60.02,
-                  "tasa_hasta": 59.41,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.027
+                  "clave": "O'Higgins",
+                  "peso_desde_pct": 5.11,
+                  "peso_hasta_pct": 5.12,
+                  "tasa_desde": 57.86,
+                  "tasa_hasta": 58.51,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": 0.033
                 },
                 {
                   "clave": "Antofagasta",
                   "peso_desde_pct": 3.51,
                   "peso_hasta_pct": 3.51,
-                  "tasa_desde": 66.72,
-                  "tasa_hasta": 66.0,
+                  "tasa_desde": 66.15,
+                  "tasa_hasta": 67.06,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.025
+                  "aporte_intra_pp": 0.032
                 },
                 {
-                  "clave": "Los Ríos",
-                  "peso_desde_pct": 2.07,
-                  "peso_hasta_pct": 2.06,
-                  "tasa_desde": 59.49,
-                  "tasa_hasta": 58.39,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.023
+                  "clave": "Biobío",
+                  "peso_desde_pct": 8.4,
+                  "peso_hasta_pct": 8.38,
+                  "tasa_desde": 56.89,
+                  "tasa_hasta": 56.52,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": -0.032
                 },
                 {
-                  "clave": "Aysén",
-                  "peso_desde_pct": 0.53,
-                  "peso_hasta_pct": 0.53,
-                  "tasa_desde": 70.08,
-                  "tasa_hasta": 67.58,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.013
+                  "clave": "Maule",
+                  "peso_desde_pct": 5.83,
+                  "peso_hasta_pct": 5.84,
+                  "tasa_desde": 57.23,
+                  "tasa_hasta": 56.77,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.027
                 },
                 {
                   "clave": "Ñuble",
                   "peso_desde_pct": 2.62,
                   "peso_hasta_pct": 2.62,
-                  "tasa_desde": 55.9,
-                  "tasa_hasta": 55.41,
+                  "tasa_desde": 55.73,
+                  "tasa_hasta": 56.74,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": 0.026
+                },
+                {
+                  "clave": "Tarapacá",
+                  "peso_desde_pct": 1.95,
+                  "peso_hasta_pct": 1.96,
+                  "tasa_desde": 63.36,
+                  "tasa_hasta": 64.52,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": 0.023
+                },
+                {
+                  "clave": "Coquimbo",
+                  "peso_desde_pct": 4.36,
+                  "peso_hasta_pct": 4.39,
+                  "tasa_desde": 59.37,
+                  "tasa_hasta": 59.85,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.021
+                },
+                {
+                  "clave": "Los Lagos",
+                  "peso_desde_pct": 4.56,
+                  "peso_hasta_pct": 4.56,
+                  "tasa_desde": 57.82,
+                  "tasa_hasta": 57.42,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.018
+                },
+                {
+                  "clave": "Los Ríos",
+                  "peso_desde_pct": 2.07,
+                  "peso_hasta_pct": 2.06,
+                  "tasa_desde": 58.79,
+                  "tasa_hasta": 58.17,
                   "aporte_composicion_pp": 0.0,
                   "aporte_intra_pp": -0.013
-                },
-                {
-                  "clave": "Atacama",
-                  "peso_desde_pct": 1.54,
-                  "peso_hasta_pct": 1.54,
-                  "tasa_desde": 65.42,
-                  "tasa_hasta": 65.73,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.005
-                },
-                {
-                  "clave": "Magallanes",
-                  "peso_desde_pct": 0.93,
-                  "peso_hasta_pct": 0.93,
-                  "tasa_desde": 68.48,
-                  "tasa_hasta": 67.97,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.005
                 },
                 {
                   "clave": "Arica y Parinacota",
                   "peso_desde_pct": 1.29,
                   "peso_hasta_pct": 1.29,
-                  "tasa_desde": 60.16,
-                  "tasa_hasta": 60.26,
+                  "tasa_desde": 59.45,
+                  "tasa_hasta": 60.38,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.001
+                  "aporte_intra_pp": 0.012
+                },
+                {
+                  "clave": "Atacama",
+                  "peso_desde_pct": 1.54,
+                  "peso_hasta_pct": 1.54,
+                  "tasa_desde": 65.14,
+                  "tasa_hasta": 64.56,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.009
+                },
+                {
+                  "clave": "Aysén",
+                  "peso_desde_pct": 0.53,
+                  "peso_hasta_pct": 0.53,
+                  "tasa_desde": 70.42,
+                  "tasa_hasta": 69.12,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.007
+                },
+                {
+                  "clave": "Magallanes",
+                  "peso_desde_pct": 0.93,
+                  "peso_hasta_pct": 0.93,
+                  "tasa_desde": 68.15,
+                  "tasa_hasta": 68.04,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.001
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 61.93,
-              "tasa_hasta": 61.58,
-              "delta_pp": -0.35,
-              "efecto_composicion_pp": -0.006,
-              "efecto_intra_pp": -0.343,
-              "residuo_pp": -0.0,
+              "tasa_desde": 61.88,
+              "tasa_hasta": 62.16,
+              "delta_pp": 0.28,
+              "efecto_composicion_pp": 0.016,
+              "efecto_intra_pp": 0.26,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 91.74,
-                  "peso_hasta_pct": 91.77,
-                  "tasa_desde": 60.2,
-                  "tasa_hasta": 59.96,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.223
+                  "peso_desde_pct": 91.78,
+                  "peso_hasta_pct": 91.7,
+                  "tasa_desde": 60.21,
+                  "tasa_hasta": 60.49,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": 0.256
                 },
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 8.26,
-                  "peso_hasta_pct": 8.23,
-                  "tasa_desde": 81.07,
-                  "tasa_hasta": 79.61,
-                  "aporte_composicion_pp": -0.006,
-                  "aporte_intra_pp": -0.121
+                  "peso_desde_pct": 8.22,
+                  "peso_hasta_pct": 8.3,
+                  "tasa_desde": 80.58,
+                  "tasa_hasta": 80.62,
+                  "aporte_composicion_pp": 0.015,
+                  "aporte_intra_pp": 0.003
                 }
               ]
             }
@@ -585,279 +585,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 56.64,
-              "tasa_hasta": 55.54,
-              "delta_pp": -1.1,
+              "tasa_desde": 56.66,
+              "tasa_hasta": 55.96,
+              "delta_pp": -0.7,
               "efecto_composicion_pp": 0.001,
-              "efecto_intra_pp": -1.105,
-              "residuo_pp": -0.0,
+              "efecto_intra_pp": -0.699,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Hombre",
                   "peso_desde_pct": 48.99,
                   "peso_hasta_pct": 48.99,
-                  "tasa_desde": 65.65,
-                  "tasa_hasta": 63.87,
+                  "tasa_desde": 65.31,
+                  "tasa_hasta": 64.21,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.873
+                  "aporte_intra_pp": -0.537
                 },
                 {
                   "clave": "Mujer",
                   "peso_desde_pct": 51.01,
                   "peso_hasta_pct": 51.01,
-                  "tasa_desde": 47.99,
-                  "tasa_hasta": 47.54,
+                  "tasa_desde": 48.35,
+                  "tasa_hasta": 48.03,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.232
+                  "aporte_intra_pp": -0.162
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 56.64,
-              "tasa_hasta": 55.54,
-              "delta_pp": -1.1,
-              "efecto_composicion_pp": -0.171,
-              "efecto_intra_pp": -0.933,
+              "tasa_desde": 56.66,
+              "tasa_hasta": 55.96,
+              "delta_pp": -0.7,
+              "efecto_composicion_pp": -0.172,
+              "efecto_intra_pp": -0.526,
               "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "25-34",
-                  "peso_desde_pct": 18.95,
-                  "peso_hasta_pct": 18.31,
-                  "tasa_desde": 74.35,
-                  "tasa_hasta": 72.31,
+                  "peso_desde_pct": 18.89,
+                  "peso_hasta_pct": 18.25,
+                  "tasa_desde": 74.24,
+                  "tasa_hasta": 72.83,
                   "aporte_composicion_pp": -0.11,
-                  "aporte_intra_pp": -0.38
+                  "aporte_intra_pp": -0.262
                 },
                 {
                   "clave": "65 y más",
-                  "peso_desde_pct": 17.46,
-                  "peso_hasta_pct": 17.97,
-                  "tasa_desde": 20.74,
-                  "tasa_hasta": 20.52,
+                  "peso_desde_pct": 17.5,
+                  "peso_hasta_pct": 18.01,
+                  "tasa_desde": 21.18,
+                  "tasa_hasta": 20.77,
                   "aporte_composicion_pp": -0.181,
-                  "aporte_intra_pp": -0.04
-                },
-                {
-                  "clave": "15-24",
-                  "peso_desde_pct": 15.35,
-                  "peso_hasta_pct": 15.19,
-                  "tasa_desde": 23.03,
-                  "tasa_hasta": 21.65,
-                  "aporte_composicion_pp": 0.054,
-                  "aporte_intra_pp": -0.21
-                },
-                {
-                  "clave": "35-44",
-                  "peso_desde_pct": 18.49,
-                  "peso_hasta_pct": 18.73,
-                  "tasa_desde": 79.67,
-                  "tasa_hasta": 78.64,
-                  "aporte_composicion_pp": 0.056,
-                  "aporte_intra_pp": -0.192
+                  "aporte_intra_pp": -0.073
                 },
                 {
                   "clave": "45-54",
-                  "peso_desde_pct": 15.75,
-                  "peso_hasta_pct": 15.81,
-                  "tasa_desde": 75.11,
-                  "tasa_hasta": 74.26,
+                  "peso_desde_pct": 15.76,
+                  "peso_hasta_pct": 15.82,
+                  "tasa_desde": 76.02,
+                  "tasa_hasta": 75.08,
                   "aporte_composicion_pp": 0.011,
-                  "aporte_intra_pp": -0.134
+                  "aporte_intra_pp": -0.148
                 },
                 {
                   "clave": "55-64",
                   "peso_desde_pct": 14.0,
-                  "peso_hasta_pct": 14.0,
-                  "tasa_desde": 63.14,
-                  "tasa_hasta": 63.3,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.023
+                  "peso_hasta_pct": 13.99,
+                  "tasa_desde": 63.37,
+                  "tasa_hasta": 64.23,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.121
+                },
+                {
+                  "clave": "15-24",
+                  "peso_desde_pct": 15.34,
+                  "peso_hasta_pct": 15.18,
+                  "tasa_desde": 22.18,
+                  "tasa_hasta": 21.53,
+                  "aporte_composicion_pp": 0.055,
+                  "aporte_intra_pp": -0.099
+                },
+                {
+                  "clave": "35-44",
+                  "peso_desde_pct": 18.51,
+                  "peso_hasta_pct": 18.74,
+                  "tasa_desde": 79.26,
+                  "tasa_hasta": 78.91,
+                  "aporte_composicion_pp": 0.054,
+                  "aporte_intra_pp": -0.065
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 56.64,
-              "tasa_hasta": 55.54,
-              "delta_pp": -1.1,
+              "tasa_desde": 56.66,
+              "tasa_hasta": 55.96,
+              "delta_pp": -0.7,
               "efecto_composicion_pp": -0.001,
-              "efecto_intra_pp": -1.103,
-              "residuo_pp": -0.0,
+              "efecto_intra_pp": -0.697,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Metropolitana",
                   "peso_desde_pct": 42.01,
                   "peso_hasta_pct": 41.96,
-                  "tasa_desde": 59.93,
-                  "tasa_hasta": 58.74,
+                  "tasa_desde": 60.16,
+                  "tasa_hasta": 59.33,
                   "aporte_composicion_pp": -0.002,
-                  "aporte_intra_pp": -0.502
+                  "aporte_intra_pp": -0.351
                 },
                 {
                   "clave": "Maule",
                   "peso_desde_pct": 5.83,
                   "peso_hasta_pct": 5.84,
-                  "tasa_desde": 52.63,
-                  "tasa_hasta": 50.86,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.103
+                  "tasa_desde": 52.86,
+                  "tasa_hasta": 50.61,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.132
+                },
+                {
+                  "clave": "Biobío",
+                  "peso_desde_pct": 8.4,
+                  "peso_hasta_pct": 8.38,
+                  "tasa_desde": 51.2,
+                  "tasa_hasta": 50.55,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": -0.055
+                },
+                {
+                  "clave": "La Araucanía",
+                  "peso_desde_pct": 5.09,
+                  "peso_hasta_pct": 5.08,
+                  "tasa_desde": 51.65,
+                  "tasa_hasta": 50.63,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": -0.052
                 },
                 {
                   "clave": "Los Lagos",
                   "peso_desde_pct": 4.56,
                   "peso_hasta_pct": 4.56,
-                  "tasa_desde": 54.18,
-                  "tasa_hasta": 52.0,
+                  "tasa_desde": 54.01,
+                  "tasa_hasta": 52.96,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.1
+                  "aporte_intra_pp": -0.048
                 },
                 {
                   "clave": "O'Higgins",
                   "peso_desde_pct": 5.11,
                   "peso_hasta_pct": 5.12,
-                  "tasa_desde": 53.38,
-                  "tasa_hasta": 51.54,
+                  "tasa_desde": 52.71,
+                  "tasa_hasta": 51.88,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.094
+                  "aporte_intra_pp": -0.042
                 },
                 {
-                  "clave": "Biobío",
-                  "peso_desde_pct": 8.41,
-                  "peso_hasta_pct": 8.39,
-                  "tasa_desde": 51.15,
-                  "tasa_hasta": 50.05,
-                  "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.093
+                  "clave": "Antofagasta",
+                  "peso_desde_pct": 3.51,
+                  "peso_hasta_pct": 3.51,
+                  "tasa_desde": 61.28,
+                  "tasa_hasta": 62.38,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": 0.039
                 },
                 {
-                  "clave": "Coquimbo",
-                  "peso_desde_pct": 4.36,
-                  "peso_hasta_pct": 4.39,
-                  "tasa_desde": 55.46,
-                  "tasa_hasta": 54.08,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.06
+                  "clave": "Los Ríos",
+                  "peso_desde_pct": 2.07,
+                  "peso_hasta_pct": 2.06,
+                  "tasa_desde": 53.86,
+                  "tasa_hasta": 52.39,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": -0.03
                 },
                 {
                   "clave": "Valparaíso",
                   "peso_desde_pct": 10.21,
                   "peso_hasta_pct": 10.23,
                   "tasa_desde": 54.26,
-                  "tasa_hasta": 53.75,
+                  "tasa_hasta": 54.01,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.052
-                },
-                {
-                  "clave": "Ñuble",
-                  "peso_desde_pct": 2.62,
-                  "peso_hasta_pct": 2.62,
-                  "tasa_desde": 50.33,
-                  "tasa_hasta": 48.86,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.038
-                },
-                {
-                  "clave": "La Araucanía",
-                  "peso_desde_pct": 5.09,
-                  "peso_hasta_pct": 5.08,
-                  "tasa_desde": 51.5,
-                  "tasa_hasta": 50.78,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.037
-                },
-                {
-                  "clave": "Los Ríos",
-                  "peso_desde_pct": 2.07,
-                  "peso_hasta_pct": 2.06,
-                  "tasa_desde": 54.18,
-                  "tasa_hasta": 52.64,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.032
+                  "aporte_intra_pp": -0.025
                 },
                 {
                   "clave": "Tarapacá",
                   "peso_desde_pct": 1.95,
                   "peso_hasta_pct": 1.96,
-                  "tasa_desde": 58.44,
-                  "tasa_hasta": 59.48,
+                  "tasa_desde": 58.16,
+                  "tasa_hasta": 59.23,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.02
-                },
-                {
-                  "clave": "Aysén",
-                  "peso_desde_pct": 0.53,
-                  "peso_hasta_pct": 0.53,
-                  "tasa_desde": 66.77,
-                  "tasa_hasta": 64.88,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.01
+                  "aporte_intra_pp": 0.021
                 },
                 {
                   "clave": "Arica y Parinacota",
                   "peso_desde_pct": 1.29,
                   "peso_hasta_pct": 1.29,
-                  "tasa_desde": 56.2,
-                  "tasa_hasta": 55.57,
+                  "tasa_desde": 55.33,
+                  "tasa_hasta": 56.34,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.008
+                  "aporte_intra_pp": 0.013
+                },
+                {
+                  "clave": "Coquimbo",
+                  "peso_desde_pct": 4.36,
+                  "peso_hasta_pct": 4.39,
+                  "tasa_desde": 54.66,
+                  "tasa_hasta": 54.46,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.009
                 },
                 {
                   "clave": "Atacama",
                   "peso_desde_pct": 1.54,
                   "peso_hasta_pct": 1.54,
-                  "tasa_desde": 59.59,
-                  "tasa_hasta": 59.97,
+                  "tasa_desde": 59.26,
+                  "tasa_hasta": 58.66,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.006
+                  "aporte_intra_pp": -0.009
+                },
+                {
+                  "clave": "Aysén",
+                  "peso_desde_pct": 0.53,
+                  "peso_hasta_pct": 0.53,
+                  "tasa_desde": 67.7,
+                  "tasa_hasta": 66.03,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.009
                 },
                 {
                   "clave": "Magallanes",
                   "peso_desde_pct": 0.93,
                   "peso_hasta_pct": 0.93,
-                  "tasa_desde": 64.03,
-                  "tasa_hasta": 63.59,
+                  "tasa_desde": 63.96,
+                  "tasa_hasta": 63.43,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.004
+                  "aporte_intra_pp": -0.005
                 },
                 {
-                  "clave": "Antofagasta",
-                  "peso_desde_pct": 3.51,
-                  "peso_hasta_pct": 3.51,
-                  "tasa_desde": 61.46,
-                  "tasa_hasta": 61.55,
+                  "clave": "Ñuble",
+                  "peso_desde_pct": 2.62,
+                  "peso_hasta_pct": 2.62,
+                  "tasa_desde": 50.22,
+                  "tasa_hasta": 50.16,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.003
+                  "aporte_intra_pp": -0.002
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 56.64,
-              "tasa_hasta": 55.54,
-              "delta_pp": -1.1,
-              "efecto_composicion_pp": -0.006,
-              "efecto_intra_pp": -1.098,
+              "tasa_desde": 56.66,
+              "tasa_hasta": 55.96,
+              "delta_pp": -0.7,
+              "efecto_composicion_pp": 0.016,
+              "efecto_intra_pp": -0.714,
               "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 91.74,
-                  "peso_hasta_pct": 91.77,
-                  "tasa_desde": 54.99,
-                  "tasa_hasta": 53.88,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -1.02
+                  "peso_desde_pct": 91.78,
+                  "peso_hasta_pct": 91.7,
+                  "tasa_desde": 55.02,
+                  "tasa_hasta": 54.28,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": -0.675
                 },
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 8.26,
-                  "peso_hasta_pct": 8.23,
-                  "tasa_desde": 74.98,
-                  "tasa_hasta": 74.03,
-                  "aporte_composicion_pp": -0.006,
-                  "aporte_intra_pp": -0.078
+                  "peso_desde_pct": 8.22,
+                  "peso_hasta_pct": 8.3,
+                  "tasa_desde": 74.94,
+                  "tasa_hasta": 74.47,
+                  "aporte_composicion_pp": 0.015,
+                  "aporte_intra_pp": -0.039
                 }
               ]
             }
@@ -875,279 +875,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 7.34,
-              "tasa_hasta": 9.8,
-              "delta_pp": 2.47,
-              "efecto_composicion_pp": 0.013,
-              "efecto_intra_pp": 2.452,
-              "residuo_pp": 0.0,
+              "tasa_desde": 7.14,
+              "tasa_hasta": 9.98,
+              "delta_pp": 2.84,
+              "efecto_composicion_pp": 0.018,
+              "efecto_intra_pp": 2.818,
+              "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "Hombre",
-                  "peso_desde_pct": 57.1,
-                  "peso_hasta_pct": 56.02,
-                  "tasa_desde": 6.81,
-                  "tasa_hasta": 9.28,
-                  "aporte_composicion_pp": 0.006,
-                  "aporte_intra_pp": 1.398
+                  "peso_desde_pct": 57.29,
+                  "peso_hasta_pct": 55.87,
+                  "tasa_desde": 6.61,
+                  "tasa_hasta": 9.42,
+                  "aporte_composicion_pp": 0.008,
+                  "aporte_intra_pp": 1.592
                 },
                 {
                   "clave": "Mujer",
-                  "peso_desde_pct": 42.9,
-                  "peso_hasta_pct": 43.98,
-                  "tasa_desde": 8.03,
-                  "tasa_hasta": 10.46,
-                  "aporte_composicion_pp": 0.007,
-                  "aporte_intra_pp": 1.055
+                  "peso_desde_pct": 42.71,
+                  "peso_hasta_pct": 44.13,
+                  "tasa_desde": 7.85,
+                  "tasa_hasta": 10.68,
+                  "aporte_composicion_pp": 0.01,
+                  "aporte_intra_pp": 1.226
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 7.34,
-              "tasa_hasta": 9.8,
-              "delta_pp": 2.47,
-              "efecto_composicion_pp": -0.375,
-              "efecto_intra_pp": 2.84,
+              "tasa_desde": 7.14,
+              "tasa_hasta": 9.98,
+              "delta_pp": 2.84,
+              "efecto_composicion_pp": -0.374,
+              "efecto_intra_pp": 3.21,
               "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "25-34",
-                  "peso_desde_pct": 26.53,
-                  "peso_hasta_pct": 24.56,
-                  "tasa_desde": 9.54,
-                  "tasa_hasta": 12.47,
-                  "aporte_composicion_pp": -0.048,
-                  "aporte_intra_pp": 0.751
+                  "peso_desde_pct": 26.62,
+                  "peso_hasta_pct": 24.39,
+                  "tasa_desde": 8.81,
+                  "tasa_hasta": 12.32,
+                  "aporte_composicion_pp": -0.045,
+                  "aporte_intra_pp": 0.896
                 },
                 {
                   "clave": "45-54",
-                  "peso_desde_pct": 20.37,
-                  "peso_hasta_pct": 20.7,
-                  "tasa_desde": 4.85,
-                  "tasa_hasta": 7.88,
-                  "aporte_composicion_pp": -0.007,
-                  "aporte_intra_pp": 0.62
+                  "peso_desde_pct": 20.28,
+                  "peso_hasta_pct": 20.75,
+                  "tasa_desde": 5.09,
+                  "tasa_hasta": 7.95,
+                  "aporte_composicion_pp": -0.01,
+                  "aporte_intra_pp": 0.586
                 },
                 {
                   "clave": "55-64",
-                  "peso_desde_pct": 14.83,
-                  "peso_hasta_pct": 15.47,
-                  "tasa_desde": 3.95,
-                  "tasa_hasta": 6.99,
-                  "aporte_composicion_pp": -0.02,
-                  "aporte_intra_pp": 0.459
+                  "peso_desde_pct": 14.82,
+                  "peso_hasta_pct": 15.6,
+                  "tasa_desde": 3.62,
+                  "tasa_hasta": 7.33,
+                  "aporte_composicion_pp": -0.024,
+                  "aporte_intra_pp": 0.566
                 },
                 {
                   "clave": "35-44",
-                  "peso_desde_pct": 23.47,
-                  "peso_hasta_pct": 25.92,
-                  "tasa_desde": 6.18,
-                  "tasa_hasta": 7.72,
-                  "aporte_composicion_pp": -0.04,
-                  "aporte_intra_pp": 0.38
+                  "peso_desde_pct": 23.54,
+                  "peso_hasta_pct": 25.86,
+                  "tasa_desde": 6.12,
+                  "tasa_hasta": 7.98,
+                  "aporte_composicion_pp": -0.035,
+                  "aporte_intra_pp": 0.458
                 },
                 {
                   "clave": "15-24",
-                  "peso_desde_pct": 8.92,
-                  "peso_hasta_pct": 7.06,
-                  "tasa_desde": 18.57,
-                  "tasa_hasta": 24.39,
+                  "peso_desde_pct": 8.84,
+                  "peso_hasta_pct": 7.05,
+                  "tasa_desde": 18.4,
+                  "tasa_hasta": 25.38,
                   "aporte_composicion_pp": -0.24,
-                  "aporte_intra_pp": 0.465
+                  "aporte_intra_pp": 0.555
                 },
                 {
                   "clave": "65 y más",
-                  "peso_desde_pct": 5.89,
-                  "peso_hasta_pct": 6.29,
-                  "tasa_desde": 2.16,
-                  "tasa_hasta": 4.85,
-                  "aporte_composicion_pp": -0.02,
-                  "aporte_intra_pp": 0.164
+                  "peso_desde_pct": 5.88,
+                  "peso_hasta_pct": 6.34,
+                  "tasa_desde": 2.68,
+                  "tasa_hasta": 5.11,
+                  "aporte_composicion_pp": -0.021,
+                  "aporte_intra_pp": 0.148
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 7.34,
-              "tasa_hasta": 9.8,
-              "delta_pp": 2.47,
-              "efecto_composicion_pp": 0.006,
-              "efecto_intra_pp": 2.459,
+              "tasa_desde": 7.14,
+              "tasa_hasta": 9.98,
+              "delta_pp": 2.84,
+              "efecto_composicion_pp": 0.005,
+              "efecto_intra_pp": 2.83,
               "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Metropolitana",
-                  "peso_desde_pct": 44.06,
-                  "peso_hasta_pct": 44.65,
-                  "tasa_desde": 8.1,
-                  "tasa_hasta": 10.35,
-                  "aporte_composicion_pp": 0.004,
-                  "aporte_intra_pp": 0.999
+                  "peso_desde_pct": 44.02,
+                  "peso_hasta_pct": 44.76,
+                  "tasa_desde": 7.91,
+                  "tasa_hasta": 10.53,
+                  "aporte_composicion_pp": 0.005,
+                  "aporte_intra_pp": 1.16
                 },
                 {
                   "clave": "Valparaíso",
-                  "peso_desde_pct": 9.91,
-                  "peso_hasta_pct": 9.91,
-                  "tasa_desde": 7.08,
-                  "tasa_hasta": 9.88,
+                  "peso_desde_pct": 9.94,
+                  "peso_hasta_pct": 9.86,
+                  "tasa_desde": 6.77,
+                  "tasa_hasta": 9.84,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.278
+                  "aporte_intra_pp": 0.304
                 },
                 {
                   "clave": "Biobío",
-                  "peso_desde_pct": 7.84,
-                  "peso_hasta_pct": 7.61,
-                  "tasa_desde": 7.53,
-                  "tasa_hasta": 10.48,
+                  "peso_desde_pct": 7.89,
+                  "peso_hasta_pct": 7.62,
+                  "tasa_desde": 7.28,
+                  "tasa_hasta": 10.56,
                   "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 0.228
+                  "aporte_intra_pp": 0.254
                 },
                 {
                   "clave": "Los Lagos",
-                  "peso_desde_pct": 4.42,
-                  "peso_hasta_pct": 4.17,
-                  "tasa_desde": 3.13,
-                  "tasa_hasta": 7.69,
-                  "aporte_composicion_pp": 0.008,
+                  "peso_desde_pct": 4.44,
+                  "peso_hasta_pct": 4.21,
+                  "tasa_desde": 3.23,
+                  "tasa_hasta": 7.76,
+                  "aporte_composicion_pp": 0.007,
                   "aporte_intra_pp": 0.196
                 },
                 {
-                  "clave": "O'Higgins",
-                  "peso_desde_pct": 4.83,
-                  "peso_hasta_pct": 4.81,
-                  "tasa_desde": 7.38,
-                  "tasa_hasta": 10.89,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.169
+                  "clave": "Maule",
+                  "peso_desde_pct": 5.48,
+                  "peso_hasta_pct": 5.34,
+                  "tasa_desde": 7.15,
+                  "tasa_hasta": 10.87,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.201
                 },
                 {
-                  "clave": "Maule",
-                  "peso_desde_pct": 5.45,
-                  "peso_hasta_pct": 5.34,
-                  "tasa_desde": 6.78,
-                  "tasa_hasta": 9.65,
+                  "clave": "O'Higgins",
+                  "peso_desde_pct": 4.82,
+                  "peso_hasta_pct": 4.82,
+                  "tasa_desde": 7.64,
+                  "tasa_hasta": 11.33,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.155
+                  "aporte_intra_pp": 0.178
                 },
                 {
                   "clave": "La Araucanía",
-                  "peso_desde_pct": 4.72,
-                  "peso_hasta_pct": 4.62,
-                  "tasa_desde": 7.06,
-                  "tasa_hasta": 9.36,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.107
-                },
-                {
-                  "clave": "Los Ríos",
-                  "peso_desde_pct": 2.01,
-                  "peso_hasta_pct": 1.96,
-                  "tasa_desde": 4.91,
-                  "tasa_hasta": 9.84,
+                  "peso_desde_pct": 4.76,
+                  "peso_hasta_pct": 4.57,
+                  "tasa_desde": 6.43,
+                  "tasa_hasta": 9.4,
                   "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": 0.098
+                  "aporte_intra_pp": 0.139
                 },
                 {
                   "clave": "Coquimbo",
-                  "peso_desde_pct": 4.23,
+                  "peso_desde_pct": 4.22,
                   "peso_hasta_pct": 4.23,
-                  "tasa_desde": 6.65,
-                  "tasa_hasta": 8.97,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.098
+                  "tasa_desde": 6.22,
+                  "tasa_hasta": 9.01,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": 0.118
                 },
                 {
                   "clave": "Ñuble",
                   "peso_desde_pct": 2.47,
-                  "peso_hasta_pct": 2.35,
-                  "tasa_desde": 9.03,
-                  "tasa_hasta": 11.82,
-                  "aporte_composicion_pp": -0.002,
-                  "aporte_intra_pp": 0.067
+                  "peso_hasta_pct": 2.39,
+                  "tasa_desde": 7.75,
+                  "tasa_hasta": 11.6,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.093
+                },
+                {
+                  "clave": "Los Ríos",
+                  "peso_desde_pct": 2.05,
+                  "peso_hasta_pct": 1.93,
+                  "tasa_desde": 5.5,
+                  "tasa_hasta": 9.94,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": 0.088
                 },
                 {
                   "clave": "Tarapacá",
-                  "peso_desde_pct": 1.94,
-                  "peso_hasta_pct": 2.07,
-                  "tasa_desde": 6.41,
-                  "tasa_hasta": 8.54,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 0.043
+                  "peso_desde_pct": 1.89,
+                  "peso_hasta_pct": 2.03,
+                  "tasa_desde": 6.49,
+                  "tasa_hasta": 8.21,
+                  "aporte_composicion_pp": -0.002,
+                  "aporte_intra_pp": 0.034
                 },
                 {
                   "clave": "Antofagasta",
-                  "peso_desde_pct": 3.59,
-                  "peso_hasta_pct": 3.76,
-                  "tasa_desde": 7.36,
-                  "tasa_hasta": 6.74,
-                  "aporte_composicion_pp": -0.003,
-                  "aporte_intra_pp": -0.023
+                  "peso_desde_pct": 3.5,
+                  "peso_hasta_pct": 3.79,
+                  "tasa_desde": 6.17,
+                  "tasa_hasta": 6.98,
+                  "aporte_composicion_pp": -0.006,
+                  "aporte_intra_pp": 0.03
                 },
                 {
                   "clave": "Magallanes",
-                  "peso_desde_pct": 1.01,
+                  "peso_desde_pct": 1.0,
                   "peso_hasta_pct": 1.02,
-                  "tasa_desde": 4.15,
-                  "tasa_hasta": 6.44,
-                  "aporte_composicion_pp": -0.001,
+                  "tasa_desde": 4.53,
+                  "tasa_hasta": 6.78,
+                  "aporte_composicion_pp": -0.0,
                   "aporte_intra_pp": 0.023
                 },
                 {
-                  "clave": "Arica y Parinacota",
-                  "peso_desde_pct": 1.25,
-                  "peso_hasta_pct": 1.26,
-                  "tasa_desde": 6.52,
-                  "tasa_hasta": 7.78,
+                  "clave": "Atacama",
+                  "peso_desde_pct": 1.64,
+                  "peso_hasta_pct": 1.6,
+                  "tasa_desde": 8.73,
+                  "tasa_hasta": 9.15,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.016
+                  "aporte_intra_pp": 0.007
                 },
                 {
-                  "clave": "Atacama",
-                  "peso_desde_pct": 1.66,
-                  "peso_hasta_pct": 1.64,
-                  "tasa_desde": 8.1,
-                  "tasa_hasta": 8.75,
+                  "clave": "Arica y Parinacota",
+                  "peso_desde_pct": 1.26,
+                  "peso_hasta_pct": 1.26,
+                  "tasa_desde": 6.21,
+                  "tasa_hasta": 6.69,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.011
+                  "aporte_intra_pp": 0.006
                 },
                 {
                   "clave": "Aysén",
-                  "peso_desde_pct": 0.6,
-                  "peso_hasta_pct": 0.58,
-                  "tasa_desde": 4.71,
-                  "tasa_hasta": 4.0,
+                  "peso_desde_pct": 0.61,
+                  "peso_hasta_pct": 0.59,
+                  "tasa_desde": 4.63,
+                  "tasa_hasta": 4.47,
                   "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.004
+                  "aporte_intra_pp": -0.001
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 7.34,
-              "tasa_hasta": 9.8,
-              "delta_pp": 2.47,
-              "efecto_composicion_pp": -0.01,
-              "efecto_intra_pp": 2.476,
+              "tasa_desde": 7.14,
+              "tasa_hasta": 9.98,
+              "delta_pp": 2.84,
+              "efecto_composicion_pp": -0.024,
+              "efecto_intra_pp": 2.859,
               "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 90.36,
-                  "peso_hasta_pct": 89.36,
-                  "tasa_desde": 7.23,
-                  "tasa_hasta": 10.14,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 2.607
+                  "peso_desde_pct": 90.33,
+                  "peso_hasta_pct": 89.23,
+                  "tasa_desde": 7.31,
+                  "tasa_hasta": 10.26,
+                  "aporte_composicion_pp": -0.002,
+                  "aporte_intra_pp": 2.652
                 },
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 9.64,
-                  "peso_hasta_pct": 10.64,
-                  "tasa_desde": 8.3,
-                  "tasa_hasta": 7.0,
-                  "aporte_composicion_pp": -0.009,
-                  "aporte_intra_pp": -0.131
+                  "peso_desde_pct": 9.67,
+                  "peso_hasta_pct": 10.77,
+                  "tasa_desde": 5.6,
+                  "tasa_hasta": 7.63,
+                  "aporte_composicion_pp": -0.021,
+                  "aporte_intra_pp": 0.207
                 }
               ]
             }
@@ -1158,279 +1158,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 62.93,
-              "tasa_hasta": 61.58,
-              "delta_pp": -1.35,
+              "tasa_desde": 62.65,
+              "tasa_hasta": 62.16,
+              "delta_pp": -0.49,
               "efecto_composicion_pp": 0.01,
-              "efecto_intra_pp": -1.365,
-              "residuo_pp": -0.0,
+              "efecto_intra_pp": -0.497,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Hombre",
                   "peso_desde_pct": 48.94,
                   "peso_hasta_pct": 48.99,
-                  "tasa_desde": 73.42,
-                  "tasa_hasta": 70.41,
+                  "tasa_desde": 73.33,
+                  "tasa_hasta": 70.89,
                   "aporte_composicion_pp": 0.005,
-                  "aporte_intra_pp": -1.474
+                  "aporte_intra_pp": -1.194
                 },
                 {
                   "clave": "Mujer",
                   "peso_desde_pct": 51.06,
                   "peso_hasta_pct": 51.01,
-                  "tasa_desde": 52.88,
-                  "tasa_hasta": 53.09,
+                  "tasa_desde": 52.41,
+                  "tasa_hasta": 53.77,
                   "aporte_composicion_pp": 0.005,
-                  "aporte_intra_pp": 0.109
+                  "aporte_intra_pp": 0.698
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 62.93,
-              "tasa_hasta": 61.58,
-              "delta_pp": -1.35,
-              "efecto_composicion_pp": -0.689,
-              "efecto_intra_pp": -0.666,
-              "residuo_pp": 0.0,
+              "tasa_desde": 62.65,
+              "tasa_hasta": 62.16,
+              "delta_pp": -0.49,
+              "efecto_composicion_pp": -0.708,
+              "efecto_intra_pp": 0.221,
+              "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "65 y más",
-                  "peso_desde_pct": 14.72,
-                  "peso_hasta_pct": 17.97,
-                  "tasa_desde": 25.17,
-                  "tasa_hasta": 21.56,
-                  "aporte_composicion_pp": -1.261,
-                  "aporte_intra_pp": -0.589
+                  "peso_desde_pct": 14.75,
+                  "peso_hasta_pct": 18.01,
+                  "tasa_desde": 24.99,
+                  "tasa_hasta": 21.89,
+                  "aporte_composicion_pp": -1.27,
+                  "aporte_intra_pp": -0.509
                 },
                 {
                   "clave": "35-44",
                   "peso_desde_pct": 17.7,
-                  "peso_hasta_pct": 18.73,
-                  "tasa_desde": 83.41,
-                  "tasa_hasta": 85.21,
-                  "aporte_composicion_pp": 0.226,
-                  "aporte_intra_pp": 0.328
+                  "peso_hasta_pct": 18.74,
+                  "tasa_desde": 83.32,
+                  "tasa_hasta": 85.76,
+                  "aporte_composicion_pp": 0.23,
+                  "aporte_intra_pp": 0.444
                 },
                 {
                   "clave": "15-24",
-                  "peso_desde_pct": 17.61,
-                  "peso_hasta_pct": 15.19,
-                  "tasa_desde": 31.88,
-                  "tasa_hasta": 28.63,
-                  "aporte_composicion_pp": 0.773,
-                  "aporte_intra_pp": -0.532
-                },
-                {
-                  "clave": "25-34",
-                  "peso_desde_pct": 20.45,
-                  "peso_hasta_pct": 18.31,
-                  "tasa_desde": 81.66,
-                  "tasa_hasta": 82.62,
-                  "aporte_composicion_pp": -0.426,
-                  "aporte_intra_pp": 0.185
-                },
-                {
-                  "clave": "55-64",
-                  "peso_desde_pct": 13.53,
-                  "peso_hasta_pct": 14.0,
-                  "tasa_desde": 68.94,
-                  "tasa_hasta": 68.06,
-                  "aporte_composicion_pp": 0.029,
-                  "aporte_intra_pp": -0.122
+                  "peso_desde_pct": 17.57,
+                  "peso_hasta_pct": 15.18,
+                  "tasa_desde": 31.53,
+                  "tasa_hasta": 28.85,
+                  "aporte_composicion_pp": 0.769,
+                  "aporte_intra_pp": -0.439
                 },
                 {
                   "clave": "45-54",
-                  "peso_desde_pct": 15.98,
-                  "peso_hasta_pct": 15.81,
-                  "tasa_desde": 80.2,
-                  "tasa_hasta": 80.61,
-                  "aporte_composicion_pp": -0.031,
-                  "aporte_intra_pp": 0.065
+                  "peso_desde_pct": 15.97,
+                  "peso_hasta_pct": 15.82,
+                  "tasa_desde": 79.55,
+                  "tasa_hasta": 81.57,
+                  "aporte_composicion_pp": -0.028,
+                  "aporte_intra_pp": 0.321
+                },
+                {
+                  "clave": "25-34",
+                  "peso_desde_pct": 20.47,
+                  "peso_hasta_pct": 18.25,
+                  "tasa_desde": 81.49,
+                  "tasa_hasta": 83.07,
+                  "aporte_composicion_pp": -0.44,
+                  "aporte_intra_pp": 0.305
+                },
+                {
+                  "clave": "55-64",
+                  "peso_desde_pct": 13.54,
+                  "peso_hasta_pct": 13.99,
+                  "tasa_desde": 68.6,
+                  "tasa_hasta": 69.31,
+                  "aporte_composicion_pp": 0.03,
+                  "aporte_intra_pp": 0.099
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 62.93,
-              "tasa_hasta": 61.58,
-              "delta_pp": -1.35,
-              "efecto_composicion_pp": 0.038,
-              "efecto_intra_pp": -1.393,
-              "residuo_pp": -0.0,
+              "tasa_desde": 62.65,
+              "tasa_hasta": 62.16,
+              "delta_pp": -0.49,
+              "efecto_composicion_pp": 0.032,
+              "efecto_intra_pp": -0.52,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Metropolitana",
-                  "peso_desde_pct": 41.79,
+                  "peso_desde_pct": 41.81,
                   "peso_hasta_pct": 41.96,
-                  "tasa_desde": 66.35,
-                  "tasa_hasta": 65.52,
-                  "aporte_composicion_pp": 0.007,
-                  "aporte_intra_pp": -0.348
+                  "tasa_desde": 65.95,
+                  "tasa_hasta": 66.31,
+                  "aporte_composicion_pp": 0.006,
+                  "aporte_intra_pp": 0.153
                 },
                 {
                   "clave": "Los Lagos",
-                  "peso_desde_pct": 4.6,
+                  "peso_desde_pct": 4.59,
                   "peso_hasta_pct": 4.56,
-                  "tasa_desde": 60.51,
-                  "tasa_hasta": 56.33,
+                  "tasa_desde": 60.64,
+                  "tasa_hasta": 57.42,
                   "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.191
-                },
-                {
-                  "clave": "Coquimbo",
-                  "peso_desde_pct": 4.23,
-                  "peso_hasta_pct": 4.39,
-                  "tasa_desde": 62.94,
-                  "tasa_hasta": 59.41,
-                  "aporte_composicion_pp": -0.002,
-                  "aporte_intra_pp": -0.152
+                  "aporte_intra_pp": -0.148
                 },
                 {
                   "clave": "Maule",
                   "peso_desde_pct": 5.83,
                   "peso_hasta_pct": 5.84,
-                  "tasa_desde": 58.88,
-                  "tasa_hasta": 56.3,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.15
-                },
-                {
-                  "clave": "Valparaíso",
-                  "peso_desde_pct": 10.23,
-                  "peso_hasta_pct": 10.23,
-                  "tasa_desde": 60.98,
-                  "tasa_hasta": 59.64,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.136
-                },
-                {
-                  "clave": "O'Higgins",
-                  "peso_desde_pct": 5.09,
-                  "peso_hasta_pct": 5.12,
-                  "tasa_desde": 59.73,
-                  "tasa_hasta": 57.84,
+                  "tasa_desde": 58.94,
+                  "tasa_hasta": 56.77,
                   "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.096
+                  "aporte_intra_pp": -0.126
                 },
                 {
-                  "clave": "Biobío",
-                  "peso_desde_pct": 8.66,
-                  "peso_hasta_pct": 8.39,
-                  "tasa_desde": 56.96,
-                  "tasa_hasta": 55.91,
-                  "aporte_composicion_pp": 0.016,
-                  "aporte_intra_pp": -0.09
-                },
-                {
-                  "clave": "Ñuble",
-                  "peso_desde_pct": 2.67,
-                  "peso_hasta_pct": 2.62,
-                  "tasa_desde": 58.09,
-                  "tasa_hasta": 55.41,
-                  "aporte_composicion_pp": 0.003,
-                  "aporte_intra_pp": -0.071
-                },
-                {
-                  "clave": "La Araucanía",
-                  "peso_desde_pct": 5.22,
-                  "peso_hasta_pct": 5.08,
-                  "tasa_desde": 56.98,
-                  "tasa_hasta": 56.02,
-                  "aporte_composicion_pp": 0.008,
-                  "aporte_intra_pp": -0.049
-                },
-                {
-                  "clave": "Los Ríos",
-                  "peso_desde_pct": 2.12,
-                  "peso_hasta_pct": 2.06,
-                  "tasa_desde": 59.74,
-                  "tasa_hasta": 58.39,
-                  "aporte_composicion_pp": 0.002,
-                  "aporte_intra_pp": -0.028
-                },
-                {
-                  "clave": "Arica y Parinacota",
-                  "peso_desde_pct": 1.27,
-                  "peso_hasta_pct": 1.29,
-                  "tasa_desde": 62.22,
-                  "tasa_hasta": 60.26,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.025
-                },
-                {
-                  "clave": "Atacama",
-                  "peso_desde_pct": 1.56,
-                  "peso_hasta_pct": 1.54,
-                  "tasa_desde": 66.89,
-                  "tasa_hasta": 65.73,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.018
-                },
-                {
-                  "clave": "Aysén",
-                  "peso_desde_pct": 0.54,
-                  "peso_hasta_pct": 0.53,
-                  "tasa_desde": 70.14,
-                  "tasa_hasta": 67.58,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.014
-                },
-                {
-                  "clave": "Tarapacá",
-                  "peso_desde_pct": 1.85,
-                  "peso_hasta_pct": 1.96,
-                  "tasa_desde": 65.91,
-                  "tasa_hasta": 65.04,
-                  "aporte_composicion_pp": 0.004,
-                  "aporte_intra_pp": -0.017
+                  "clave": "Coquimbo",
+                  "peso_desde_pct": 4.23,
+                  "peso_hasta_pct": 4.39,
+                  "tasa_desde": 62.4,
+                  "tasa_hasta": 59.85,
+                  "aporte_composicion_pp": -0.002,
+                  "aporte_intra_pp": -0.11
                 },
                 {
                   "clave": "Antofagasta",
                   "peso_desde_pct": 3.42,
                   "peso_hasta_pct": 3.51,
-                  "tasa_desde": 66.15,
-                  "tasa_hasta": 66.0,
+                  "tasa_desde": 64.08,
+                  "tasa_hasta": 67.06,
                   "aporte_composicion_pp": 0.003,
-                  "aporte_intra_pp": -0.005
+                  "aporte_intra_pp": 0.103
+                },
+                {
+                  "clave": "Valparaíso",
+                  "peso_desde_pct": 10.22,
+                  "peso_hasta_pct": 10.23,
+                  "tasa_desde": 60.9,
+                  "tasa_hasta": 59.9,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.102
+                },
+                {
+                  "clave": "La Araucanía",
+                  "peso_desde_pct": 5.21,
+                  "peso_hasta_pct": 5.08,
+                  "tasa_desde": 57.23,
+                  "tasa_hasta": 55.89,
+                  "aporte_composicion_pp": 0.008,
+                  "aporte_intra_pp": -0.069
+                },
+                {
+                  "clave": "Los Ríos",
+                  "peso_desde_pct": 2.11,
+                  "peso_hasta_pct": 2.06,
+                  "tasa_desde": 60.66,
+                  "tasa_hasta": 58.17,
+                  "aporte_composicion_pp": 0.002,
+                  "aporte_intra_pp": -0.052
+                },
+                {
+                  "clave": "O'Higgins",
+                  "peso_desde_pct": 5.09,
+                  "peso_hasta_pct": 5.12,
+                  "tasa_desde": 59.31,
+                  "tasa_hasta": 58.51,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.041
+                },
+                {
+                  "clave": "Biobío",
+                  "peso_desde_pct": 8.65,
+                  "peso_hasta_pct": 8.38,
+                  "tasa_desde": 57.14,
+                  "tasa_hasta": 56.52,
+                  "aporte_composicion_pp": 0.015,
+                  "aporte_intra_pp": -0.054
+                },
+                {
+                  "clave": "Ñuble",
+                  "peso_desde_pct": 2.67,
+                  "peso_hasta_pct": 2.62,
+                  "tasa_desde": 57.99,
+                  "tasa_hasta": 56.74,
+                  "aporte_composicion_pp": 0.003,
+                  "aporte_intra_pp": -0.033
+                },
+                {
+                  "clave": "Arica y Parinacota",
+                  "peso_desde_pct": 1.27,
+                  "peso_hasta_pct": 1.29,
+                  "tasa_desde": 62.47,
+                  "tasa_hasta": 60.38,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.027
+                },
+                {
+                  "clave": "Atacama",
+                  "peso_desde_pct": 1.56,
+                  "peso_hasta_pct": 1.54,
+                  "tasa_desde": 65.9,
+                  "tasa_hasta": 64.56,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.021
+                },
+                {
+                  "clave": "Aysén",
+                  "peso_desde_pct": 0.54,
+                  "peso_hasta_pct": 0.53,
+                  "tasa_desde": 71.2,
+                  "tasa_hasta": 69.12,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.011
+                },
+                {
+                  "clave": "Tarapacá",
+                  "peso_desde_pct": 1.85,
+                  "peso_hasta_pct": 1.96,
+                  "tasa_desde": 64.03,
+                  "tasa_hasta": 64.52,
+                  "aporte_composicion_pp": 0.002,
+                  "aporte_intra_pp": 0.009
                 },
                 {
                   "clave": "Magallanes",
                   "peso_desde_pct": 0.93,
                   "peso_hasta_pct": 0.93,
-                  "tasa_desde": 68.07,
-                  "tasa_hasta": 67.97,
+                  "tasa_desde": 67.25,
+                  "tasa_hasta": 68.04,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.001
+                  "aporte_intra_pp": 0.007
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 62.93,
-              "tasa_hasta": 61.58,
-              "delta_pp": -1.35,
-              "efecto_composicion_pp": 0.153,
-              "efecto_intra_pp": -1.508,
+              "tasa_desde": 62.65,
+              "tasa_hasta": 62.16,
+              "delta_pp": -0.49,
+              "efecto_composicion_pp": 0.148,
+              "efecto_intra_pp": -0.635,
               "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 92.54,
-                  "peso_hasta_pct": 91.77,
-                  "tasa_desde": 61.45,
-                  "tasa_hasta": 59.96,
+                  "peso_desde_pct": 92.45,
+                  "peso_hasta_pct": 91.7,
+                  "tasa_desde": 61.21,
+                  "tasa_hasta": 60.49,
                   "aporte_composicion_pp": 0.012,
-                  "aporte_intra_pp": -1.375
+                  "aporte_intra_pp": -0.665
                 },
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 7.46,
-                  "peso_hasta_pct": 8.23,
-                  "tasa_desde": 81.3,
-                  "tasa_hasta": 79.61,
-                  "aporte_composicion_pp": 0.141,
-                  "aporte_intra_pp": -0.133
+                  "peso_desde_pct": 7.55,
+                  "peso_hasta_pct": 8.3,
+                  "tasa_desde": 80.23,
+                  "tasa_hasta": 80.62,
+                  "aporte_composicion_pp": 0.136,
+                  "aporte_intra_pp": 0.031
                 }
               ]
             }
@@ -1441,279 +1441,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 58.31,
-              "tasa_hasta": 55.54,
-              "delta_pp": -2.77,
+              "tasa_desde": 58.17,
+              "tasa_hasta": 55.96,
+              "delta_pp": -2.21,
               "efecto_composicion_pp": 0.009,
-              "efecto_intra_pp": -2.783,
-              "residuo_pp": -0.0,
+              "efecto_intra_pp": -2.224,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Hombre",
                   "peso_desde_pct": 48.94,
                   "peso_hasta_pct": 48.99,
-                  "tasa_desde": 68.42,
-                  "tasa_hasta": 63.87,
+                  "tasa_desde": 68.48,
+                  "tasa_hasta": 64.21,
                   "aporte_composicion_pp": 0.005,
-                  "aporte_intra_pp": -2.225
+                  "aporte_intra_pp": -2.092
                 },
                 {
                   "clave": "Mujer",
                   "peso_desde_pct": 51.06,
                   "peso_hasta_pct": 51.01,
-                  "tasa_desde": 48.63,
-                  "tasa_hasta": 47.54,
-                  "aporte_composicion_pp": 0.005,
-                  "aporte_intra_pp": -0.557
+                  "tasa_desde": 48.29,
+                  "tasa_hasta": 48.03,
+                  "aporte_composicion_pp": 0.004,
+                  "aporte_intra_pp": -0.132
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 58.31,
-              "tasa_hasta": 55.54,
-              "delta_pp": -2.77,
-              "efecto_composicion_pp": -0.434,
-              "efecto_intra_pp": -2.339,
+              "tasa_desde": 58.17,
+              "tasa_hasta": 55.96,
+              "delta_pp": -2.21,
+              "efecto_composicion_pp": -0.459,
+              "efecto_intra_pp": -1.756,
               "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "65 y más",
-                  "peso_desde_pct": 14.72,
-                  "peso_hasta_pct": 17.97,
-                  "tasa_desde": 24.62,
-                  "tasa_hasta": 20.52,
-                  "aporte_composicion_pp": -1.114,
-                  "aporte_intra_pp": -0.672
+                  "peso_desde_pct": 14.75,
+                  "peso_hasta_pct": 18.01,
+                  "tasa_desde": 24.32,
+                  "tasa_hasta": 20.77,
+                  "aporte_composicion_pp": -1.125,
+                  "aporte_intra_pp": -0.582
                 },
                 {
                   "clave": "25-34",
-                  "peso_desde_pct": 20.45,
-                  "peso_hasta_pct": 18.31,
-                  "tasa_desde": 73.88,
-                  "tasa_hasta": 72.31,
-                  "aporte_composicion_pp": -0.346,
-                  "aporte_intra_pp": -0.304
-                },
-                {
-                  "clave": "55-64",
-                  "peso_desde_pct": 13.53,
-                  "peso_hasta_pct": 14.0,
-                  "tasa_desde": 66.22,
-                  "tasa_hasta": 63.3,
-                  "aporte_composicion_pp": 0.036,
-                  "aporte_intra_pp": -0.401
-                },
-                {
-                  "clave": "45-54",
-                  "peso_desde_pct": 15.98,
-                  "peso_hasta_pct": 15.81,
-                  "tasa_desde": 76.31,
-                  "tasa_hasta": 74.26,
-                  "aporte_composicion_pp": -0.031,
-                  "aporte_intra_pp": -0.325
+                  "peso_desde_pct": 20.47,
+                  "peso_hasta_pct": 18.25,
+                  "tasa_desde": 74.31,
+                  "tasa_hasta": 72.83,
+                  "aporte_composicion_pp": -0.365,
+                  "aporte_intra_pp": -0.287
                 },
                 {
                   "clave": "35-44",
                   "peso_desde_pct": 17.7,
-                  "peso_hasta_pct": 18.73,
-                  "tasa_desde": 78.26,
-                  "tasa_hasta": 78.64,
-                  "aporte_composicion_pp": 0.221,
-                  "aporte_intra_pp": 0.069
+                  "peso_hasta_pct": 18.74,
+                  "tasa_desde": 78.22,
+                  "tasa_hasta": 78.91,
+                  "aporte_composicion_pp": 0.224,
+                  "aporte_intra_pp": 0.127
+                },
+                {
+                  "clave": "55-64",
+                  "peso_desde_pct": 13.54,
+                  "peso_hasta_pct": 13.99,
+                  "tasa_desde": 66.11,
+                  "tasa_hasta": 64.23,
+                  "aporte_composicion_pp": 0.037,
+                  "aporte_intra_pp": -0.259
                 },
                 {
                   "clave": "15-24",
-                  "peso_desde_pct": 17.61,
-                  "peso_hasta_pct": 15.19,
-                  "tasa_desde": 25.96,
-                  "tasa_hasta": 21.65,
-                  "aporte_composicion_pp": 0.8,
-                  "aporte_intra_pp": -0.707
+                  "peso_desde_pct": 17.57,
+                  "peso_hasta_pct": 15.18,
+                  "tasa_desde": 25.73,
+                  "tasa_hasta": 21.53,
+                  "aporte_composicion_pp": 0.798,
+                  "aporte_intra_pp": -0.688
+                },
+                {
+                  "clave": "45-54",
+                  "peso_desde_pct": 15.97,
+                  "peso_hasta_pct": 15.82,
+                  "tasa_desde": 75.5,
+                  "tasa_hasta": 75.08,
+                  "aporte_composicion_pp": -0.028,
+                  "aporte_intra_pp": -0.066
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 58.31,
-              "tasa_hasta": 55.54,
-              "delta_pp": -2.77,
-              "efecto_composicion_pp": 0.036,
-              "efecto_intra_pp": -2.81,
-              "residuo_pp": -0.0,
+              "tasa_desde": 58.17,
+              "tasa_hasta": 55.96,
+              "delta_pp": -2.21,
+              "efecto_composicion_pp": 0.031,
+              "efecto_intra_pp": -2.246,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Metropolitana",
-                  "peso_desde_pct": 41.79,
+                  "peso_desde_pct": 41.81,
                   "peso_hasta_pct": 41.96,
-                  "tasa_desde": 60.98,
-                  "tasa_hasta": 58.74,
-                  "aporte_composicion_pp": 0.005,
-                  "aporte_intra_pp": -0.938
-                },
-                {
-                  "clave": "Los Lagos",
-                  "peso_desde_pct": 4.6,
-                  "peso_hasta_pct": 4.56,
-                  "tasa_desde": 58.61,
-                  "tasa_hasta": 52.0,
-                  "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.303
+                  "tasa_desde": 60.73,
+                  "tasa_hasta": 59.33,
+                  "aporte_composicion_pp": 0.004,
+                  "aporte_intra_pp": -0.585
                 },
                 {
                   "clave": "Valparaíso",
-                  "peso_desde_pct": 10.23,
+                  "peso_desde_pct": 10.22,
                   "peso_hasta_pct": 10.23,
-                  "tasa_desde": 56.66,
-                  "tasa_hasta": 53.75,
+                  "tasa_desde": 56.78,
+                  "tasa_hasta": 54.01,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.284
+                },
+                {
+                  "clave": "Los Lagos",
+                  "peso_desde_pct": 4.59,
+                  "peso_hasta_pct": 4.56,
+                  "tasa_desde": 58.68,
+                  "tasa_hasta": 52.96,
                   "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.297
+                  "aporte_intra_pp": -0.262
                 },
                 {
                   "clave": "Maule",
                   "peso_desde_pct": 5.83,
                   "peso_hasta_pct": 5.84,
-                  "tasa_desde": 54.88,
-                  "tasa_hasta": 50.86,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.234
+                  "tasa_desde": 54.73,
+                  "tasa_hasta": 50.61,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.241
                 },
                 {
                   "clave": "Biobío",
-                  "peso_desde_pct": 8.66,
-                  "peso_hasta_pct": 8.39,
-                  "tasa_desde": 52.67,
-                  "tasa_hasta": 50.05,
-                  "aporte_composicion_pp": 0.015,
-                  "aporte_intra_pp": -0.224
+                  "peso_desde_pct": 8.65,
+                  "peso_hasta_pct": 8.38,
+                  "tasa_desde": 52.98,
+                  "tasa_hasta": 50.55,
+                  "aporte_composicion_pp": 0.014,
+                  "aporte_intra_pp": -0.207
                 },
                 {
                   "clave": "Coquimbo",
                   "peso_desde_pct": 4.23,
                   "peso_hasta_pct": 4.39,
-                  "tasa_desde": 58.75,
-                  "tasa_hasta": 54.08,
+                  "tasa_desde": 58.52,
+                  "tasa_hasta": 54.46,
                   "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.201
+                  "aporte_intra_pp": -0.175
                 },
                 {
                   "clave": "O'Higgins",
                   "peso_desde_pct": 5.09,
                   "peso_hasta_pct": 5.12,
-                  "tasa_desde": 55.32,
-                  "tasa_hasta": 51.54,
+                  "tasa_desde": 54.78,
+                  "tasa_hasta": 51.88,
                   "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.193
+                  "aporte_intra_pp": -0.148
                 },
                 {
                   "clave": "La Araucanía",
-                  "peso_desde_pct": 5.22,
+                  "peso_desde_pct": 5.21,
                   "peso_hasta_pct": 5.08,
-                  "tasa_desde": 52.95,
-                  "tasa_hasta": 50.78,
+                  "tasa_desde": 53.55,
+                  "tasa_hasta": 50.63,
                   "aporte_composicion_pp": 0.007,
-                  "aporte_intra_pp": -0.112
+                  "aporte_intra_pp": -0.15
+                },
+                {
+                  "clave": "Los Ríos",
+                  "peso_desde_pct": 2.11,
+                  "peso_hasta_pct": 2.06,
+                  "tasa_desde": 57.32,
+                  "tasa_hasta": 52.39,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": -0.103
                 },
                 {
                   "clave": "Ñuble",
                   "peso_desde_pct": 2.67,
                   "peso_hasta_pct": 2.62,
-                  "tasa_desde": 52.84,
-                  "tasa_hasta": 48.86,
+                  "tasa_desde": 53.5,
+                  "tasa_hasta": 50.16,
                   "aporte_composicion_pp": 0.003,
-                  "aporte_intra_pp": -0.105
-                },
-                {
-                  "clave": "Los Ríos",
-                  "peso_desde_pct": 2.12,
-                  "peso_hasta_pct": 2.06,
-                  "tasa_desde": 56.8,
-                  "tasa_hasta": 52.64,
-                  "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.087
-                },
-                {
-                  "clave": "Tarapacá",
-                  "peso_desde_pct": 1.85,
-                  "peso_hasta_pct": 1.96,
-                  "tasa_desde": 61.69,
-                  "tasa_hasta": 59.48,
-                  "aporte_composicion_pp": 0.004,
-                  "aporte_intra_pp": -0.042
-                },
-                {
-                  "clave": "Arica y Parinacota",
-                  "peso_desde_pct": 1.27,
-                  "peso_hasta_pct": 1.29,
-                  "tasa_desde": 58.17,
-                  "tasa_hasta": 55.57,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.033
-                },
-                {
-                  "clave": "Atacama",
-                  "peso_desde_pct": 1.56,
-                  "peso_hasta_pct": 1.54,
-                  "tasa_desde": 61.48,
-                  "tasa_hasta": 59.97,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": -0.023
-                },
-                {
-                  "clave": "Magallanes",
-                  "peso_desde_pct": 0.93,
-                  "peso_hasta_pct": 0.93,
-                  "tasa_desde": 65.24,
-                  "tasa_hasta": 63.59,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.015
+                  "aporte_intra_pp": -0.088
                 },
                 {
                   "clave": "Antofagasta",
                   "peso_desde_pct": 3.42,
                   "peso_hasta_pct": 3.51,
-                  "tasa_desde": 61.28,
-                  "tasa_hasta": 61.55,
+                  "tasa_desde": 60.13,
+                  "tasa_hasta": 62.38,
                   "aporte_composicion_pp": 0.004,
-                  "aporte_intra_pp": 0.009
+                  "aporte_intra_pp": 0.078
+                },
+                {
+                  "clave": "Arica y Parinacota",
+                  "peso_desde_pct": 1.27,
+                  "peso_hasta_pct": 1.29,
+                  "tasa_desde": 58.59,
+                  "tasa_hasta": 56.34,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": -0.029
+                },
+                {
+                  "clave": "Atacama",
+                  "peso_desde_pct": 1.56,
+                  "peso_hasta_pct": 1.54,
+                  "tasa_desde": 60.15,
+                  "tasa_hasta": 58.66,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": -0.023
                 },
                 {
                   "clave": "Aysén",
                   "peso_desde_pct": 0.54,
                   "peso_hasta_pct": 0.53,
-                  "tasa_desde": 66.83,
-                  "tasa_hasta": 64.88,
+                  "tasa_desde": 67.91,
+                  "tasa_hasta": 66.03,
                   "aporte_composicion_pp": -0.001,
                   "aporte_intra_pp": -0.01
+                },
+                {
+                  "clave": "Tarapacá",
+                  "peso_desde_pct": 1.85,
+                  "peso_hasta_pct": 1.96,
+                  "tasa_desde": 59.87,
+                  "tasa_hasta": 59.23,
+                  "aporte_composicion_pp": 0.003,
+                  "aporte_intra_pp": -0.012
+                },
+                {
+                  "clave": "Magallanes",
+                  "peso_desde_pct": 0.93,
+                  "peso_hasta_pct": 0.93,
+                  "tasa_desde": 64.2,
+                  "tasa_hasta": 63.43,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.007
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 58.31,
-              "tasa_hasta": 55.54,
-              "delta_pp": -2.77,
-              "efecto_composicion_pp": 0.146,
-              "efecto_intra_pp": -2.919,
+              "tasa_desde": 58.17,
+              "tasa_hasta": 55.96,
+              "delta_pp": -2.21,
+              "efecto_composicion_pp": 0.148,
+              "efecto_intra_pp": -2.363,
               "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 92.54,
-                  "peso_hasta_pct": 91.77,
-                  "tasa_desde": 57.0,
-                  "tasa_hasta": 53.88,
-                  "aporte_composicion_pp": 0.011,
-                  "aporte_intra_pp": -2.878
+                  "peso_desde_pct": 92.45,
+                  "peso_hasta_pct": 91.7,
+                  "tasa_desde": 56.74,
+                  "tasa_hasta": 54.28,
+                  "aporte_composicion_pp": 0.012,
+                  "aporte_intra_pp": -2.262
                 },
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 7.46,
-                  "peso_hasta_pct": 8.23,
-                  "tasa_desde": 74.55,
-                  "tasa_hasta": 74.03,
-                  "aporte_composicion_pp": 0.134,
-                  "aporte_intra_pp": -0.041
+                  "peso_desde_pct": 7.55,
+                  "peso_hasta_pct": 8.3,
+                  "tasa_desde": 75.74,
+                  "tasa_hasta": 74.47,
+                  "aporte_composicion_pp": 0.136,
+                  "aporte_intra_pp": -0.101
                 }
               ]
             }
@@ -1731,279 +1731,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 8.12,
-              "tasa_hasta": 9.8,
-              "delta_pp": 1.68,
-              "efecto_composicion_pp": 0.065,
-              "efecto_intra_pp": 1.613,
+              "tasa_desde": 7.81,
+              "tasa_hasta": 9.98,
+              "delta_pp": 2.16,
+              "efecto_composicion_pp": 0.07,
+              "efecto_intra_pp": 2.092,
               "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Hombre",
-                  "peso_desde_pct": 60.05,
-                  "peso_hasta_pct": 56.02,
-                  "tasa_desde": 7.31,
-                  "tasa_hasta": 9.28,
-                  "aporte_composicion_pp": 0.027,
-                  "aporte_intra_pp": 1.145
+                  "peso_desde_pct": 60.02,
+                  "peso_hasta_pct": 55.87,
+                  "tasa_desde": 6.97,
+                  "tasa_hasta": 9.42,
+                  "aporte_composicion_pp": 0.029,
+                  "aporte_intra_pp": 1.423
                 },
                 {
                   "clave": "Mujer",
-                  "peso_desde_pct": 39.95,
-                  "peso_hasta_pct": 43.98,
-                  "tasa_desde": 9.35,
-                  "tasa_hasta": 10.46,
-                  "aporte_composicion_pp": 0.038,
-                  "aporte_intra_pp": 0.468
+                  "peso_desde_pct": 39.98,
+                  "peso_hasta_pct": 44.13,
+                  "tasa_desde": 9.09,
+                  "tasa_hasta": 10.68,
+                  "aporte_composicion_pp": 0.041,
+                  "aporte_intra_pp": 0.669
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 8.12,
-              "tasa_hasta": 9.8,
-              "delta_pp": 1.68,
-              "efecto_composicion_pp": -1.025,
-              "efecto_intra_pp": 2.703,
-              "residuo_pp": -0.0,
+              "tasa_desde": 7.81,
+              "tasa_hasta": 9.98,
+              "delta_pp": 2.16,
+              "efecto_composicion_pp": -1.06,
+              "efecto_intra_pp": 3.222,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "25-34",
-                  "peso_desde_pct": 25.43,
-                  "peso_hasta_pct": 24.56,
-                  "tasa_desde": 9.18,
-                  "tasa_hasta": 12.47,
-                  "aporte_composicion_pp": -0.016,
-                  "aporte_intra_pp": 0.824
+                  "peso_desde_pct": 25.32,
+                  "peso_hasta_pct": 24.39,
+                  "tasa_desde": 8.78,
+                  "tasa_hasta": 12.32,
+                  "aporte_composicion_pp": -0.015,
+                  "aporte_intra_pp": 0.879
                 },
                 {
                   "clave": "45-54",
-                  "peso_desde_pct": 20.81,
-                  "peso_hasta_pct": 20.7,
-                  "tasa_desde": 5.41,
-                  "tasa_hasta": 7.88,
-                  "aporte_composicion_pp": 0.003,
-                  "aporte_intra_pp": 0.511
+                  "peso_desde_pct": 20.82,
+                  "peso_hasta_pct": 20.75,
+                  "tasa_desde": 4.73,
+                  "tasa_hasta": 7.95,
+                  "aporte_composicion_pp": 0.002,
+                  "aporte_intra_pp": 0.67
                 },
                 {
                   "clave": "35-44",
-                  "peso_desde_pct": 24.52,
-                  "peso_hasta_pct": 25.92,
-                  "tasa_desde": 6.69,
-                  "tasa_hasta": 7.72,
-                  "aporte_composicion_pp": -0.025,
-                  "aporte_intra_pp": 0.259
+                  "peso_desde_pct": 24.54,
+                  "peso_hasta_pct": 25.86,
+                  "tasa_desde": 6.39,
+                  "tasa_hasta": 7.98,
+                  "aporte_composicion_pp": -0.023,
+                  "aporte_intra_pp": 0.401
                 },
                 {
                   "clave": "55-64",
-                  "peso_desde_pct": 11.88,
-                  "peso_hasta_pct": 15.47,
-                  "tasa_desde": 4.56,
-                  "tasa_hasta": 6.99,
-                  "aporte_composicion_pp": -0.114,
-                  "aporte_intra_pp": 0.331
+                  "peso_desde_pct": 12.12,
+                  "peso_hasta_pct": 15.6,
+                  "tasa_desde": 4.23,
+                  "tasa_hasta": 7.33,
+                  "aporte_composicion_pp": -0.108,
+                  "aporte_intra_pp": 0.431
                 },
                 {
                   "clave": "15-24",
-                  "peso_desde_pct": 13.31,
-                  "peso_hasta_pct": 7.06,
-                  "tasa_desde": 17.78,
-                  "tasa_hasta": 24.39,
-                  "aporte_composicion_pp": -0.758,
-                  "aporte_intra_pp": 0.673
+                  "peso_desde_pct": 13.14,
+                  "peso_hasta_pct": 7.05,
+                  "tasa_desde": 18.55,
+                  "tasa_hasta": 25.38,
+                  "aporte_composicion_pp": -0.796,
+                  "aporte_intra_pp": 0.69
                 },
                 {
                   "clave": "65 y más",
-                  "peso_desde_pct": 4.05,
-                  "peso_hasta_pct": 6.29,
-                  "tasa_desde": 2.84,
-                  "tasa_hasta": 4.85,
-                  "aporte_composicion_pp": -0.115,
-                  "aporte_intra_pp": 0.104
+                  "peso_desde_pct": 4.06,
+                  "peso_hasta_pct": 6.34,
+                  "tasa_desde": 2.22,
+                  "tasa_hasta": 5.11,
+                  "aporte_composicion_pp": -0.119,
+                  "aporte_intra_pp": 0.15
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 8.12,
-              "tasa_hasta": 9.8,
-              "delta_pp": 1.68,
-              "efecto_composicion_pp": -0.026,
-              "efecto_intra_pp": 1.704,
+              "tasa_desde": 7.81,
+              "tasa_hasta": 9.98,
+              "delta_pp": 2.16,
+              "efecto_composicion_pp": -0.015,
+              "efecto_intra_pp": 2.176,
               "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Metropolitana",
-                  "peso_desde_pct": 42.9,
-                  "peso_hasta_pct": 44.65,
-                  "tasa_desde": 7.89,
-                  "tasa_hasta": 10.35,
-                  "aporte_composicion_pp": 0.003,
-                  "aporte_intra_pp": 1.075
+                  "peso_desde_pct": 42.6,
+                  "peso_hasta_pct": 44.76,
+                  "tasa_desde": 7.64,
+                  "tasa_hasta": 10.53,
+                  "aporte_composicion_pp": 0.004,
+                  "aporte_intra_pp": 1.261
                 },
                 {
                   "clave": "Maule",
-                  "peso_desde_pct": 5.25,
+                  "peso_desde_pct": 5.34,
                   "peso_hasta_pct": 5.34,
-                  "tasa_desde": 7.1,
-                  "tasa_hasta": 9.65,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 0.135
-                },
-                {
-                  "clave": "O'Higgins",
-                  "peso_desde_pct": 5.06,
-                  "peso_hasta_pct": 4.81,
-                  "tasa_desde": 8.45,
-                  "tasa_hasta": 10.89,
-                  "aporte_composicion_pp": -0.002,
-                  "aporte_intra_pp": 0.12
+                  "tasa_desde": 6.64,
+                  "tasa_hasta": 10.87,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": 0.226
                 },
                 {
                   "clave": "Biobío",
-                  "peso_desde_pct": 8.74,
-                  "peso_hasta_pct": 7.61,
-                  "tasa_desde": 9.24,
-                  "tasa_hasta": 10.48,
-                  "aporte_composicion_pp": -0.01,
-                  "aporte_intra_pp": 0.101
+                  "peso_desde_pct": 8.8,
+                  "peso_hasta_pct": 7.62,
+                  "tasa_desde": 8.12,
+                  "tasa_hasta": 10.56,
+                  "aporte_composicion_pp": -0.005,
+                  "aporte_intra_pp": 0.2
                 },
                 {
-                  "clave": "Tarapacá",
-                  "peso_desde_pct": 1.81,
-                  "peso_hasta_pct": 2.07,
-                  "tasa_desde": 4.02,
-                  "tasa_hasta": 8.54,
-                  "aporte_composicion_pp": -0.007,
-                  "aporte_intra_pp": 0.088
+                  "clave": "O'Higgins",
+                  "peso_desde_pct": 5.09,
+                  "peso_hasta_pct": 4.82,
+                  "tasa_desde": 8.71,
+                  "tasa_hasta": 11.33,
+                  "aporte_composicion_pp": -0.003,
+                  "aporte_intra_pp": 0.13
+                },
+                {
+                  "clave": "Valparaíso",
+                  "peso_desde_pct": 10.15,
+                  "peso_hasta_pct": 9.86,
+                  "tasa_desde": 8.92,
+                  "tasa_hasta": 9.84,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.092
                 },
                 {
                   "clave": "Ñuble",
-                  "peso_desde_pct": 2.51,
-                  "peso_hasta_pct": 2.35,
-                  "tasa_desde": 8.63,
-                  "tasa_hasta": 11.82,
-                  "aporte_composicion_pp": -0.002,
-                  "aporte_intra_pp": 0.078
+                  "peso_desde_pct": 2.48,
+                  "peso_hasta_pct": 2.39,
+                  "tasa_desde": 8.62,
+                  "tasa_hasta": 11.6,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.072
                 },
                 {
-                  "clave": "Antofagasta",
-                  "peso_desde_pct": 3.31,
-                  "peso_hasta_pct": 3.76,
-                  "tasa_desde": 7.77,
-                  "tasa_hasta": 6.74,
-                  "aporte_composicion_pp": -0.008,
-                  "aporte_intra_pp": -0.036
+                  "clave": "La Araucanía",
+                  "peso_desde_pct": 5.28,
+                  "peso_hasta_pct": 4.57,
+                  "tasa_desde": 8.21,
+                  "tasa_hasta": 9.4,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": 0.059
+                },
+                {
+                  "clave": "Tarapacá",
+                  "peso_desde_pct": 1.76,
+                  "peso_hasta_pct": 2.03,
+                  "tasa_desde": 5.01,
+                  "tasa_hasta": 8.21,
+                  "aporte_composicion_pp": -0.006,
+                  "aporte_intra_pp": 0.061
                 },
                 {
                   "clave": "Atacama",
                   "peso_desde_pct": 1.66,
-                  "peso_hasta_pct": 1.64,
-                  "tasa_desde": 6.17,
-                  "tasa_hasta": 8.75,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.043
+                  "peso_hasta_pct": 1.6,
+                  "tasa_desde": 6.97,
+                  "tasa_hasta": 9.15,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": 0.036
                 },
                 {
                   "clave": "Coquimbo",
-                  "peso_desde_pct": 3.98,
+                  "peso_desde_pct": 3.99,
                   "peso_hasta_pct": 4.23,
-                  "tasa_desde": 7.96,
-                  "tasa_hasta": 8.97,
+                  "tasa_desde": 8.19,
+                  "tasa_hasta": 9.01,
                   "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 0.042
-                },
-                {
-                  "clave": "La Araucanía",
-                  "peso_desde_pct": 5.27,
-                  "peso_hasta_pct": 4.62,
-                  "tasa_desde": 8.56,
-                  "tasa_hasta": 9.36,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.04
-                },
-                {
-                  "clave": "Los Ríos",
-                  "peso_desde_pct": 1.97,
-                  "peso_hasta_pct": 1.96,
-                  "tasa_desde": 9.07,
-                  "tasa_hasta": 9.84,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.015
+                  "aporte_intra_pp": 0.034
                 },
                 {
                   "clave": "Los Lagos",
-                  "peso_desde_pct": 4.52,
-                  "peso_hasta_pct": 4.17,
-                  "tasa_desde": 7.51,
-                  "tasa_hasta": 7.69,
+                  "peso_desde_pct": 4.59,
+                  "peso_hasta_pct": 4.21,
+                  "tasa_desde": 7.27,
+                  "tasa_hasta": 7.76,
                   "aporte_composicion_pp": 0.005,
-                  "aporte_intra_pp": 0.008
+                  "aporte_intra_pp": 0.021
+                },
+                {
+                  "clave": "Arica y Parinacota",
+                  "peso_desde_pct": 1.29,
+                  "peso_hasta_pct": 1.26,
+                  "tasa_desde": 8.45,
+                  "tasa_hasta": 6.69,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": -0.022
+                },
+                {
+                  "clave": "Antofagasta",
+                  "peso_desde_pct": 3.39,
+                  "peso_hasta_pct": 3.79,
+                  "tasa_desde": 7.35,
+                  "tasa_hasta": 6.98,
+                  "aporte_composicion_pp": -0.007,
+                  "aporte_intra_pp": -0.013
+                },
+                {
+                  "clave": "Magallanes",
+                  "peso_desde_pct": 0.94,
+                  "peso_hasta_pct": 1.02,
+                  "tasa_desde": 5.17,
+                  "tasa_hasta": 6.78,
+                  "aporte_composicion_pp": -0.002,
+                  "aporte_intra_pp": 0.016
+                },
+                {
+                  "clave": "Los Ríos",
+                  "peso_desde_pct": 2.0,
+                  "peso_hasta_pct": 1.93,
+                  "tasa_desde": 9.45,
+                  "tasa_hasta": 9.94,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.01
                 },
                 {
                   "clave": "Aysén",
                   "peso_desde_pct": 0.63,
-                  "peso_hasta_pct": 0.58,
-                  "tasa_desde": 5.54,
-                  "tasa_hasta": 4.0,
+                  "peso_hasta_pct": 0.59,
+                  "tasa_desde": 5.26,
+                  "tasa_hasta": 4.47,
                   "aporte_composicion_pp": 0.002,
-                  "aporte_intra_pp": -0.009
-                },
-                {
-                  "clave": "Magallanes",
-                  "peso_desde_pct": 0.89,
-                  "peso_hasta_pct": 1.02,
-                  "tasa_desde": 6.71,
-                  "tasa_hasta": 6.44,
-                  "aporte_composicion_pp": -0.003,
-                  "aporte_intra_pp": -0.003
-                },
-                {
-                  "clave": "Arica y Parinacota",
-                  "peso_desde_pct": 1.3,
-                  "peso_hasta_pct": 1.26,
-                  "tasa_desde": 7.45,
-                  "tasa_hasta": 7.78,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": 0.004
-                },
-                {
-                  "clave": "Valparaíso",
-                  "peso_desde_pct": 10.21,
-                  "peso_hasta_pct": 9.91,
-                  "tasa_desde": 9.84,
-                  "tasa_hasta": 9.88,
-                  "aporte_composicion_pp": -0.003,
-                  "aporte_intra_pp": 0.004
+                  "aporte_intra_pp": -0.005
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 8.12,
-              "tasa_hasta": 9.8,
-              "delta_pp": 1.68,
-              "efecto_composicion_pp": -0.328,
-              "efecto_intra_pp": 2.006,
-              "residuo_pp": 0.0,
+              "tasa_desde": 7.81,
+              "tasa_hasta": 9.98,
+              "delta_pp": 2.16,
+              "efecto_composicion_pp": -0.258,
+              "efecto_intra_pp": 2.42,
+              "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 98.42,
-                  "peso_hasta_pct": 89.36,
-                  "tasa_desde": 8.19,
-                  "tasa_hasta": 10.14,
-                  "aporte_composicion_pp": -0.018,
-                  "aporte_intra_pp": 1.827
+                  "peso_desde_pct": 98.44,
+                  "peso_hasta_pct": 89.23,
+                  "tasa_desde": 7.86,
+                  "tasa_hasta": 10.26,
+                  "aporte_composicion_pp": -0.015,
+                  "aporte_intra_pp": 2.251
                 },
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 1.58,
-                  "peso_hasta_pct": 10.64,
-                  "tasa_desde": 4.08,
-                  "tasa_hasta": 7.0,
-                  "aporte_composicion_pp": -0.31,
-                  "aporte_intra_pp": 0.179
+                  "peso_desde_pct": 1.56,
+                  "peso_hasta_pct": 10.77,
+                  "tasa_desde": 4.89,
+                  "tasa_hasta": 7.63,
+                  "aporte_composicion_pp": -0.243,
+                  "aporte_intra_pp": 0.169
                 }
               ]
             }
@@ -2014,279 +2014,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 60.37,
-              "tasa_hasta": 61.58,
-              "delta_pp": 1.2,
-              "efecto_composicion_pp": 0.059,
-              "efecto_intra_pp": 1.145,
+              "tasa_desde": 60.29,
+              "tasa_hasta": 62.16,
+              "delta_pp": 1.87,
+              "efecto_composicion_pp": 0.058,
+              "efecto_intra_pp": 1.809,
               "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "Mujer",
                   "peso_desde_pct": 51.27,
                   "peso_hasta_pct": 51.01,
-                  "tasa_desde": 47.05,
-                  "tasa_hasta": 53.09,
-                  "aporte_composicion_pp": 0.029,
-                  "aporte_intra_pp": 3.093
+                  "tasa_desde": 47.02,
+                  "tasa_hasta": 53.77,
+                  "aporte_composicion_pp": 0.028,
+                  "aporte_intra_pp": 3.453
                 },
                 {
                   "clave": "Hombre",
                   "peso_desde_pct": 48.73,
                   "peso_hasta_pct": 48.99,
-                  "tasa_desde": 74.39,
-                  "tasa_hasta": 70.41,
+                  "tasa_desde": 74.26,
+                  "tasa_hasta": 70.89,
                   "aporte_composicion_pp": 0.03,
-                  "aporte_intra_pp": -1.947
+                  "aporte_intra_pp": -1.644
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 60.37,
-              "tasa_hasta": 61.58,
-              "delta_pp": 1.2,
-              "efecto_composicion_pp": -0.777,
-              "efecto_intra_pp": 1.98,
+              "tasa_desde": 60.29,
+              "tasa_hasta": 62.16,
+              "delta_pp": 1.87,
+              "efecto_composicion_pp": -0.749,
+              "efecto_intra_pp": 2.615,
               "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "65 y más",
-                  "peso_desde_pct": 12.05,
-                  "peso_hasta_pct": 17.97,
-                  "tasa_desde": 20.26,
-                  "tasa_hasta": 21.56,
-                  "aporte_composicion_pp": -2.369,
-                  "aporte_intra_pp": 0.195
+                  "peso_desde_pct": 12.07,
+                  "peso_hasta_pct": 18.01,
+                  "tasa_desde": 20.3,
+                  "tasa_hasta": 21.89,
+                  "aporte_composicion_pp": -2.383,
+                  "aporte_intra_pp": 0.239
                 },
                 {
                   "clave": "35-44",
-                  "peso_desde_pct": 18.48,
-                  "peso_hasta_pct": 18.73,
-                  "tasa_desde": 80.12,
-                  "tasa_hasta": 85.21,
-                  "aporte_composicion_pp": 0.055,
-                  "aporte_intra_pp": 0.947
+                  "peso_desde_pct": 18.46,
+                  "peso_hasta_pct": 18.74,
+                  "tasa_desde": 80.14,
+                  "tasa_hasta": 85.76,
+                  "aporte_composicion_pp": 0.061,
+                  "aporte_intra_pp": 1.045
                 },
                 {
                   "clave": "55-64",
-                  "peso_desde_pct": 11.72,
-                  "peso_hasta_pct": 14.0,
-                  "tasa_desde": 61.19,
-                  "tasa_hasta": 68.06,
-                  "aporte_composicion_pp": 0.083,
-                  "aporte_intra_pp": 0.883
+                  "peso_desde_pct": 11.75,
+                  "peso_hasta_pct": 13.99,
+                  "tasa_desde": 62.21,
+                  "tasa_hasta": 69.31,
+                  "aporte_composicion_pp": 0.102,
+                  "aporte_intra_pp": 0.914
                 },
                 {
                   "clave": "45-54",
-                  "peso_desde_pct": 16.56,
-                  "peso_hasta_pct": 15.81,
-                  "tasa_desde": 75.86,
-                  "tasa_hasta": 80.61,
-                  "aporte_composicion_pp": -0.13,
-                  "aporte_intra_pp": 0.769
+                  "peso_desde_pct": 16.57,
+                  "peso_hasta_pct": 15.82,
+                  "tasa_desde": 75.78,
+                  "tasa_hasta": 81.57,
+                  "aporte_composicion_pp": -0.131,
+                  "aporte_intra_pp": 0.937
                 },
                 {
                   "clave": "25-34",
-                  "peso_desde_pct": 19.51,
-                  "peso_hasta_pct": 18.31,
-                  "tasa_desde": 78.67,
-                  "tasa_hasta": 82.62,
-                  "aporte_composicion_pp": -0.237,
-                  "aporte_intra_pp": 0.746
+                  "peso_desde_pct": 19.5,
+                  "peso_hasta_pct": 18.25,
+                  "tasa_desde": 78.28,
+                  "tasa_hasta": 83.07,
+                  "aporte_composicion_pp": -0.242,
+                  "aporte_intra_pp": 0.904
                 },
                 {
                   "clave": "15-24",
-                  "peso_desde_pct": 21.67,
-                  "peso_hasta_pct": 15.19,
-                  "tasa_desde": 37.09,
-                  "tasa_hasta": 28.63,
-                  "aporte_composicion_pp": 1.821,
-                  "aporte_intra_pp": -1.559
+                  "peso_desde_pct": 21.65,
+                  "peso_hasta_pct": 15.18,
+                  "tasa_desde": 36.59,
+                  "tasa_hasta": 28.85,
+                  "aporte_composicion_pp": 1.844,
+                  "aporte_intra_pp": -1.424
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 60.37,
-              "tasa_hasta": 61.58,
-              "delta_pp": 1.2,
-              "efecto_composicion_pp": 0.137,
-              "efecto_intra_pp": 1.067,
-              "residuo_pp": 0.0,
+              "tasa_desde": 60.29,
+              "tasa_hasta": 62.16,
+              "delta_pp": 1.87,
+              "efecto_composicion_pp": 0.133,
+              "efecto_intra_pp": 1.734,
+              "residuo_pp": -0.0,
               "grupos": [
                 {
                   "clave": "Metropolitana",
                   "peso_desde_pct": 40.83,
                   "peso_hasta_pct": 41.96,
-                  "tasa_desde": 63.43,
-                  "tasa_hasta": 65.52,
-                  "aporte_composicion_pp": 0.04,
-                  "aporte_intra_pp": 0.865
+                  "tasa_desde": 62.91,
+                  "tasa_hasta": 66.31,
+                  "aporte_composicion_pp": 0.038,
+                  "aporte_intra_pp": 1.408
                 },
                 {
                   "clave": "Maule",
                   "peso_desde_pct": 5.93,
                   "peso_hasta_pct": 5.84,
-                  "tasa_desde": 53.44,
-                  "tasa_hasta": 56.3,
+                  "tasa_desde": 54.33,
+                  "tasa_hasta": 56.77,
                   "aporte_composicion_pp": 0.005,
-                  "aporte_intra_pp": 0.168
+                  "aporte_intra_pp": 0.144
                 },
                 {
                   "clave": "Antofagasta",
                   "peso_desde_pct": 3.2,
                   "peso_hasta_pct": 3.51,
-                  "tasa_desde": 62.47,
-                  "tasa_hasta": 66.0,
-                  "aporte_composicion_pp": 0.01,
-                  "aporte_intra_pp": 0.118
+                  "tasa_desde": 63.96,
+                  "tasa_hasta": 67.06,
+                  "aporte_composicion_pp": 0.013,
+                  "aporte_intra_pp": 0.104
+                },
+                {
+                  "clave": "Ñuble",
+                  "peso_desde_pct": 2.8,
+                  "peso_hasta_pct": 2.62,
+                  "tasa_desde": 53.3,
+                  "tasa_hasta": 56.74,
+                  "aporte_composicion_pp": 0.012,
+                  "aporte_intra_pp": 0.093
+                },
+                {
+                  "clave": "Valparaíso",
+                  "peso_desde_pct": 10.38,
+                  "peso_hasta_pct": 10.23,
+                  "tasa_desde": 58.94,
+                  "tasa_hasta": 59.9,
+                  "aporte_composicion_pp": 0.003,
+                  "aporte_intra_pp": 0.099
                 },
                 {
                   "clave": "Los Ríos",
                   "peso_desde_pct": 2.23,
                   "peso_hasta_pct": 2.06,
-                  "tasa_desde": 53.22,
-                  "tasa_hasta": 58.39,
+                  "tasa_desde": 54.02,
+                  "tasa_hasta": 58.17,
                   "aporte_composicion_pp": 0.009,
-                  "aporte_intra_pp": 0.111
-                },
-                {
-                  "clave": "Biobío",
-                  "peso_desde_pct": 9.17,
-                  "peso_hasta_pct": 8.39,
-                  "tasa_desde": 57.52,
-                  "tasa_hasta": 55.91,
-                  "aporte_composicion_pp": 0.033,
-                  "aporte_intra_pp": -0.142
-                },
-                {
-                  "clave": "Magallanes",
-                  "peso_desde_pct": 0.95,
-                  "peso_hasta_pct": 0.93,
-                  "tasa_desde": 56.86,
-                  "tasa_hasta": 67.97,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": 0.104
-                },
-                {
-                  "clave": "O'Higgins",
-                  "peso_desde_pct": 5.12,
-                  "peso_hasta_pct": 5.12,
-                  "tasa_desde": 59.74,
-                  "tasa_hasta": 57.84,
-                  "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.097
+                  "aporte_intra_pp": 0.089
                 },
                 {
                   "clave": "La Araucanía",
                   "peso_desde_pct": 5.49,
                   "peso_hasta_pct": 5.08,
                   "tasa_desde": 57.95,
-                  "tasa_hasta": 56.02,
-                  "aporte_composicion_pp": 0.016,
-                  "aporte_intra_pp": -0.102
+                  "tasa_hasta": 55.89,
+                  "aporte_composicion_pp": 0.018,
+                  "aporte_intra_pp": -0.109
+                },
+                {
+                  "clave": "Biobío",
+                  "peso_desde_pct": 9.17,
+                  "peso_hasta_pct": 8.38,
+                  "tasa_desde": 57.87,
+                  "tasa_hasta": 56.52,
+                  "aporte_composicion_pp": 0.032,
+                  "aporte_intra_pp": -0.119
+                },
+                {
+                  "clave": "Magallanes",
+                  "peso_desde_pct": 0.95,
+                  "peso_hasta_pct": 0.93,
+                  "tasa_desde": 59.78,
+                  "tasa_hasta": 68.04,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.078
+                },
+                {
+                  "clave": "O'Higgins",
+                  "peso_desde_pct": 5.12,
+                  "peso_hasta_pct": 5.12,
+                  "tasa_desde": 59.97,
+                  "tasa_hasta": 58.51,
+                  "aporte_composicion_pp": -0.0,
+                  "aporte_intra_pp": -0.074
                 },
                 {
                   "clave": "Los Lagos",
                   "peso_desde_pct": 4.71,
                   "peso_hasta_pct": 4.56,
-                  "tasa_desde": 57.98,
-                  "tasa_hasta": 56.33,
-                  "aporte_composicion_pp": 0.006,
-                  "aporte_intra_pp": -0.077
-                },
-                {
-                  "clave": "Atacama",
-                  "peso_desde_pct": 1.62,
-                  "peso_hasta_pct": 1.54,
-                  "tasa_desde": 61.85,
-                  "tasa_hasta": 65.73,
-                  "aporte_composicion_pp": -0.002,
-                  "aporte_intra_pp": 0.061
-                },
-                {
-                  "clave": "Ñuble",
-                  "peso_desde_pct": 2.8,
-                  "peso_hasta_pct": 2.62,
-                  "tasa_desde": 53.92,
-                  "tasa_hasta": 55.41,
-                  "aporte_composicion_pp": 0.012,
-                  "aporte_intra_pp": 0.04
-                },
-                {
-                  "clave": "Arica y Parinacota",
-                  "peso_desde_pct": 1.24,
-                  "peso_hasta_pct": 1.29,
-                  "tasa_desde": 63.08,
-                  "tasa_hasta": 60.26,
-                  "aporte_composicion_pp": 0.0,
-                  "aporte_intra_pp": -0.036
-                },
-                {
-                  "clave": "Valparaíso",
-                  "peso_desde_pct": 10.38,
-                  "peso_hasta_pct": 10.23,
-                  "tasa_desde": 59.35,
-                  "tasa_hasta": 59.64,
-                  "aporte_composicion_pp": 0.002,
-                  "aporte_intra_pp": 0.03
+                  "tasa_desde": 58.79,
+                  "tasa_hasta": 57.42,
+                  "aporte_composicion_pp": 0.005,
+                  "aporte_intra_pp": -0.063
                 },
                 {
                   "clave": "Coquimbo",
                   "peso_desde_pct": 4.1,
                   "peso_hasta_pct": 4.39,
-                  "tasa_desde": 58.66,
-                  "tasa_hasta": 59.41,
+                  "tasa_desde": 58.62,
+                  "tasa_hasta": 59.85,
                   "aporte_composicion_pp": -0.006,
-                  "aporte_intra_pp": 0.032
+                  "aporte_intra_pp": 0.052
+                },
+                {
+                  "clave": "Atacama",
+                  "peso_desde_pct": 1.62,
+                  "peso_hasta_pct": 1.54,
+                  "tasa_desde": 61.71,
+                  "tasa_hasta": 64.56,
+                  "aporte_composicion_pp": -0.002,
+                  "aporte_intra_pp": 0.045
+                },
+                {
+                  "clave": "Arica y Parinacota",
+                  "peso_desde_pct": 1.24,
+                  "peso_hasta_pct": 1.29,
+                  "tasa_desde": 62.79,
+                  "tasa_hasta": 60.38,
+                  "aporte_composicion_pp": 0.0,
+                  "aporte_intra_pp": -0.031
                 },
                 {
                   "clave": "Tarapacá",
                   "peso_desde_pct": 1.66,
                   "peso_hasta_pct": 1.96,
-                  "tasa_desde": 65.82,
-                  "tasa_hasta": 65.04,
-                  "aporte_composicion_pp": 0.013,
-                  "aporte_intra_pp": -0.014
+                  "tasa_desde": 64.09,
+                  "tasa_hasta": 64.52,
+                  "aporte_composicion_pp": 0.009,
+                  "aporte_intra_pp": 0.008
                 },
                 {
                   "clave": "Aysén",
                   "peso_desde_pct": 0.56,
                   "peso_hasta_pct": 0.53,
-                  "tasa_desde": 67.05,
-                  "tasa_hasta": 67.58,
+                  "tasa_desde": 67.38,
+                  "tasa_hasta": 69.12,
                   "aporte_composicion_pp": -0.002,
-                  "aporte_intra_pp": 0.003
+                  "aporte_intra_pp": 0.009
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 60.37,
-              "tasa_hasta": 61.58,
-              "delta_pp": 1.2,
-              "efecto_composicion_pp": 1.099,
-              "efecto_intra_pp": 0.105,
-              "residuo_pp": -0.0,
+              "tasa_desde": 60.29,
+              "tasa_hasta": 62.16,
+              "delta_pp": 1.87,
+              "efecto_composicion_pp": 1.164,
+              "efecto_intra_pp": 0.703,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 1.32,
-                  "peso_hasta_pct": 8.23,
-                  "tasa_desde": 72.37,
-                  "tasa_hasta": 79.61,
-                  "aporte_composicion_pp": 1.038,
-                  "aporte_intra_pp": 0.346
+                  "peso_desde_pct": 1.28,
+                  "peso_hasta_pct": 8.3,
+                  "tasa_desde": 73.17,
+                  "tasa_hasta": 80.62,
+                  "aporte_composicion_pp": 1.1,
+                  "aporte_intra_pp": 0.357
                 },
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 98.68,
-                  "peso_hasta_pct": 91.77,
-                  "tasa_desde": 60.21,
-                  "tasa_hasta": 59.96,
-                  "aporte_composicion_pp": 0.061,
-                  "aporte_intra_pp": -0.241
+                  "peso_desde_pct": 98.72,
+                  "peso_hasta_pct": 91.7,
+                  "tasa_desde": 60.13,
+                  "tasa_hasta": 60.49,
+                  "aporte_composicion_pp": 0.065,
+                  "aporte_intra_pp": 0.346
                 }
               ]
             }
@@ -2297,279 +2297,279 @@
           "dimensiones": {
             "sexo": {
               "etiqueta_dim": "Sexo",
-              "tasa_desde": 55.47,
-              "tasa_hasta": 55.54,
-              "delta_pp": 0.07,
+              "tasa_desde": 55.58,
+              "tasa_hasta": 55.96,
+              "delta_pp": 0.38,
               "efecto_composicion_pp": 0.056,
-              "efecto_intra_pp": 0.017,
-              "residuo_pp": -0.0,
+              "efecto_intra_pp": 0.322,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Mujer",
                   "peso_desde_pct": 51.27,
                   "peso_hasta_pct": 51.01,
-                  "tasa_desde": 42.65,
-                  "tasa_hasta": 47.54,
+                  "tasa_desde": 42.75,
+                  "tasa_hasta": 48.03,
                   "aporte_composicion_pp": 0.027,
-                  "aporte_intra_pp": 2.501
+                  "aporte_intra_pp": 2.702
                 },
                 {
                   "clave": "Hombre",
                   "peso_desde_pct": 48.73,
                   "peso_hasta_pct": 48.99,
-                  "tasa_desde": 68.96,
-                  "tasa_hasta": 63.87,
-                  "aporte_composicion_pp": 0.029,
-                  "aporte_intra_pp": -2.484
+                  "tasa_desde": 69.08,
+                  "tasa_hasta": 64.21,
+                  "aporte_composicion_pp": 0.028,
+                  "aporte_intra_pp": -2.381
                 }
               ]
             },
             "edad": {
               "etiqueta_dim": "Grupo de edad",
-              "tasa_desde": 55.47,
-              "tasa_hasta": 55.54,
-              "delta_pp": 0.07,
-              "efecto_composicion_pp": -0.341,
-              "efecto_intra_pp": 0.413,
-              "residuo_pp": -0.0,
+              "tasa_desde": 55.58,
+              "tasa_hasta": 55.96,
+              "delta_pp": 0.38,
+              "efecto_composicion_pp": -0.298,
+              "efecto_intra_pp": 0.675,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "65 y más",
-                  "peso_desde_pct": 12.05,
-                  "peso_hasta_pct": 17.97,
-                  "tasa_desde": 19.69,
-                  "tasa_hasta": 20.52,
-                  "aporte_composicion_pp": -2.093,
-                  "aporte_intra_pp": 0.124
+                  "peso_desde_pct": 12.07,
+                  "peso_hasta_pct": 18.01,
+                  "tasa_desde": 19.85,
+                  "tasa_hasta": 20.77,
+                  "aporte_composicion_pp": -2.106,
+                  "aporte_intra_pp": 0.138
                 },
                 {
                   "clave": "35-44",
-                  "peso_desde_pct": 18.48,
-                  "peso_hasta_pct": 18.73,
-                  "tasa_desde": 74.76,
-                  "tasa_hasta": 78.64,
-                  "aporte_composicion_pp": 0.054,
-                  "aporte_intra_pp": 0.721
+                  "peso_desde_pct": 18.46,
+                  "peso_hasta_pct": 18.74,
+                  "tasa_desde": 75.02,
+                  "tasa_hasta": 78.91,
+                  "aporte_composicion_pp": 0.06,
+                  "aporte_intra_pp": 0.725
                 },
                 {
                   "clave": "55-64",
-                  "peso_desde_pct": 11.72,
-                  "peso_hasta_pct": 14.0,
-                  "tasa_desde": 58.4,
-                  "tasa_hasta": 63.3,
-                  "aporte_composicion_pp": 0.121,
-                  "aporte_intra_pp": 0.631
+                  "peso_desde_pct": 11.75,
+                  "peso_hasta_pct": 13.99,
+                  "tasa_desde": 59.58,
+                  "tasa_hasta": 64.23,
+                  "aporte_composicion_pp": 0.138,
+                  "aporte_intra_pp": 0.599
                 },
                 {
                   "clave": "15-24",
-                  "peso_desde_pct": 21.67,
-                  "peso_hasta_pct": 15.19,
-                  "tasa_desde": 30.49,
-                  "tasa_hasta": 21.65,
-                  "aporte_composicion_pp": 1.907,
-                  "aporte_intra_pp": -1.631
+                  "peso_desde_pct": 21.65,
+                  "peso_hasta_pct": 15.18,
+                  "tasa_desde": 29.8,
+                  "tasa_hasta": 21.53,
+                  "aporte_composicion_pp": 1.948,
+                  "aporte_intra_pp": -1.523
                 },
                 {
                   "clave": "45-54",
-                  "peso_desde_pct": 16.56,
-                  "peso_hasta_pct": 15.81,
-                  "tasa_desde": 71.76,
-                  "tasa_hasta": 74.26,
-                  "aporte_composicion_pp": -0.132,
-                  "aporte_intra_pp": 0.406
+                  "peso_desde_pct": 16.57,
+                  "peso_hasta_pct": 15.82,
+                  "tasa_desde": 72.2,
+                  "tasa_hasta": 75.08,
+                  "aporte_composicion_pp": -0.134,
+                  "aporte_intra_pp": 0.467
                 },
                 {
                   "clave": "25-34",
-                  "peso_desde_pct": 19.51,
-                  "peso_hasta_pct": 18.31,
-                  "tasa_desde": 71.45,
-                  "tasa_hasta": 72.31,
-                  "aporte_composicion_pp": -0.198,
-                  "aporte_intra_pp": 0.163
+                  "peso_desde_pct": 19.5,
+                  "peso_hasta_pct": 18.25,
+                  "tasa_desde": 71.4,
+                  "tasa_hasta": 72.83,
+                  "aporte_composicion_pp": -0.203,
+                  "aporte_intra_pp": 0.27
                 }
               ]
             },
             "region": {
               "etiqueta_dim": "Región",
-              "tasa_desde": 55.47,
-              "tasa_hasta": 55.54,
-              "delta_pp": 0.07,
-              "efecto_composicion_pp": 0.137,
-              "efecto_intra_pp": -0.064,
-              "residuo_pp": -0.0,
+              "tasa_desde": 55.58,
+              "tasa_hasta": 55.96,
+              "delta_pp": 0.38,
+              "efecto_composicion_pp": 0.129,
+              "efecto_intra_pp": 0.248,
+              "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Metropolitana",
                   "peso_desde_pct": 40.83,
                   "peso_hasta_pct": 41.96,
-                  "tasa_desde": 58.42,
-                  "tasa_hasta": 58.74,
-                  "aporte_composicion_pp": 0.035,
-                  "aporte_intra_pp": 0.131
+                  "tasa_desde": 58.1,
+                  "tasa_hasta": 59.33,
+                  "aporte_composicion_pp": 0.033,
+                  "aporte_intra_pp": 0.508
+                },
+                {
+                  "clave": "Biobío",
+                  "peso_desde_pct": 9.17,
+                  "peso_hasta_pct": 8.38,
+                  "tasa_desde": 53.17,
+                  "tasa_hasta": 50.55,
+                  "aporte_composicion_pp": 0.031,
+                  "aporte_intra_pp": -0.23
                 },
                 {
                   "clave": "O'Higgins",
                   "peso_desde_pct": 5.12,
                   "peso_hasta_pct": 5.12,
-                  "tasa_desde": 54.69,
-                  "tasa_hasta": 51.54,
+                  "tasa_desde": 54.74,
+                  "tasa_hasta": 51.88,
                   "aporte_composicion_pp": -0.0,
-                  "aporte_intra_pp": -0.161
-                },
-                {
-                  "clave": "Biobío",
-                  "peso_desde_pct": 9.17,
-                  "peso_hasta_pct": 8.39,
-                  "tasa_desde": 52.21,
-                  "tasa_hasta": 50.05,
-                  "aporte_composicion_pp": 0.034,
-                  "aporte_intra_pp": -0.189
+                  "aporte_intra_pp": -0.146
                 },
                 {
                   "clave": "Antofagasta",
                   "peso_desde_pct": 3.2,
                   "peso_hasta_pct": 3.51,
-                  "tasa_desde": 57.61,
-                  "tasa_hasta": 61.55,
-                  "aporte_composicion_pp": 0.013,
-                  "aporte_intra_pp": 0.132
+                  "tasa_desde": 59.25,
+                  "tasa_hasta": 62.38,
+                  "aporte_composicion_pp": 0.016,
+                  "aporte_intra_pp": 0.105
                 },
                 {
                   "clave": "La Araucanía",
                   "peso_desde_pct": 5.49,
                   "peso_hasta_pct": 5.08,
-                  "tasa_desde": 52.99,
-                  "tasa_hasta": 50.78,
-                  "aporte_composicion_pp": 0.015,
-                  "aporte_intra_pp": -0.117
+                  "tasa_desde": 53.19,
+                  "tasa_hasta": 50.63,
+                  "aporte_composicion_pp": 0.016,
+                  "aporte_intra_pp": -0.135
                 },
                 {
                   "clave": "Los Ríos",
                   "peso_desde_pct": 2.23,
                   "peso_hasta_pct": 2.06,
-                  "tasa_desde": 48.39,
-                  "tasa_hasta": 52.64,
+                  "tasa_desde": 48.91,
+                  "tasa_hasta": 52.39,
                   "aporte_composicion_pp": 0.009,
-                  "aporte_intra_pp": 0.091
-                },
-                {
-                  "clave": "Magallanes",
-                  "peso_desde_pct": 0.95,
-                  "peso_hasta_pct": 0.93,
-                  "tasa_desde": 53.05,
-                  "tasa_hasta": 63.59,
-                  "aporte_composicion_pp": -0.001,
-                  "aporte_intra_pp": 0.099
-                },
-                {
-                  "clave": "Maule",
-                  "peso_desde_pct": 5.93,
-                  "peso_hasta_pct": 5.84,
-                  "tasa_desde": 49.64,
-                  "tasa_hasta": 50.86,
-                  "aporte_composicion_pp": 0.005,
-                  "aporte_intra_pp": 0.072
+                  "aporte_intra_pp": 0.075
                 },
                 {
                   "clave": "Los Lagos",
                   "peso_desde_pct": 4.71,
                   "peso_hasta_pct": 4.56,
-                  "tasa_desde": 53.62,
-                  "tasa_hasta": 52.0,
-                  "aporte_composicion_pp": 0.004,
-                  "aporte_intra_pp": -0.075
-                },
-                {
-                  "clave": "Tarapacá",
-                  "peso_desde_pct": 1.66,
-                  "peso_hasta_pct": 1.96,
-                  "tasa_desde": 63.17,
-                  "tasa_hasta": 59.48,
-                  "aporte_composicion_pp": 0.018,
-                  "aporte_intra_pp": -0.067
-                },
-                {
-                  "clave": "Arica y Parinacota",
-                  "peso_desde_pct": 1.24,
-                  "peso_hasta_pct": 1.29,
-                  "tasa_desde": 58.39,
-                  "tasa_hasta": 55.57,
-                  "aporte_composicion_pp": 0.001,
-                  "aporte_intra_pp": -0.036
-                },
-                {
-                  "clave": "Atacama",
-                  "peso_desde_pct": 1.62,
-                  "peso_hasta_pct": 1.54,
-                  "tasa_desde": 58.03,
-                  "tasa_hasta": 59.97,
-                  "aporte_composicion_pp": -0.003,
-                  "aporte_intra_pp": 0.031
-                },
-                {
-                  "clave": "Valparaíso",
-                  "peso_desde_pct": 10.38,
-                  "peso_hasta_pct": 10.23,
-                  "tasa_desde": 53.51,
-                  "tasa_hasta": 53.75,
+                  "tasa_desde": 54.51,
+                  "tasa_hasta": 52.96,
                   "aporte_composicion_pp": 0.003,
-                  "aporte_intra_pp": 0.024
+                  "aporte_intra_pp": -0.072
                 },
                 {
-                  "clave": "Aysén",
-                  "peso_desde_pct": 0.56,
-                  "peso_hasta_pct": 0.53,
-                  "tasa_desde": 63.33,
-                  "tasa_hasta": 64.88,
-                  "aporte_composicion_pp": -0.003,
-                  "aporte_intra_pp": 0.008
+                  "clave": "Magallanes",
+                  "peso_desde_pct": 0.95,
+                  "peso_hasta_pct": 0.93,
+                  "tasa_desde": 56.69,
+                  "tasa_hasta": 63.43,
+                  "aporte_composicion_pp": -0.001,
+                  "aporte_intra_pp": 0.063
                 },
                 {
                   "clave": "Ñuble",
                   "peso_desde_pct": 2.8,
                   "peso_hasta_pct": 2.62,
-                  "tasa_desde": 49.27,
-                  "tasa_hasta": 48.86,
+                  "tasa_desde": 48.7,
+                  "tasa_hasta": 50.16,
                   "aporte_composicion_pp": 0.012,
-                  "aporte_intra_pp": -0.011
+                  "aporte_intra_pp": 0.039
+                },
+                {
+                  "clave": "Valparaíso",
+                  "peso_desde_pct": 10.38,
+                  "peso_hasta_pct": 10.23,
+                  "tasa_desde": 53.68,
+                  "tasa_hasta": 54.01,
+                  "aporte_composicion_pp": 0.003,
+                  "aporte_intra_pp": 0.034
                 },
                 {
                   "clave": "Coquimbo",
                   "peso_desde_pct": 4.1,
                   "peso_hasta_pct": 4.39,
-                  "tasa_desde": 53.99,
-                  "tasa_hasta": 54.08,
-                  "aporte_composicion_pp": -0.004,
-                  "aporte_intra_pp": 0.004
+                  "tasa_desde": 53.82,
+                  "tasa_hasta": 54.46,
+                  "aporte_composicion_pp": -0.005,
+                  "aporte_intra_pp": 0.027
+                },
+                {
+                  "clave": "Atacama",
+                  "peso_desde_pct": 1.62,
+                  "peso_hasta_pct": 1.54,
+                  "tasa_desde": 57.41,
+                  "tasa_hasta": 58.66,
+                  "aporte_composicion_pp": -0.002,
+                  "aporte_intra_pp": 0.02
+                },
+                {
+                  "clave": "Tarapacá",
+                  "peso_desde_pct": 1.66,
+                  "peso_hasta_pct": 1.96,
+                  "tasa_desde": 60.87,
+                  "tasa_hasta": 59.23,
+                  "aporte_composicion_pp": 0.013,
+                  "aporte_intra_pp": -0.03
+                },
+                {
+                  "clave": "Arica y Parinacota",
+                  "peso_desde_pct": 1.24,
+                  "peso_hasta_pct": 1.29,
+                  "tasa_desde": 57.49,
+                  "tasa_hasta": 56.34,
+                  "aporte_composicion_pp": 0.001,
+                  "aporte_intra_pp": -0.015
+                },
+                {
+                  "clave": "Aysén",
+                  "peso_desde_pct": 0.56,
+                  "peso_hasta_pct": 0.53,
+                  "tasa_desde": 63.84,
+                  "tasa_hasta": 66.03,
+                  "aporte_composicion_pp": -0.003,
+                  "aporte_intra_pp": 0.012
+                },
+                {
+                  "clave": "Maule",
+                  "peso_desde_pct": 5.93,
+                  "peso_hasta_pct": 5.84,
+                  "tasa_desde": 50.72,
+                  "tasa_hasta": 50.61,
+                  "aporte_composicion_pp": 0.004,
+                  "aporte_intra_pp": -0.007
                 }
               ]
             },
             "nacionalidad": {
               "etiqueta_dim": "Nacionalidad",
-              "tasa_desde": 55.47,
-              "tasa_hasta": 55.54,
-              "delta_pp": 0.07,
-              "efecto_composicion_pp": 1.185,
-              "efecto_intra_pp": -1.112,
+              "tasa_desde": 55.58,
+              "tasa_hasta": 55.96,
+              "delta_pp": 0.38,
+              "efecto_composicion_pp": 1.206,
+              "efecto_intra_pp": -0.829,
               "residuo_pp": 0.0,
               "grupos": [
                 {
                   "clave": "Extranjero/a",
-                  "peso_desde_pct": 1.32,
-                  "peso_hasta_pct": 8.23,
-                  "tasa_desde": 69.41,
-                  "tasa_hasta": 74.03,
-                  "aporte_composicion_pp": 1.121,
-                  "aporte_intra_pp": 0.221
+                  "peso_desde_pct": 1.28,
+                  "peso_hasta_pct": 8.3,
+                  "tasa_desde": 69.6,
+                  "tasa_hasta": 74.47,
+                  "aporte_composicion_pp": 1.141,
+                  "aporte_intra_pp": 0.233
                 },
                 {
                   "clave": "Chileno/a",
-                  "peso_desde_pct": 98.68,
-                  "peso_hasta_pct": 91.77,
-                  "tasa_desde": 55.28,
-                  "tasa_hasta": 53.88,
-                  "aporte_composicion_pp": 0.064,
-                  "aporte_intra_pp": -1.333
+                  "peso_desde_pct": 98.72,
+                  "peso_hasta_pct": 91.7,
+                  "tasa_desde": 55.4,
+                  "tasa_hasta": 54.28,
+                  "aporte_composicion_pp": 0.065,
+                  "aporte_intra_pp": -1.063
                 }
               ]
             }
