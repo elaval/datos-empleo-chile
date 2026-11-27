@@ -179,9 +179,10 @@ La ENE es una muestra **estratificada por conglomerados**, no aleatoria simple. 
 simple subestima el error: en la TD nacional de JAS 2026 el efecto de diseño es **2,29**, así que
 el error verdadero es 1,5 veces el que daría la fórmula ingenua.
 
-`precision.json` publica, para las tasas nacionales y para cada grupo de cada corte, el error
-estándar, el intervalo al 95 %, el coeficiente de variación y el efecto de diseño. Tres reglas de
-lectura, y la segunda es la que más se incumple:
+`precision.json` publica, para las tasas nacionales y para cada grupo de cada corte, **las tres
+tasas** —desocupación (`td`), participación (`tp`) y ocupación (`to`)— con su error estándar, su
+intervalo al 95 %, su coeficiente de variación, su efecto de diseño y la variación interanual con
+intervalo propio. Tres reglas de lectura, y la segunda es la que más se incumple:
 
 1. **El intervalo cubre el error de muestreo y nada más.** No dice nada sobre respuestas mal
    declaradas, no respuesta ni errores de clasificación.
@@ -190,6 +191,22 @@ lectura, y la segunda es la que más se incumple:
 3. **No hay intervalos antes de NDE 2019**: los microdatos públicos no traen el conglomerado
    antes de esa fecha, y rellenar con una fórmula de muestreo aleatorio simple sería peor que no
    tener la cifra.
+
+**Cada tasa de un grupo va sobre su propio denominador.** La TD de un grupo se calcula sobre su
+**fuerza de trabajo**; la TP y la TO, sobre su **población en edad de trabajar**. Por eso el
+`n_muestral` de la TP y la TO es mayor que el de la TD en el mismo grupo, y los errores de las dos
+no son comparables entre sí. Es el error fácil de cometer al abrir estas tasas por corte: con el
+denominador de la TD las cifras siguen pareciendo plausibles y los errores salen más chicos.
+
+**Un grupo casi siempre tiene el intervalo más ancho que el nacional, pero no siempre.** Un grupo
+es una submuestra, así que su error suele ser mayor. La excepción aparece cuando el grupo cubre
+casi toda la muestra y lo que queda fuera es muy distinto: los chilenos son el 95 % de la muestra
+y su TP (60,5 % en ASO 2026) está 20 pp por debajo de la de los extranjeros (80,6 %), que además
+están concentrados en pocos conglomerados. La varianza de **composición** que ese 5 % le mete a la
+cifra nacional pesa más que lo que los chilenos pierden al quedarse sin él, así que el intervalo
+de la variación de su TP sale más angosto que el nacional (±0,70 contra ±0,75 pp). Se verificó en
+cada año con diseño, de 2022 a 2026: no es un desvío del release. En la TD, donde la brecha entre
+los dos grupos es chica, el efecto no aparece y el intervalo del grupo sí es más ancho.
 
 El caso que motivó este bloque: el ranking regional de alzas de la desocupación en JAS 2026 era
 Los Lagos +2,20 pp, Maule +2,14 y O'Higgins +2,07. La diferencia entre la primera y la segunda es

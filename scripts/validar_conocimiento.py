@@ -22,9 +22,11 @@ Sale con código 1 si alguna verificación falla (usable en CI).
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 import sys
 
+import numpy as np
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -360,12 +362,80 @@ def main() -> int:
                   f"peor desvío {peor:.4f} pp")
             peor_c, cual = 0.0, None
             for dim, grupos in pr["cortes"].items():
-                pub = {g["clave"]: g["td"] for g in snap["cortes"][dim]["grupos"]}
+                pub = {g["clave"]: g for g in snap["cortes"][dim]["grupos"]}
                 for g in grupos:
-                    if g["clave"] in pub and abs(g["td"]["valor_pct"] - pub[g["clave"]]) > peor_c:
-                        peor_c, cual = abs(g["td"]["valor_pct"] - pub[g["clave"]]), f"{dim}/{g['clave']}"
+                    if g["clave"] not in pub:
+                        continue
+                    for ind in ("td", "tp", "to"):
+                        if not g.get(ind):
+                            continue
+                        d = abs(g[ind]["valor_pct"] - pub[g["clave"]][ind])
+                        if d > peor_c:
+                            peor_c, cual = d, f"{dim}/{g['clave']}/{ind}"
             check(peor_c < 0.02, "precisión · las tasas por grupo son las mismas de los cortes",
                   f"peor desvío {peor_c:.4f} pp ({cual})")
+
+            # Los tres indicadores tienen que estar en TODO grupo: si la TP y la TO
+            # quedan solo a nivel nacional, una afirmación como «la participación
+            # femenina marcó un récord» se queda sin margen y hay que declararla no
+            # derivable — que es lo que pasó en la auditoría del 27-11-2026.
+            incompletos = [f"{dim}/{g['clave']}" for dim, grupos in pr["cortes"].items()
+                           for g in grupos
+                           if any(not g.get(x) for x in
+                                  ("td", "tp", "to", "variacion_td", "variacion_tp",
+                                   "variacion_to"))]
+            check(not incompletos,
+                  "precisión · cada grupo trae los tres indicadores con su variación",
+                  "; ".join(incompletos[:3]) if incompletos
+                  else f"{sum(len(v) for v in pr['cortes'].values())} grupos × (td, tp, to)")
+
+            # CENTINELA DEL DENOMINADOR. La TD de un grupo va sobre su FUERZA DE TRABAJO
+            # y la TP y la TO sobre su POBLACIÓN EN EDAD DE TRABAJAR. Con el denominador
+            # equivocado las tasas siguen siendo plausibles y los errores también; lo que
+            # no puede sobrevivir al cambio es el recuento de casos, porque la fuerza de
+            # trabajo de un grupo es un subconjunto ESTRICTO de su PET (siempre hay
+            # inactivos). Si el n de la TP coincide con el de la TD, el denominador es el
+            # de la TD.
+            malos_n = []
+            for dim, grupos in pr["cortes"].items():
+                for g in grupos:
+                    if g["tp"]["n_muestral"] != g["to"]["n_muestral"]:
+                        malos_n.append(f"{dim}/{g['clave']}: TP y TO no comparten el n de la PET")
+                    if g["tp"]["n_muestral"] <= g["td"]["n_muestral"]:
+                        malos_n.append(f"{dim}/{g['clave']}: el n de la TP no supera el de la TD "
+                                       f"({g['tp']['n_muestral']} contra {g['td']['n_muestral']})")
+                    if g["tp"]["n_muestral"] >= pr["nacional"]["tp"]["n_muestral"]:
+                        malos_n.append(f"{dim}/{g['clave']}: el n de la TP alcanza el nacional")
+            check(not malos_n,
+                  "precisión · el denominador de TP y TO es la PET del grupo, no su fuerza de trabajo",
+                  "; ".join(malos_n[:3]) if malos_n else "n(TP) = n(TO) > n(TD) en todo grupo")
+
+            # Un grupo es una submuestra, así que su variación debería traer un intervalo
+            # MÁS ANCHO que el nacional. La regla vale para todo grupo que sea una tajada
+            # de la muestra, y NO para uno que la cubre casi entera: Chileno/a es el 95 %
+            # de la muestra, y su TP (60,5 %) es 20 pp más baja que la de los extranjeros
+            # (80,6 %), que además están concentrados en pocos conglomerados. La varianza
+            # de COMPOSICIÓN que ese 5 % le mete a la cifra nacional pesa más que lo que
+            # los chilenos pierden al quedarse sin él, así que su intervalo sale más
+            # angosto (0,70 contra 0,75 pp). Se verificó en cada año con diseño, de 2022 a
+            # 2026: no es un desvío del release, es cómo se comporta el estimador. En la
+            # TD, donde la brecha entre los dos grupos es chica, el efecto no aparece.
+            # El umbral deja fuera solo ese caso (el grupo siguiente es el 54 % de la muestra).
+            n_nac = pr["nacional"]["tp"]["n_muestral"]
+            angostos = []
+            for dim, grupos in pr["cortes"].items():
+                for g in grupos:
+                    if g["tp"]["n_muestral"] > 0.90 * n_nac:
+                        continue
+                    for ind in ("tp", "to"):
+                        mg = g[f"variacion_{ind}"]["margen_pp"]
+                        mn = pr["nacional"][ind]["variacion"]["margen_pp"]
+                        if mg <= mn:
+                            angostos.append(f"{dim}/{g['clave']}/{ind}: {mg} contra {mn} nacional")
+            check(not angostos,
+                  "precisión · la variación de TP y TO de un grupo es más ancha que la nacional",
+                  "; ".join(angostos[:3]) if angostos
+                  else "toda submuestra bajo el 90 % de la muestra")
             deff = pr["nacional"]["td"].get("deff")
             check(deff is not None and deff > 1.2,
                   "precisión · el efecto de diseño supera 1 (la muestra es por conglomerados)",
@@ -373,21 +443,26 @@ def main() -> int:
             malos = []
             for dim, grupos in pr["cortes"].items():
                 for g in grupos:
-                    r = g["td"]
-                    lo, hi = r["ic95_pp"]
-                    if not (lo <= r["valor_pct"] <= hi):
-                        malos.append(f"{dim}/{g['clave']}: el IC no contiene la estimación")
-                    if r["gl"] <= 0:
-                        malos.append(f"{dim}/{g['clave']}: grados de libertad no positivos")
+                    for ind in ("td", "tp", "to"):
+                        r = g.get(ind)
+                        if not r:
+                            continue
+                        lo, hi = r["ic95_pp"]
+                        if not (lo <= r["valor_pct"] <= hi):
+                            malos.append(f"{dim}/{g['clave']}/{ind}: el IC no contiene la estimación")
+                        if r["gl"] <= 0:
+                            malos.append(f"{dim}/{g['clave']}/{ind}: grados de libertad no positivos")
             check(not malos, "precisión · cada intervalo contiene su estimación",
-                  "; ".join(malos[:3]) if malos else f"{sum(len(v) for v in pr['cortes'].values())} grupos")
+                  "; ".join(malos[:3]) if malos
+                  else f"{sum(len(v) for v in pr['cortes'].values())} grupos × (td, tp, to)")
             # La variación conservadora NUNCA puede ser más angosta que la del año vigente solo.
             estrechos = []
             for dim, grupos in pr["cortes"].items():
                 for g in grupos:
-                    v = g.get("variacion_td")
-                    if v and v["se_pp"] < g["td"]["se_pp"] - 1e-9:
-                        estrechos.append(f"{dim}/{g['clave']}")
+                    for ind in ("td", "tp", "to"):
+                        v = g.get(f"variacion_{ind}")
+                        if v and g.get(ind) and v["se_pp"] < g[ind]["se_pp"] - 1e-9:
+                            estrechos.append(f"{dim}/{g['clave']}/{ind}")
             check(not estrechos, "precisión · el error de la variación no es menor que el del nivel",
                   "; ".join(estrechos[:3]) if estrechos else "ninguno")
 
@@ -523,6 +598,67 @@ def main() -> int:
                        abs(ww[sub.activ == 2].sum() - g["do"]),
                        abs(len(sub) - g["n"]))
         check(peor <= TOL_PERSONAS, f"corte '{dim}' (O, DO y n)", f"peor desvío {peor:.1f}")
+
+    # --- precisión de TP y TO por corte, recomputada desde los microdatos
+    # Esta implementación de la varianza está escrita APARTE a propósito: si importara la
+    # del generador, un error en esa función se validaría contra sí mismo y el recómputo
+    # no probaría nada. La fórmula es la del INE (Taylor + ultimate cluster) porque es la
+    # que corresponde al diseño; lo que es independiente es el código que la aplica.
+    #
+    # El error que esto atrapa es el DENOMINADOR: la TP y la TO de un grupo van sobre su
+    # POBLACIÓN EN EDAD DE TRABAJAR, no sobre su fuerza de trabajo. Con el denominador de
+    # la TD las dos tasas salen más altas de lo que son y sus errores más chicos, y nada
+    # en el JSON se ve raro.
+    if pr_path.exists() and pr.get("disponible") and "conglomerado" in s.columns:
+
+        def razon_con_se(sub, num, den, dom):
+            """Razón ponderada y su error estándar en pp, bajo estratos y conglomerados."""
+            w = sub.fact_cal.to_numpy(dtype=float)
+            y = np.asarray(num, dtype=float) * dom
+            x = np.asarray(den, dtype=float) * dom
+            tot_x = float((w * x).sum())
+            R = float((w * y).sum()) / tot_x
+            lin = pd.DataFrame({"h": sub.estrato.to_numpy(),
+                                "c": sub.conglomerado.to_numpy(),
+                                "t": w * (y - R * x) / tot_x})
+            por_cong = lin.groupby(["h", "c"], sort=False, as_index=False).t.sum()
+            var = 0.0
+            for _, blo in por_cong.groupby("h", sort=False):
+                n_h = len(blo)
+                if n_h > 1:
+                    var += n_h / (n_h - 1) * float(((blo.t - blo.t.mean()) ** 2).sum())
+            return 100 * R, 100 * math.sqrt(var), int((x > 0).sum())
+
+        ocup = (s.activ == 1).to_numpy(dtype=float)
+        deso = (s.activ == 2).to_numpy(dtype=float)
+        pet = np.ones(len(s), dtype=float)          # ← el denominador de TP y TO
+        ft = ocup + deso                            # ← el denominador de la TD
+        razones = {"tp": (ft, pet), "to": (ocup, pet), "td": (deso, ft)}
+        peor_se, cual_se, peor_val, cual_val, peor_n, cual_n = 0.0, None, 0.0, None, 0, None
+        comparados = 0
+        for dim, clave in claves.items():
+            pub = {g["clave"]: g for g in pr["cortes"][dim]}
+            for cl, g in pub.items():
+                dom = (clave == cl).to_numpy()
+                for ind in ("tp", "to"):
+                    num, den = razones[ind]
+                    val, se, n = razon_con_se(s, num, den, dom)
+                    comparados += 1
+                    if abs(se - g[ind]["se_pp"]) > peor_se:
+                        peor_se, cual_se = abs(se - g[ind]["se_pp"]), f"{dim}/{cl}/{ind}"
+                    if abs(val - g[ind]["valor_pct"]) > peor_val:
+                        peor_val, cual_val = abs(val - g[ind]["valor_pct"]), f"{dim}/{cl}/{ind}"
+                    if abs(n - g[ind]["n_muestral"]) > peor_n:
+                        peor_n, cual_n = abs(n - g[ind]["n_muestral"]), f"{dim}/{cl}/{ind}"
+        check(peor_se < 0.002,
+              "precisión · el error estándar de TP y TO por corte se recomputa desde los microdatos",
+              f"{comparados} celdas, peor desvío {peor_se:.5f} pp ({cual_se})")
+        check(peor_val < 0.02,
+              "precisión · el nivel de TP y TO por corte se recomputa desde los microdatos",
+              f"peor desvío {peor_val:.5f} pp ({cual_val})")
+        check(peor_n == 0,
+              "precisión · los casos muestrales de TP y TO por corte son los de la PET del grupo",
+              f"peor desvío {peor_n} casos ({cual_n})" if peor_n else "exactos")
 
     # ---------------------------------------------------------------- C
     print("\nC. Base vs boletines publicados por el INE")

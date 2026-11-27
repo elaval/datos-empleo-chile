@@ -5,6 +5,18 @@
   "ano": 2026,
   "nota": "Error estándar e intervalo de confianza al 95 % bajo el diseño muestral real de la ENE (estratos y conglomerados), no bajo muestreo aleatorio simple. Dice cuánta de la diferencia entre dos cifras puede ser muestreo.",
   "metodo": "Linealización de Taylor para la razón más estimador de ultimate cluster: Var = Σ_h n_h/(n_h−1) · Σ_j (t_hj − t̄_h)², con t_hj la suma de los valores linealizados ponderados de cada conglomerado. Grados de libertad = conglomerados − estratos. El intervalo usa el cuantil t, como el INE.",
+  "indicadores_por_grupo": {
+    "cuales": [
+      "td",
+      "variacion_td",
+      "tp",
+      "variacion_tp",
+      "to",
+      "variacion_to"
+    ],
+    "denominadores": "La TD de un grupo se calcula sobre la FUERZA DE TRABAJO del grupo; la TP y la TO, sobre su POBLACIÓN EN EDAD DE TRABAJAR. Por eso el `n_muestral` de la TP y la TO es mayor que el de la TD en el mismo grupo, y sus errores no son comparables entre sí.",
+    "por_que": "Las afirmaciones públicas sobre participación y ocupación se hacen dentro de un grupo («la participación femenina marcó un récord»), no solo a nivel nacional. Sin el error de esa variación la capa no puede decir si la cifra supera su propio muestreo."
+  },
   "cobertura": {
     "anos_con_diseno": [
       2020,
@@ -132,6 +144,56 @@
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 53.77,
+          "se_pp": 0.361,
+          "ic95_pp": [
+            53.07,
+            54.48
+          ],
+          "margen_pp": 0.71,
+          "cv_pct": 0.67,
+          "deff": 2.27,
+          "gl": 5227,
+          "n_muestral": 43341,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.76,
+          "se_pp": 0.504,
+          "margen_pp": 0.99,
+          "ic95_pp": [
+            -0.23,
+            1.75
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 48.03,
+          "se_pp": 0.37,
+          "ic95_pp": [
+            47.31,
+            48.76
+          ],
+          "margen_pp": 0.72,
+          "cv_pct": 0.77,
+          "deff": 2.37,
+          "gl": 5227,
+          "n_muestral": 43341,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.32,
+          "se_pp": 0.512,
+          "margen_pp": 1.0,
+          "ic95_pp": [
+            -1.32,
+            0.68
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -157,6 +219,56 @@
           "ic95_pp": [
             0.54,
             1.94
+          ],
+          "distinto_de_cero": true,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 70.89,
+          "se_pp": 0.326,
+          "ic95_pp": [
+            70.25,
+            71.53
+          ],
+          "margen_pp": 0.64,
+          "cv_pct": 0.46,
+          "deff": 1.93,
+          "gl": 5227,
+          "n_muestral": 37586,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.23,
+          "se_pp": 0.449,
+          "margen_pp": 0.88,
+          "ic95_pp": [
+            -1.11,
+            0.65
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 64.21,
+          "se_pp": 0.35,
+          "ic95_pp": [
+            63.52,
+            64.9
+          ],
+          "margen_pp": 0.69,
+          "cv_pct": 0.54,
+          "deff": 2.0,
+          "gl": 5227,
+          "n_muestral": 37586,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -1.1,
+          "se_pp": 0.481,
+          "margen_pp": 0.94,
+          "ic95_pp": [
+            -2.04,
+            -0.16
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -190,6 +302,56 @@
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 28.85,
+          "se_pp": 0.598,
+          "ic95_pp": [
+            27.68,
+            30.03
+          ],
+          "margen_pp": 1.17,
+          "cv_pct": 2.07,
+          "deff": 2.25,
+          "gl": 5227,
+          "n_muestral": 12894,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.98,
+          "se_pp": 0.817,
+          "margen_pp": 1.6,
+          "ic95_pp": [
+            -0.62,
+            2.58
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 21.53,
+          "se_pp": 0.54,
+          "ic95_pp": [
+            20.47,
+            22.59
+          ],
+          "margen_pp": 1.06,
+          "cv_pct": 2.51,
+          "deff": 2.23,
+          "gl": 5227,
+          "n_muestral": 12894,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.65,
+          "se_pp": 0.751,
+          "margen_pp": 1.47,
+          "ic95_pp": [
+            -2.12,
+            0.82
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -218,6 +380,56 @@
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 83.07,
+          "se_pp": 0.481,
+          "ic95_pp": [
+            82.12,
+            84.01
+          ],
+          "margen_pp": 0.94,
+          "cv_pct": 0.58,
+          "deff": 1.97,
+          "gl": 5227,
+          "n_muestral": 11966,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.84,
+          "se_pp": 0.67,
+          "margen_pp": 1.31,
+          "ic95_pp": [
+            -0.47,
+            2.15
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 72.83,
+          "se_pp": 0.647,
+          "ic95_pp": [
+            71.56,
+            74.1
+          ],
+          "margen_pp": 1.27,
+          "cv_pct": 0.89,
+          "deff": 2.53,
+          "gl": 5227,
+          "n_muestral": 11966,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -1.41,
+          "se_pp": 0.86,
+          "margen_pp": 1.69,
+          "ic95_pp": [
+            -3.1,
+            0.28
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -243,6 +455,56 @@
           "ic95_pp": [
             -0.28,
             1.92
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 85.76,
+          "se_pp": 0.434,
+          "ic95_pp": [
+            84.9,
+            86.61
+          ],
+          "margen_pp": 0.85,
+          "cv_pct": 0.51,
+          "deff": 1.91,
+          "gl": 5227,
+          "n_muestral": 12371,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.38,
+          "se_pp": 0.582,
+          "margen_pp": 1.14,
+          "ic95_pp": [
+            -0.76,
+            1.52
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 78.91,
+          "se_pp": 0.573,
+          "ic95_pp": [
+            77.79,
+            80.04
+          ],
+          "margen_pp": 1.12,
+          "cv_pct": 0.73,
+          "deff": 2.44,
+          "gl": 5227,
+          "n_muestral": 12371,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.35,
+          "se_pp": 0.744,
+          "margen_pp": 1.46,
+          "ic95_pp": [
+            -1.81,
+            1.11
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -274,6 +536,56 @@
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 81.57,
+          "se_pp": 0.429,
+          "ic95_pp": [
+            80.73,
+            82.41
+          ],
+          "margen_pp": 0.84,
+          "cv_pct": 0.53,
+          "deff": 1.47,
+          "gl": 5227,
+          "n_muestral": 12023,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.08,
+          "se_pp": 0.598,
+          "margen_pp": 1.17,
+          "ic95_pp": [
+            -1.09,
+            1.25
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 75.08,
+          "se_pp": 0.506,
+          "ic95_pp": [
+            74.09,
+            76.07
+          ],
+          "margen_pp": 0.99,
+          "cv_pct": 0.67,
+          "deff": 1.64,
+          "gl": 5227,
+          "n_muestral": 12023,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.94,
+          "se_pp": 0.7,
+          "margen_pp": 1.37,
+          "ic95_pp": [
+            -2.31,
+            0.43
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -302,6 +614,56 @@
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 69.31,
+          "se_pp": 0.505,
+          "ic95_pp": [
+            68.32,
+            70.3
+          ],
+          "margen_pp": 0.99,
+          "cv_pct": 0.73,
+          "deff": 1.59,
+          "gl": 5227,
+          "n_muestral": 13238,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 1.42,
+          "se_pp": 0.706,
+          "margen_pp": 1.38,
+          "ic95_pp": [
+            0.04,
+            2.8
+          ],
+          "distinto_de_cero": true,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 64.23,
+          "se_pp": 0.544,
+          "ic95_pp": [
+            63.16,
+            65.3
+          ],
+          "margen_pp": 1.07,
+          "cv_pct": 0.85,
+          "deff": 1.7,
+          "gl": 5227,
+          "n_muestral": 13238,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": 0.86,
+          "se_pp": 0.75,
+          "margen_pp": 1.47,
+          "ic95_pp": [
+            -0.61,
+            2.33
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -327,6 +689,56 @@
           "ic95_pp": [
             -1.78,
             0.84
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 21.89,
+          "se_pp": 0.436,
+          "ic95_pp": [
+            21.03,
+            22.74
+          ],
+          "margen_pp": 0.86,
+          "cv_pct": 1.99,
+          "deff": 2.05,
+          "gl": 5227,
+          "n_muestral": 18435,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.54,
+          "se_pp": 0.605,
+          "margen_pp": 1.19,
+          "ic95_pp": [
+            -1.73,
+            0.65
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 20.77,
+          "se_pp": 0.433,
+          "ic95_pp": [
+            19.92,
+            21.62
+          ],
+          "margen_pp": 0.85,
+          "cv_pct": 2.09,
+          "deff": 2.11,
+          "gl": 5227,
+          "n_muestral": 18435,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.41,
+          "se_pp": 0.598,
+          "margen_pp": 1.17,
+          "ic95_pp": [
+            -1.58,
+            0.76
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -360,6 +772,56 @@
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 56.74,
+          "se_pp": 1.193,
+          "ic95_pp": [
+            54.4,
+            59.08
+          ],
+          "margen_pp": 2.34,
+          "cv_pct": 2.1,
+          "deff": 1.91,
+          "gl": 5227,
+          "n_muestral": 3293,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 1.01,
+          "se_pp": 1.577,
+          "margen_pp": 3.09,
+          "ic95_pp": [
+            -2.08,
+            4.1
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 50.16,
+          "se_pp": 1.164,
+          "ic95_pp": [
+            47.87,
+            52.44
+          ],
+          "margen_pp": 2.28,
+          "cv_pct": 2.32,
+          "deff": 1.79,
+          "gl": 5227,
+          "n_muestral": 3293,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.06,
+          "se_pp": 1.61,
+          "margen_pp": 3.16,
+          "ic95_pp": [
+            -3.22,
+            3.1
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -387,6 +849,56 @@
             4.46
           ],
           "distinto_de_cero": true,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 58.51,
+          "se_pp": 0.887,
+          "ic95_pp": [
+            56.78,
+            60.25
+          ],
+          "margen_pp": 1.74,
+          "cv_pct": 1.52,
+          "deff": 1.65,
+          "gl": 5227,
+          "n_muestral": 5096,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.65,
+          "se_pp": 1.3,
+          "margen_pp": 2.55,
+          "ic95_pp": [
+            -1.9,
+            3.2
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 51.88,
+          "se_pp": 0.864,
+          "ic95_pp": [
+            50.19,
+            53.58
+          ],
+          "margen_pp": 1.69,
+          "cv_pct": 1.67,
+          "deff": 1.52,
+          "gl": 5227,
+          "n_muestral": 5096,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.83,
+          "se_pp": 1.303,
+          "margen_pp": 2.56,
+          "ic95_pp": [
+            -3.39,
+            1.73
+          ],
+          "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
@@ -416,6 +928,56 @@
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 56.77,
+          "se_pp": 0.867,
+          "ic95_pp": [
+            55.08,
+            58.47
+          ],
+          "margen_pp": 1.7,
+          "cv_pct": 1.53,
+          "deff": 1.74,
+          "gl": 5227,
+          "n_muestral": 5682,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.46,
+          "se_pp": 1.263,
+          "margen_pp": 2.48,
+          "ic95_pp": [
+            -2.94,
+            2.02
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 50.61,
+          "se_pp": 0.858,
+          "ic95_pp": [
+            48.92,
+            52.29
+          ],
+          "margen_pp": 1.68,
+          "cv_pct": 1.69,
+          "deff": 1.67,
+          "gl": 5227,
+          "n_muestral": 5682,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -2.25,
+          "se_pp": 1.232,
+          "margen_pp": 2.42,
+          "ic95_pp": [
+            -4.67,
+            0.17
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -441,6 +1003,56 @@
           "ic95_pp": [
             -0.8,
             1.92
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 56.52,
+          "se_pp": 0.583,
+          "ic95_pp": [
+            55.37,
+            57.66
+          ],
+          "margen_pp": 1.14,
+          "cv_pct": 1.03,
+          "deff": 1.35,
+          "gl": 5227,
+          "n_muestral": 9758,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.37,
+          "se_pp": 0.858,
+          "margen_pp": 1.68,
+          "ic95_pp": [
+            -2.05,
+            1.31
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 50.55,
+          "se_pp": 0.59,
+          "ic95_pp": [
+            49.39,
+            51.7
+          ],
+          "margen_pp": 1.16,
+          "cv_pct": 1.17,
+          "deff": 1.36,
+          "gl": 5227,
+          "n_muestral": 9758,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.65,
+          "se_pp": 0.859,
+          "margen_pp": 1.68,
+          "ic95_pp": [
+            -2.33,
+            1.03
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -472,6 +1084,56 @@
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 66.31,
+          "se_pp": 0.52,
+          "ic95_pp": [
+            65.29,
+            67.33
+          ],
+          "margen_pp": 1.02,
+          "cv_pct": 0.78,
+          "deff": 1.88,
+          "gl": 5227,
+          "n_muestral": 15528,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.48,
+          "se_pp": 0.728,
+          "margen_pp": 1.43,
+          "ic95_pp": [
+            -0.95,
+            1.91
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 59.33,
+          "se_pp": 0.543,
+          "ic95_pp": [
+            58.27,
+            60.39
+          ],
+          "margen_pp": 1.06,
+          "cv_pct": 0.91,
+          "deff": 1.9,
+          "gl": 5227,
+          "n_muestral": 15528,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.83,
+          "se_pp": 0.748,
+          "margen_pp": 1.47,
+          "ic95_pp": [
+            -2.3,
+            0.64
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -497,6 +1159,56 @@
           "ic95_pp": [
             -0.55,
             3.67
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 58.17,
+          "se_pp": 0.948,
+          "ic95_pp": [
+            56.32,
+            60.03
+          ],
+          "margen_pp": 1.86,
+          "cv_pct": 1.63,
+          "deff": 1.29,
+          "gl": 5227,
+          "n_muestral": 3485,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.62,
+          "se_pp": 1.411,
+          "margen_pp": 2.77,
+          "ic95_pp": [
+            -3.39,
+            2.15
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 52.39,
+          "se_pp": 0.968,
+          "ic95_pp": [
+            50.5,
+            54.29
+          ],
+          "margen_pp": 1.9,
+          "cv_pct": 1.85,
+          "deff": 1.31,
+          "gl": 5227,
+          "n_muestral": 3485,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -1.47,
+          "se_pp": 1.403,
+          "margen_pp": 2.75,
+          "ic95_pp": [
+            -4.22,
+            1.28
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -528,6 +1240,56 @@
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 59.9,
+          "se_pp": 0.636,
+          "ic95_pp": [
+            58.66,
+            61.15
+          ],
+          "margen_pp": 1.25,
+          "cv_pct": 1.06,
+          "deff": 1.68,
+          "gl": 5227,
+          "n_muestral": 9990,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.8,
+          "se_pp": 0.881,
+          "margen_pp": 1.73,
+          "ic95_pp": [
+            -0.93,
+            2.53
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 54.01,
+          "se_pp": 0.674,
+          "ic95_pp": [
+            52.69,
+            55.33
+          ],
+          "margen_pp": 1.32,
+          "cv_pct": 1.25,
+          "deff": 1.83,
+          "gl": 5227,
+          "n_muestral": 9990,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.25,
+          "se_pp": 0.915,
+          "margen_pp": 1.79,
+          "ic95_pp": [
+            -2.04,
+            1.54
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -553,6 +1315,56 @@
           "ic95_pp": [
             -1.58,
             2.06
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 55.89,
+          "se_pp": 1.096,
+          "ic95_pp": [
+            53.74,
+            58.04
+          ],
+          "margen_pp": 2.15,
+          "cv_pct": 1.96,
+          "deff": 2.07,
+          "gl": 5227,
+          "n_muestral": 4245,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.97,
+          "se_pp": 1.388,
+          "margen_pp": 2.72,
+          "ic95_pp": [
+            -3.69,
+            1.75
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 50.63,
+          "se_pp": 1.068,
+          "ic95_pp": [
+            48.54,
+            52.73
+          ],
+          "margen_pp": 2.09,
+          "cv_pct": 2.11,
+          "deff": 1.94,
+          "gl": 5227,
+          "n_muestral": 4245,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -1.02,
+          "se_pp": 1.345,
+          "margen_pp": 2.64,
+          "ic95_pp": [
+            -3.66,
+            1.62
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -584,6 +1396,56 @@
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 64.56,
+          "se_pp": 1.112,
+          "ic95_pp": [
+            62.38,
+            66.74
+          ],
+          "margen_pp": 2.18,
+          "cv_pct": 1.72,
+          "deff": 1.5,
+          "gl": 5227,
+          "n_muestral": 2778,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.58,
+          "se_pp": 1.421,
+          "margen_pp": 2.78,
+          "ic95_pp": [
+            -3.36,
+            2.2
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 58.66,
+          "se_pp": 1.262,
+          "ic95_pp": [
+            56.18,
+            61.13
+          ],
+          "margen_pp": 2.47,
+          "cv_pct": 2.15,
+          "deff": 1.83,
+          "gl": 5227,
+          "n_muestral": 2778,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.6,
+          "se_pp": 1.574,
+          "margen_pp": 3.09,
+          "ic95_pp": [
+            -3.69,
+            2.49
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -609,6 +1471,56 @@
           "ic95_pp": [
             -1.03,
             3.19
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 59.85,
+          "se_pp": 1.084,
+          "ic95_pp": [
+            57.73,
+            61.98
+          ],
+          "margen_pp": 2.12,
+          "cv_pct": 1.81,
+          "deff": 2.45,
+          "gl": 5227,
+          "n_muestral": 5020,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.48,
+          "se_pp": 1.396,
+          "margen_pp": 2.74,
+          "ic95_pp": [
+            -2.26,
+            3.22
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 54.46,
+          "se_pp": 1.103,
+          "ic95_pp": [
+            52.29,
+            56.62
+          ],
+          "margen_pp": 2.16,
+          "cv_pct": 2.03,
+          "deff": 2.46,
+          "gl": 5227,
+          "n_muestral": 5020,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.2,
+          "se_pp": 1.409,
+          "margen_pp": 2.76,
+          "ic95_pp": [
+            -2.96,
+            2.56
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -640,6 +1552,56 @@
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 64.52,
+          "se_pp": 1.386,
+          "ic95_pp": [
+            61.81,
+            67.24
+          ],
+          "margen_pp": 2.72,
+          "cv_pct": 2.15,
+          "deff": 1.53,
+          "gl": 5227,
+          "n_muestral": 1825,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 1.16,
+          "se_pp": 1.837,
+          "margen_pp": 3.6,
+          "ic95_pp": [
+            -2.44,
+            4.76
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 59.23,
+          "se_pp": 1.428,
+          "ic95_pp": [
+            56.43,
+            62.03
+          ],
+          "margen_pp": 2.8,
+          "cv_pct": 2.41,
+          "deff": 1.54,
+          "gl": 5227,
+          "n_muestral": 1825,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": 1.07,
+          "se_pp": 1.896,
+          "margen_pp": 3.72,
+          "ic95_pp": [
+            -2.65,
+            4.79
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -665,6 +1627,56 @@
           "ic95_pp": [
             -0.8,
             3.14
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 57.42,
+          "se_pp": 1.049,
+          "ic95_pp": [
+            55.36,
+            59.47
+          ],
+          "margen_pp": 2.06,
+          "cv_pct": 1.83,
+          "deff": 2.34,
+          "gl": 5227,
+          "n_muestral": 5205,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.4,
+          "se_pp": 1.653,
+          "margen_pp": 3.24,
+          "ic95_pp": [
+            -3.64,
+            2.84
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 52.96,
+          "se_pp": 0.975,
+          "ic95_pp": [
+            51.05,
+            54.87
+          ],
+          "margen_pp": 1.91,
+          "cv_pct": 1.84,
+          "deff": 1.99,
+          "gl": 5227,
+          "n_muestral": 5205,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -1.05,
+          "se_pp": 1.657,
+          "margen_pp": 3.25,
+          "ic95_pp": [
+            -4.3,
+            2.2
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -696,6 +1708,56 @@
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 67.06,
+          "se_pp": 1.091,
+          "ic95_pp": [
+            64.92,
+            69.2
+          ],
+          "margen_pp": 2.14,
+          "cv_pct": 1.63,
+          "deff": 1.66,
+          "gl": 5227,
+          "n_muestral": 3087,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.91,
+          "se_pp": 1.432,
+          "margen_pp": 2.81,
+          "ic95_pp": [
+            -1.9,
+            3.72
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 62.38,
+          "se_pp": 1.155,
+          "ic95_pp": [
+            60.12,
+            64.64
+          ],
+          "margen_pp": 2.26,
+          "cv_pct": 1.85,
+          "deff": 1.75,
+          "gl": 5227,
+          "n_muestral": 3087,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": 1.1,
+          "se_pp": 1.497,
+          "margen_pp": 2.93,
+          "ic95_pp": [
+            -1.83,
+            4.03
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -721,6 +1783,56 @@
           "ic95_pp": [
             -1.69,
             2.97
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 68.04,
+          "se_pp": 1.292,
+          "ic95_pp": [
+            65.51,
+            70.58
+          ],
+          "margen_pp": 2.53,
+          "cv_pct": 1.9,
+          "deff": 1.42,
+          "gl": 5227,
+          "n_muestral": 1854,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -0.11,
+          "se_pp": 2.014,
+          "margen_pp": 3.95,
+          "ic95_pp": [
+            -4.06,
+            3.84
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 63.43,
+          "se_pp": 1.444,
+          "ic95_pp": [
+            60.6,
+            66.26
+          ],
+          "margen_pp": 2.83,
+          "cv_pct": 2.28,
+          "deff": 1.67,
+          "gl": 5227,
+          "n_muestral": 1854,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.53,
+          "se_pp": 2.03,
+          "margen_pp": 3.98,
+          "ic95_pp": [
+            -4.51,
+            3.45
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -752,6 +1864,56 @@
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 60.38,
+          "se_pp": 1.218,
+          "ic95_pp": [
+            57.99,
+            62.77
+          ],
+          "margen_pp": 2.39,
+          "cv_pct": 2.02,
+          "deff": 1.46,
+          "gl": 5227,
+          "n_muestral": 2351,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.93,
+          "se_pp": 1.64,
+          "margen_pp": 3.21,
+          "ic95_pp": [
+            -2.28,
+            4.14
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 56.34,
+          "se_pp": 1.191,
+          "ic95_pp": [
+            54.0,
+            58.67
+          ],
+          "margen_pp": 2.34,
+          "cv_pct": 2.11,
+          "deff": 1.36,
+          "gl": 5227,
+          "n_muestral": 2351,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": 1.01,
+          "se_pp": 1.651,
+          "margen_pp": 3.24,
+          "ic95_pp": [
+            -2.23,
+            4.25
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -777,6 +1939,56 @@
           "ic95_pp": [
             -1.12,
             2.34
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 69.12,
+          "se_pp": 1.366,
+          "ic95_pp": [
+            66.44,
+            71.8
+          ],
+          "margen_pp": 2.68,
+          "cv_pct": 1.98,
+          "deff": 1.51,
+          "gl": 5227,
+          "n_muestral": 1730,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": -1.3,
+          "se_pp": 1.862,
+          "margen_pp": 3.65,
+          "ic95_pp": [
+            -4.95,
+            2.35
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 66.03,
+          "se_pp": 1.427,
+          "ic95_pp": [
+            63.23,
+            68.83
+          ],
+          "margen_pp": 2.8,
+          "cv_pct": 2.16,
+          "deff": 1.57,
+          "gl": 5227,
+          "n_muestral": 1730,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -1.67,
+          "se_pp": 1.943,
+          "margen_pp": 3.81,
+          "ic95_pp": [
+            -5.48,
+            2.14
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
@@ -810,6 +2022,56 @@
           ],
           "distinto_de_cero": true,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 60.49,
+          "se_pp": 0.254,
+          "ic95_pp": [
+            59.99,
+            60.99
+          ],
+          "margen_pp": 0.5,
+          "cv_pct": 0.42,
+          "deff": 2.08,
+          "gl": 5227,
+          "n_muestral": 76884,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.28,
+          "se_pp": 0.357,
+          "margen_pp": 0.7,
+          "ic95_pp": [
+            -0.42,
+            0.98
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 54.28,
+          "se_pp": 0.262,
+          "ic95_pp": [
+            53.77,
+            54.8
+          ],
+          "margen_pp": 0.51,
+          "cv_pct": 0.48,
+          "deff": 2.13,
+          "gl": 5227,
+          "n_muestral": 76884,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.74,
+          "se_pp": 0.366,
+          "margen_pp": 0.72,
+          "ic95_pp": [
+            -1.46,
+            -0.02
+          ],
+          "distinto_de_cero": true,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
         }
       },
       {
@@ -835,6 +2097,56 @@
           "ic95_pp": [
             -1.51,
             2.77
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "tp": {
+          "valor_pct": 80.62,
+          "se_pp": 0.89,
+          "ic95_pp": [
+            78.88,
+            82.36
+          ],
+          "margen_pp": 1.74,
+          "cv_pct": 1.1,
+          "deff": 2.05,
+          "gl": 5227,
+          "n_muestral": 4043,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_tp": {
+          "delta_pp": 0.04,
+          "se_pp": 1.199,
+          "margen_pp": 2.35,
+          "ic95_pp": [
+            -2.31,
+            2.39
+          ],
+          "distinto_de_cero": false,
+          "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."
+        },
+        "to": {
+          "valor_pct": 74.47,
+          "se_pp": 1.148,
+          "ic95_pp": [
+            72.22,
+            76.72
+          ],
+          "margen_pp": 2.25,
+          "cv_pct": 1.54,
+          "deff": 2.8,
+          "gl": 5227,
+          "n_muestral": 4043,
+          "fiabilidad": "fiable (CV bajo 15 %)"
+        },
+        "variacion_to": {
+          "delta_pp": -0.47,
+          "se_pp": 1.388,
+          "margen_pp": 2.72,
+          "ic95_pp": [
+            -3.19,
+            2.25
           ],
           "distinto_de_cero": false,
           "nota": "Intervalo conservador: ignora la covarianza del panel rotativo."

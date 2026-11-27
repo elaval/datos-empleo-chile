@@ -1594,21 +1594,31 @@ def build_precision(micro, mes_central: int, ano: int):
         "nacionalidad": lambda d: d["nacionalidad"].apply(
             lambda x: "Chileno/a" if x == 152 else ("Extranjero/a" if pd.notna(x) else None)),
     }
+    # Los tres indicadores por grupo, no solo la TD. «La participación femenina marcó un
+    # récord» es una variación de TP DENTRO de un grupo, y sin su error no hay forma de
+    # decir si supera el muestreo: en la auditoría del 27-11-2026 hubo que declararla no
+    # derivable siendo una cifra de portada.
+    #
+    # ⚠ EL DENOMINADOR es el error fácil de cometer aquí, y por eso se reusa `tasas()` en
+    # vez de repetir las razones: la TD se calcula sobre la FUERZA DE TRABAJO del grupo y
+    # la TP y la TO sobre su POBLACIÓN EN EDAD DE TRABAJAR. Usar el mismo denominador para
+    # las tres da cifras plausibles con errores equivocados.
     cortes = {}
     for dim, fn in claves.items():
         g_act, g_prev = fn(act), (fn(prev) if prev is not None else None)
         grupos = []
         for clave in sorted(x for x in g_act.dropna().unique()):
-            r = _razon_con_error(act, (act["activ"] == 2).to_numpy(dtype=float),
-                                 (act["activ"].isin([1, 2])).to_numpy(dtype=float),
-                                 (g_act == clave).to_numpy())
-            rp = None
+            r = tasas(act, (g_act == clave).to_numpy())
+            rp = {}
             if prev is not None and (g_prev == clave).any():
-                rp = _razon_con_error(prev, (prev["activ"] == 2).to_numpy(dtype=float),
-                                      (prev["activ"].isin([1, 2])).to_numpy(dtype=float),
-                                      (g_prev == clave).to_numpy())
-            if r:
-                grupos.append({"clave": clave, "td": r, "variacion_td": con_delta(r, rp)})
+                rp = tasas(prev, (g_prev == clave).to_numpy())
+            if not r.get("td"):
+                continue
+            g = {"clave": clave}
+            for ind in ("td", "tp", "to"):
+                g[ind] = r.get(ind)
+                g[f"variacion_{ind}"] = con_delta(r.get(ind), rp.get(ind))
+            grupos.append(g)
         grupos.sort(key=lambda x: -x["td"]["valor_pct"])
         cortes[dim] = grupos
 
@@ -1623,6 +1633,17 @@ def build_precision(micro, mes_central: int, ano: int):
                    "Var = Σ_h n_h/(n_h−1) · Σ_j (t_hj − t̄_h)², con t_hj la suma de los valores "
                    "linealizados ponderados de cada conglomerado. Grados de libertad = "
                    "conglomerados − estratos. El intervalo usa el cuantil t, como el INE."),
+        "indicadores_por_grupo": {
+            "cuales": ["td", "variacion_td", "tp", "variacion_tp", "to", "variacion_to"],
+            "denominadores": ("La TD de un grupo se calcula sobre la FUERZA DE TRABAJO del "
+                              "grupo; la TP y la TO, sobre su POBLACIÓN EN EDAD DE TRABAJAR. "
+                              "Por eso el `n_muestral` de la TP y la TO es mayor que el de la "
+                              "TD en el mismo grupo, y sus errores no son comparables entre sí."),
+            "por_que": ("Las afirmaciones públicas sobre participación y ocupación se hacen "
+                        "dentro de un grupo («la participación femenina marcó un récord»), no "
+                        "solo a nivel nacional. Sin el error de esa variación la capa no puede "
+                        "decir si la cifra supera su propio muestreo."),
+        },
         "cobertura": {
             "anos_con_diseno": disponible,
             "nota": ("La variable de conglomerado solo viene en los microdatos públicos desde "
