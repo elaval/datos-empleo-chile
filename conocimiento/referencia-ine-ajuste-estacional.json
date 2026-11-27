@@ -1,13 +1,39 @@
 {
- "nota": "Serie de personas ocupadas con AJUSTE ESTACIONAL, trimestres móviles 2010-2026, PUBLICADA por el INE y transcrita desde su planilla de ajuste estacional. Evidencia EXTERNA: el ajuste lo calcula el INE con su propio modelo y NO es reproducible desde los microdatos de este repo. Se incluye la columna sin ajustar de la misma planilla porque es el puente que permite verificar que ambas series describen el mismo universo (ver `verificacion`).",
+ "nota": "Serie de FUERZA DE TRABAJO, PERSONAS OCUPADAS y PERSONAS DESOCUPADAS con AJUSTE ESTACIONAL, trimestres móviles 2010-2026, PUBLICADA por el INE y transcrita desde su planilla de ajuste estacional. Evidencia EXTERNA: el ajuste lo calcula el INE con su propio modelo y NO es reproducible desde los microdatos de este repo. De cada magnitud se incluye también la columna sin ajustar de la misma planilla, porque es el puente que permite verificar que ambas series describen el mismo universo (ver `verificacion`).",
  "fuente": "INE, planilla 'ajuste estacional' de la Encuesta Nacional de Empleo, hoja `niveles_as`. Publicación correspondiente al trimestre móvil agosto-octubre de 2026 (fecha de actualización de la planilla: 2026-11-27). La planilla 'ajuste estacional histórico' acompaña 82 publicaciones sucesivas de la misma serie, desde NDE2019 hasta ASO2026.",
  "advertencia": "Cita textual del pie de la planilla del INE: «/1 Las estimaciones pueden sufrir cambios de un período a otro, debido a la naturaleza de la metodología de ajuste estacional, en donde el modelo se actualiza en cada período con la incorporación de nuevos períodos de información.» En consecuencia la serie ajustada NO es estable entre publicaciones: se revisa completa cada mes, no solo en su último punto (ver `revisiones` para la magnitud medida). La serie sin ajustar sí es estable. Regla de uso: la ajustada sirve para leer la DIRECCIÓN del empleo (es la única que admite comparar un trimestre móvil con el inmediatamente anterior); la sin ajustar, cuando se necesita una cifra que no cambie al mes siguiente.",
+ "advertencia_nombres": "CUIDADO con `ft_ajustada`. Aquí «ajustada» significa SIEMPRE «con ajuste estacional». Pero el glosario de la ENE llama «fuerza de trabajo ajustada (FTA)» a otra cosa: la suma de la fuerza de trabajo y la fuerza de trabajo potencial, que se usa para los indicadores de subutilización y que en este repo es la columna `fta` de la tabla integrada. Son dos cifras distintas y la diferencia no es menor: en el trimestre agosto-octubre de 2026, `ft_ajustada` (desestacionalizada) vale 10.431.853 personas y `fta` (FT + FTP) vale 11.342.256 —910.403 personas de diferencia—. Confundirlas no produce un error de redondeo sino una cifra de otro universo. Las claves de este archivo son las del ajuste estacional: `ft`, `o` y `do` son fuerza de trabajo, personas ocupadas y personas desocupadas, y el sufijo distingue `_sin_ajustar` de `_ajustada`.",
  "unidad": "personas",
  "convencion_fecha": "El INE rotula cada trimestre móvil con el año de su MES CENTRAL. Por eso «Dic - Feb» aparece bajo el año de su enero, no bajo el de su diciembre: `mes_central` 1 corresponde al trimestre dic-ene-feb. Transcribir con otra convención desplaza la serie un año y rompe el empalme con la tabla integrada.",
  "advertencia_trimestres_moviles": "Dos trimestres móviles consecutivos comparten dos de sus tres meses. Las variaciones respecto del trimestre anterior que habilita la serie desestacionalizada NO son observaciones independientes: el solapamiento las suaviza por construcción.",
+ "identidad": {
+  "descripcion": "Si fuerza de trabajo = ocupadas + desocupadas en las columnas de la planilla. Se comprueba en las dos: en la sin ajustar la identidad es definitoria, y en la ajustada no tenía por qué cumplirse, porque desestacionalizar cada serie por separado no preserva sumas.",
+  "residuo_maximo_crudo_sin_ajustar_personas": 9.313225746154785e-10,
+  "residuo_maximo_crudo_ajustada_personas": 9.313225746154785e-10,
+  "residuo_maximo_tras_redondear_personas": 1,
+  "trimestres_con_residuo_de_una_persona_tras_redondear": {
+   "sin_ajustar": 56,
+   "ajustada": 58
+  },
+  "lectura": "La identidad se cumple en LAS DOS columnas, en los 200 trimestres: sobre las cifras con decimales que publica la planilla el residuo máximo es de 9,3e-10 personas en las sin ajustar y 9,3e-10 en las ajustadas, que es ruido de coma flotante, no una diferencia. Que también se cumpla en la columna ajustada dice algo del método del INE: las tres series ajustadas NO son tres ajustes independientes —si lo fueran, la suma de dos no daría la tercera—, sino que al menos una se obtiene de las otras dos por resta. La planilla no declara cuál, y desde aquí no es derivable. Consecuencia práctica: una variación de la fuerza de trabajo ajustada no es evidencia independiente de las variaciones de ocupadas y desocupadas ajustadas; es su suma, y contarla aparte sería contar lo mismo dos veces. Sobre los valores guardados aquí, redondeados a la persona, el residuo llega a una persona en 56 de los 200 trimestres sin ajustar y en 58 de los 200 ajustados: eso es el redondeo de tres cifras por separado, no una grieta en la identidad."
+ },
  "revisiones": {
-  "descripcion": "Magnitud medida de la inestabilidad que advierte el INE, sobre el trimestre abril-junio de 2026 a lo largo de las cinco publicaciones del histórico en que aparece.",
+  "descripcion": "Magnitud medida de la inestabilidad que advierte el INE, sobre el trimestre abril-junio de 2026 a lo largo de las 5 publicaciones del histórico en que aparece. Se mide en las tres magnitudes: cada una se revisa por su cuenta.",
   "trimestre": "2026 / mes_central 5 (abril-junio 2026)",
+  "ft_ajustada_publicada": [
+   10383255,
+   10377130,
+   10375486,
+   10377877,
+   10382233
+  ],
+  "ft_sin_ajustar_publicada": [
+   10383568,
+   10383568,
+   10383568,
+   10383568,
+   10383568
+  ],
   "o_ajustada_publicada": [
    9419984,
    9412794,
@@ -15,7 +41,6 @@
    9411671,
    9413941
   ],
-  "o_ajustada_rango_personas": 9054,
   "o_sin_ajustar_publicada": [
    9403299,
    9403299,
@@ -23,1230 +48,2090 @@
    9403299,
    9403299
   ],
+  "do_ajustada_publicada": [
+   963271,
+   964336,
+   964556,
+   966206,
+   968291
+  ],
+  "do_sin_ajustar_publicada": [
+   980270,
+   980270,
+   980270,
+   980270,
+   980270
+  ],
+  "ft_ajustada_rango_personas": 7769,
+  "ft_sin_ajustar_rango_personas": 0,
+  "o_ajustada_rango_personas": 9054,
   "o_sin_ajustar_rango_personas": 0,
-  "lectura": "El mismo trimestre ha valido cinco cifras ajustadas distintas, de 9.410.930 a 9.419.984 —un rango de 9.054 personas—, mientras su cifra sin ajustar no se movió ni una persona en las cinco. La revisión no converge: la quinta publicación volvió a moverlo hacia arriba, dentro de la banda que ya tenían las cuatro anteriores. Por eso una cifra ajustada se cita con la fecha de la publicación de la que salió."
+  "do_ajustada_rango_personas": 5020,
+  "do_sin_ajustar_rango_personas": 0,
+  "rango_ajustada_como_pct_del_nivel": {
+   "ft": 0.07,
+   "o": 0.1,
+   "do": 0.52
+  },
+  "lectura": "El mismo trimestre ha valido varias cifras ajustadas distintas en cada magnitud —fuerza de trabajo un rango de 7.769 personas, ocupadas 9.054, desocupadas 5.020— mientras las tres cifras sin ajustar no se movieron ni una persona en las 5 publicaciones. La revisión no converge: cada publicación mueve el valor dentro de una banda, no hacia un valor. Y la magnitud que importa es la relativa, no la absoluta: el rango de las desocupadas es el menor de los tres en personas, pero el mayor con diferencia sobre su propio nivel (0,52% contra 0,10% de las ocupadas y 0,07% de la fuerza de trabajo). Una cifra ajustada de desocupación se cita con la fecha de la publicación de la que salió, y leer una variación suya de pocos miles de personas como señal es leer el modelo, no el mercado laboral."
  },
  "verificacion": {
-  "descripcion": "La columna sin ajustar de la planilla del INE se contrasta contra `o` de data/processed/agregados/integrado/ene_trimestre_totales.parquet en los trimestres que ambas comparten. Es el control que distingue una transcripción correcta de una plausible, y el que habilita usar la columna ajustada: si el universo sin ajustar coincide, el ajuste opera sobre la misma población que mide este repo.",
+  "descripcion": "Las tres columnas SIN ajustar de la planilla del INE se contrastan contra `ft`, `o` y `do` de data/processed/agregados/integrado/ene_trimestre_totales.parquet en los trimestres que ambas fuentes comparten. Es el control que distingue una transcripción correcta de una plausible, y el que habilita usar las columnas ajustadas: si el universo sin ajustar coincide, el ajuste opera sobre la misma población que mide este repo.",
   "trimestres_contrastados": 200,
-  "desvio_maximo_personas": 8.04,
+  "desvio_maximo_personas": 8.11,
   "trimestres_que_coinciden_bajo_una_persona": 199,
+  "por_magnitud": {
+   "ft": {
+    "columna": "ft_sin_ajustar",
+    "contra": "ft",
+    "desvio_maximo_personas": 8.11,
+    "trimestres_que_coinciden_bajo_una_persona": 199,
+    "trimestres_sobre_una_persona": [
+     "2016 / mes_central 1"
+    ],
+    "desvio_maximo_25_mas_recientes_personas": 0.49,
+    "desvio_maximo_fuera_del_trimestre_declarado_personas": 0.5
+   },
+   "o": {
+    "columna": "o_sin_ajustar",
+    "contra": "o",
+    "desvio_maximo_personas": 8.04,
+    "trimestres_que_coinciden_bajo_una_persona": 199,
+    "trimestres_sobre_una_persona": [
+     "2016 / mes_central 1"
+    ],
+    "desvio_maximo_25_mas_recientes_personas": 0.46,
+    "desvio_maximo_fuera_del_trimestre_declarado_personas": 0.5
+   },
+   "do": {
+    "columna": "do_sin_ajustar",
+    "contra": "do",
+    "desvio_maximo_personas": 0.5,
+    "trimestres_que_coinciden_bajo_una_persona": 200,
+    "trimestres_sobre_una_persona": [],
+    "desvio_maximo_25_mas_recientes_personas": 0.49,
+    "desvio_maximo_fuera_del_trimestre_declarado_personas": 0.5
+   }
+  },
   "discrepancia_aislada": {
    "trimestre": "2016 / mes_central 1 (dic 2015 - feb 2016)",
+   "magnitud_afectada": "o (personas ocupadas)",
    "planilla_ine": 8417133.47,
    "tabla_integrada": 8417124.96,
    "diferencia_personas": 8.51,
-   "nota": "Único trimestre de los 200 que no coincide. No es redondeo: la planilla trae decimales y los otros 199 calzan con diferencias bajo una milésima de persona. Son 8,5 personas sobre 8,4 millones —una por millón— y la causa no es derivable desde aquí: puede ser una revisión del INE que alcanzó a una de las dos fuentes y no a la otra. Se deja registrada en vez de disolverla en la tolerancia."
+   "nota": "Único trimestre de los 200 que no coincide, y está en UNA magnitud: las personas ocupadas. Las desocupadas calzan exactamente ahí (541.662,928 en las dos fuentes, diferencia 0,000) y la fuerza de trabajo arrastra las mismas 8,508 personas —8.958.796,398 contra 8.958.787,890— porque la identidad `ft = o + do` se cumple en las dos fuentes. Es decir: una sola discrepancia, en una sola magnitud, que se ve en dos columnas. No es redondeo: la planilla trae decimales y los otros 199 trimestres calzan con diferencias bajo una milésima de persona. Son 8,5 personas sobre 8,4 millones —una por millón— y la causa no es derivable desde aquí: puede ser una revisión del INE que alcanzó a una de las dos fuentes y no a la otra. Se deja registrada en vez de disolverla en la tolerancia."
   },
-  "veredicto": "coinciden en 199 de 200 trimestres con diferencias bajo una milésima de persona; el único desvío apreciable está acotado y documentado arriba",
+  "veredicto": "las tres magnitudes coinciden con la tabla integrada; el único desvío apreciable de los 200 trimestres está acotado a las personas ocupadas de dic2015-feb2016 y documentado arriba. Fuera de ese trimestre el peor desvío de las tres magnitudes en los 200 trimestres es de 0,50 personas: exactamente la media persona que puede mover el redondeo de una cifra publicada con decimales",
   "automatizado_en": "scripts/validar_conocimiento.py (bloque C)"
  },
  "notas_transcripcion": [
-  "La planilla trae además fuerza de trabajo y personas desocupadas, ajustadas y sin ajustar; aquí solo se transcriben las personas ocupadas, que es lo consumido hasta ahora.",
-  "La planilla histórica está en formato ANCHO: cada publicación aporta un bloque de columnas, no filas nuevas. Leer solo el primer bloque entrega una sola publicación y oculta las revisiones.",
+  "Las tres magnitudes que trae la planilla —fuerza de trabajo, personas ocupadas y personas desocupadas, ajustadas y sin ajustar— están transcritas. Hasta el 2026-11-27 solo estaban las ocupadas, que era lo único consumido; las otras dos se agregaron cuando una lámina divulgativa pasó a mostrar las tres en el mismo recorrido mensual y tenía que declarar que dos iban sin ajustar por no haber con qué.",
+  "La planilla trae además las tasas de desocupación ajustadas, en la hoja `tasa_as`. NO se transcriben, y la razón se midió: la tasa ajustada de esa hoja es exactamente `do_ajustada / ft_ajustada`, con un desvío de cero en los 200 trimestres (bajo una millonésima de punto porcentual en todos), igual que la tasa oficial lo es de las columnas sin ajustar. Con las tres magnitudes transcritas la tasa es derivable, y guardarla sería duplicar un cociente que puede quedar desalineado de sus propios numeradores en el próximo release.",
+  "Lo que la planilla trae y aquí NO está es la desagregación por sexo: las hojas `niveles_h`, `niveles_m`, `tasa_h` y `tasa_m` repiten las mismas series para hombres y para mujeres. Ésa sí es una ausencia y no una derivación: la brecha de género desestacionalizada no se puede obtener de lo que hay aquí.",
+  "La planilla histórica está en formato ANCHO: cada publicación aporta un bloque de seis columnas (las tres magnitudes sin ajustar y las tres ajustadas), no filas nuevas. Leer solo el primer bloque entrega una sola publicación y oculta las revisiones.",
   "Al incorporar un release nuevo hay que retranscribir la serie COMPLETA, no agregar un punto: el modelo del INE revisa toda la historia.",
-  "La planilla publica las cifras con decimales; aquí se redondean a la persona, que es la unidad en que se consumen. El redondeo mueve como máximo media persona: cualquier desvío mayor contra la tabla integrada es un dato distinto, no un artefacto."
+  "La planilla publica las cifras con decimales; aquí se redondean a la persona, que es la unidad en que se consumen. El redondeo mueve como máximo media persona por cifra: cualquier desvío mayor contra la tabla integrada es un dato distinto, no un artefacto."
  ],
  "serie": [
   {
    "ano_trimestre": 2010,
    "mes_central": 2,
+   "ft_sin_ajustar": 7883686,
+   "ft_ajustada": 7849176,
    "o_sin_ajustar": 7156212,
-   "o_ajustada": 7132188
+   "o_ajustada": 7132188,
+   "do_sin_ajustar": 727475,
+   "do_ajustada": 716987
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 3,
+   "ft_sin_ajustar": 7896518,
+   "ft_ajustada": 7869016,
    "o_sin_ajustar": 7198777,
-   "o_ajustada": 7171116
+   "o_ajustada": 7171116,
+   "do_sin_ajustar": 697741,
+   "do_ajustada": 697900
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 4,
+   "ft_sin_ajustar": 7899817,
+   "ft_ajustada": 7876875,
    "o_sin_ajustar": 7181903,
-   "o_ajustada": 7182176
+   "o_ajustada": 7182176,
+   "do_sin_ajustar": 717914,
+   "do_ajustada": 694699
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 5,
+   "ft_sin_ajustar": 7905917,
+   "ft_ajustada": 7915544,
    "o_sin_ajustar": 7221575,
-   "o_ajustada": 7236905
+   "o_ajustada": 7236905,
+   "do_sin_ajustar": 684341,
+   "do_ajustada": 678639
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 6,
+   "ft_sin_ajustar": 7931587,
+   "ft_ajustada": 7969772,
    "o_sin_ajustar": 7256516,
-   "o_ajustada": 7306842
+   "o_ajustada": 7306842,
+   "do_sin_ajustar": 675072,
+   "do_ajustada": 662930
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 7,
+   "ft_sin_ajustar": 7960818,
+   "ft_ajustada": 8009517,
    "o_sin_ajustar": 7289221,
-   "o_ajustada": 7344677
+   "o_ajustada": 7344677,
+   "do_sin_ajustar": 671596,
+   "do_ajustada": 664840
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 8,
+   "ft_sin_ajustar": 8042919,
+   "ft_ajustada": 8069337,
    "o_sin_ajustar": 7389466,
-   "o_ajustada": 7429061
+   "o_ajustada": 7429061,
+   "do_sin_ajustar": 653452,
+   "do_ajustada": 640276
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 9,
+   "ft_sin_ajustar": 8042963,
+   "ft_ajustada": 8068605,
    "o_sin_ajustar": 7414430,
-   "o_ajustada": 7442569
+   "o_ajustada": 7442569,
+   "do_sin_ajustar": 628533,
+   "do_ajustada": 626036
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 10,
+   "ft_sin_ajustar": 8087412,
+   "ft_ajustada": 8109943,
    "o_sin_ajustar": 7503092,
-   "o_ajustada": 7504085
+   "o_ajustada": 7504085,
+   "do_sin_ajustar": 584320,
+   "do_ajustada": 605858
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 11,
+   "ft_sin_ajustar": 8160716,
+   "ft_ajustada": 8156398,
    "o_sin_ajustar": 7572318,
-   "o_ajustada": 7540937
+   "o_ajustada": 7540937,
+   "do_sin_ajustar": 588398,
+   "do_ajustada": 615461
   },
   {
    "ano_trimestre": 2010,
    "mes_central": 12,
+   "ft_sin_ajustar": 8227810,
+   "ft_ajustada": 8185192,
    "o_sin_ajustar": 7615516,
-   "o_ajustada": 7560852
+   "o_ajustada": 7560852,
+   "do_sin_ajustar": 612294,
+   "do_ajustada": 624340
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 1,
+   "ft_sin_ajustar": 8233857,
+   "ft_ajustada": 8184350,
    "o_sin_ajustar": 7621030,
-   "o_ajustada": 7564285
+   "o_ajustada": 7564285,
+   "do_sin_ajustar": 612827,
+   "do_ajustada": 620065
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 2,
+   "ft_sin_ajustar": 8246367,
+   "ft_ajustada": 8212318,
    "o_sin_ajustar": 7623922,
-   "o_ajustada": 7598969
+   "o_ajustada": 7598969,
+   "do_sin_ajustar": 622445,
+   "do_ajustada": 613349
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 3,
+   "ft_sin_ajustar": 8250014,
+   "ft_ajustada": 8221264,
    "o_sin_ajustar": 7655096,
-   "o_ajustada": 7625892
+   "o_ajustada": 7625892,
+   "do_sin_ajustar": 594918,
+   "do_ajustada": 595372
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 4,
+   "ft_sin_ajustar": 8269597,
+   "ft_ajustada": 8250015,
    "o_sin_ajustar": 7665522,
-   "o_ajustada": 7664932
+   "o_ajustada": 7664932,
+   "do_sin_ajustar": 604074,
+   "do_ajustada": 585082
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 5,
+   "ft_sin_ajustar": 8296940,
+   "ft_ajustada": 8308824,
    "o_sin_ajustar": 7698543,
-   "o_ajustada": 7715509
+   "o_ajustada": 7715509,
+   "do_sin_ajustar": 598396,
+   "do_ajustada": 593315
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 6,
+   "ft_sin_ajustar": 8285241,
+   "ft_ajustada": 8329343,
    "o_sin_ajustar": 7659427,
-   "o_ajustada": 7711829
+   "o_ajustada": 7711829,
+   "do_sin_ajustar": 625815,
+   "do_ajustada": 617513
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 7,
+   "ft_sin_ajustar": 8308548,
+   "ft_ajustada": 8363091,
    "o_sin_ajustar": 7684190,
-   "o_ajustada": 7743776
+   "o_ajustada": 7743776,
+   "do_sin_ajustar": 624358,
+   "do_ajustada": 619315
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 8,
+   "ft_sin_ajustar": 8323162,
+   "ft_ajustada": 8353302,
    "o_sin_ajustar": 7688406,
-   "o_ajustada": 7730031
+   "o_ajustada": 7730031,
+   "do_sin_ajustar": 634756,
+   "do_ajustada": 623271
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 9,
+   "ft_sin_ajustar": 8322019,
+   "ft_ajustada": 8348721,
    "o_sin_ajustar": 7703136,
-   "o_ajustada": 7732563
+   "o_ajustada": 7732563,
+   "do_sin_ajustar": 618883,
+   "do_ajustada": 616159
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 10,
+   "ft_sin_ajustar": 8327410,
+   "ft_ajustada": 8349861,
    "o_sin_ajustar": 7716851,
-   "o_ajustada": 7716013
+   "o_ajustada": 7716013,
+   "do_sin_ajustar": 610558,
+   "do_ajustada": 633848
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 11,
+   "ft_sin_ajustar": 8356355,
+   "ft_ajustada": 8346845,
    "o_sin_ajustar": 7786902,
-   "o_ajustada": 7752174
+   "o_ajustada": 7752174,
+   "do_sin_ajustar": 569453,
+   "do_ajustada": 594671
   },
   {
    "ano_trimestre": 2011,
    "mes_central": 12,
+   "ft_sin_ajustar": 8391714,
+   "ft_ajustada": 8347241,
    "o_sin_ajustar": 7816553,
-   "o_ajustada": 7760858
+   "o_ajustada": 7760858,
+   "do_sin_ajustar": 575161,
+   "do_ajustada": 586383
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 1,
+   "ft_sin_ajustar": 8424025,
+   "ft_ajustada": 8373193,
    "o_sin_ajustar": 7874074,
-   "o_ajustada": 7817501
+   "o_ajustada": 7817501,
+   "do_sin_ajustar": 549952,
+   "do_ajustada": 555692
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 2,
+   "ft_sin_ajustar": 8416898,
+   "ft_ajustada": 8385722,
    "o_sin_ajustar": 7844776,
-   "o_ajustada": 7822002
+   "o_ajustada": 7822002,
+   "do_sin_ajustar": 572122,
+   "do_ajustada": 563721
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 3,
+   "ft_sin_ajustar": 8419957,
+   "ft_ajustada": 8392720,
    "o_sin_ajustar": 7850458,
-   "o_ajustada": 7822535
+   "o_ajustada": 7822535,
+   "do_sin_ajustar": 569498,
+   "do_ajustada": 570185
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 4,
+   "ft_sin_ajustar": 8422983,
+   "ft_ajustada": 8402048,
    "o_sin_ajustar": 7838273,
-   "o_ajustada": 7836765
+   "o_ajustada": 7836765,
+   "do_sin_ajustar": 584710,
+   "do_ajustada": 565283
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 5,
+   "ft_sin_ajustar": 8388370,
+   "ft_ajustada": 8399608,
    "o_sin_ajustar": 7819530,
-   "o_ajustada": 7838506
+   "o_ajustada": 7838506,
+   "do_sin_ajustar": 568840,
+   "do_ajustada": 561102
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 6,
+   "ft_sin_ajustar": 8367120,
+   "ft_ajustada": 8412058,
    "o_sin_ajustar": 7809455,
-   "o_ajustada": 7863039
+   "o_ajustada": 7863039,
+   "do_sin_ajustar": 557666,
+   "do_ajustada": 549018
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 7,
+   "ft_sin_ajustar": 8356257,
+   "ft_ajustada": 8412530,
    "o_sin_ajustar": 7809889,
-   "o_ajustada": 7871620
+   "o_ajustada": 7871620,
+   "do_sin_ajustar": 546368,
+   "do_ajustada": 540910
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 8,
+   "ft_sin_ajustar": 8428348,
+   "ft_ajustada": 8460325,
    "o_sin_ajustar": 7874075,
-   "o_ajustada": 7915965
+   "o_ajustada": 7915965,
+   "do_sin_ajustar": 554273,
+   "do_ajustada": 544360
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 9,
+   "ft_sin_ajustar": 8455492,
+   "ft_ajustada": 8481882,
    "o_sin_ajustar": 7889402,
-   "o_ajustada": 7918842
+   "o_ajustada": 7918842,
+   "do_sin_ajustar": 566090,
+   "do_ajustada": 563040
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 10,
+   "ft_sin_ajustar": 8462805,
+   "ft_ajustada": 8479768,
    "o_sin_ajustar": 7924594,
-   "o_ajustada": 7920551
+   "o_ajustada": 7920551,
+   "do_sin_ajustar": 538211,
+   "do_ajustada": 559217
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 11,
+   "ft_sin_ajustar": 8480115,
+   "ft_ajustada": 8466063,
    "o_sin_ajustar": 7952257,
-   "o_ajustada": 7913611
+   "o_ajustada": 7913611,
+   "do_sin_ajustar": 527858,
+   "do_ajustada": 552451
   },
   {
    "ano_trimestre": 2012,
    "mes_central": 12,
+   "ft_sin_ajustar": 8520016,
+   "ft_ajustada": 8470574,
    "o_sin_ajustar": 7998630,
-   "o_ajustada": 7939818
+   "o_ajustada": 7939818,
+   "do_sin_ajustar": 521387,
+   "do_ajustada": 530756
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 1,
+   "ft_sin_ajustar": 8535722,
+   "ft_ajustada": 8485621,
    "o_sin_ajustar": 7993297,
-   "o_ajustada": 7936059
+   "o_ajustada": 7936059,
+   "do_sin_ajustar": 542425,
+   "do_ajustada": 549562
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 2,
+   "ft_sin_ajustar": 8539440,
+   "ft_ajustada": 8514012,
    "o_sin_ajustar": 7990686,
-   "o_ajustada": 7971127
+   "o_ajustada": 7971127,
+   "do_sin_ajustar": 548754,
+   "do_ajustada": 542885
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 3,
+   "ft_sin_ajustar": 8580122,
+   "ft_ajustada": 8555250,
    "o_sin_ajustar": 8019067,
-   "o_ajustada": 7993560
+   "o_ajustada": 7993560,
+   "do_sin_ajustar": 561055,
+   "do_ajustada": 561691
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 4,
+   "ft_sin_ajustar": 8579473,
+   "ft_ajustada": 8558376,
    "o_sin_ajustar": 8018269,
-   "o_ajustada": 8016181
+   "o_ajustada": 8016181,
+   "do_sin_ajustar": 561204,
+   "do_ajustada": 542195
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 5,
+   "ft_sin_ajustar": 8538822,
+   "ft_ajustada": 8552451,
    "o_sin_ajustar": 8004246,
-   "o_ajustada": 8027080
+   "o_ajustada": 8027080,
+   "do_sin_ajustar": 534576,
+   "do_ajustada": 525371
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 6,
+   "ft_sin_ajustar": 8486063,
+   "ft_ajustada": 8530160,
    "o_sin_ajustar": 7986815,
-   "o_ajustada": 8041048
+   "o_ajustada": 8041048,
+   "do_sin_ajustar": 499248,
+   "do_ajustada": 489112
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 7,
+   "ft_sin_ajustar": 8506095,
+   "ft_ajustada": 8565465,
    "o_sin_ajustar": 8008577,
-   "o_ajustada": 8074707
+   "o_ajustada": 8074707,
+   "do_sin_ajustar": 497518,
+   "do_ajustada": 490759
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 8,
+   "ft_sin_ajustar": 8509544,
+   "ft_ajustada": 8539488,
    "o_sin_ajustar": 8010843,
-   "o_ajustada": 8051583
+   "o_ajustada": 8051583,
+   "do_sin_ajustar": 498702,
+   "do_ajustada": 487905
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 9,
+   "ft_sin_ajustar": 8537825,
+   "ft_ajustada": 8563567,
    "o_sin_ajustar": 8029597,
-   "o_ajustada": 8058365
+   "o_ajustada": 8058365,
+   "do_sin_ajustar": 508228,
+   "do_ajustada": 505202
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 10,
+   "ft_sin_ajustar": 8569728,
+   "ft_ajustada": 8579359,
    "o_sin_ajustar": 8067127,
-   "o_ajustada": 8057134
+   "o_ajustada": 8057134,
+   "do_sin_ajustar": 502601,
+   "do_ajustada": 522225
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 11,
+   "ft_sin_ajustar": 8649479,
+   "ft_ajustada": 8630729,
    "o_sin_ajustar": 8149389,
-   "o_ajustada": 8106528
+   "o_ajustada": 8106528,
+   "do_sin_ajustar": 500090,
+   "do_ajustada": 524201
   },
   {
    "ano_trimestre": 2013,
    "mes_central": 12,
+   "ft_sin_ajustar": 8713969,
+   "ft_ajustada": 8661962,
    "o_sin_ajustar": 8170961,
-   "o_ajustada": 8107231
+   "o_ajustada": 8107231,
+   "do_sin_ajustar": 543008,
+   "do_ajustada": 554730
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 1,
+   "ft_sin_ajustar": 8743658,
+   "ft_ajustada": 8694828,
    "o_sin_ajustar": 8202890,
-   "o_ajustada": 8145494
+   "o_ajustada": 8145494,
+   "do_sin_ajustar": 540769,
+   "do_ajustada": 549333
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 2,
+   "ft_sin_ajustar": 8722869,
+   "ft_ajustada": 8703244,
    "o_sin_ajustar": 8156196,
-   "o_ajustada": 8139930
+   "o_ajustada": 8139930,
+   "do_sin_ajustar": 566673,
+   "do_ajustada": 563314
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 3,
+   "ft_sin_ajustar": 8716888,
+   "ft_ajustada": 8696007,
    "o_sin_ajustar": 8181309,
-   "o_ajustada": 8159091
+   "o_ajustada": 8159091,
+   "do_sin_ajustar": 535578,
+   "do_ajustada": 536916
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 4,
+   "ft_sin_ajustar": 8706597,
+   "ft_ajustada": 8686030,
    "o_sin_ajustar": 8155971,
-   "o_ajustada": 8155234
+   "o_ajustada": 8155234,
+   "do_sin_ajustar": 550626,
+   "do_ajustada": 530795
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 5,
+   "ft_sin_ajustar": 8686616,
+   "ft_ajustada": 8701690,
    "o_sin_ajustar": 8120437,
-   "o_ajustada": 8149372
+   "o_ajustada": 8149372,
+   "do_sin_ajustar": 566179,
+   "do_ajustada": 552318
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 6,
+   "ft_sin_ajustar": 8655764,
+   "ft_ajustada": 8695397,
    "o_sin_ajustar": 8084993,
-   "o_ajustada": 8140125
+   "o_ajustada": 8140125,
+   "do_sin_ajustar": 570772,
+   "do_ajustada": 555272
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 7,
+   "ft_sin_ajustar": 8633943,
+   "ft_ajustada": 8690631,
    "o_sin_ajustar": 8044549,
-   "o_ajustada": 8111386
+   "o_ajustada": 8111386,
+   "do_sin_ajustar": 589394,
+   "do_ajustada": 579245
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 8,
+   "ft_sin_ajustar": 8675214,
+   "ft_ajustada": 8700960,
    "o_sin_ajustar": 8088721,
-   "o_ajustada": 8127819
+   "o_ajustada": 8127819,
+   "do_sin_ajustar": 586492,
+   "do_ajustada": 573141
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 9,
+   "ft_sin_ajustar": 8709617,
+   "ft_ajustada": 8736522,
    "o_sin_ajustar": 8137947,
-   "o_ajustada": 8168079
+   "o_ajustada": 8168079,
+   "do_sin_ajustar": 571671,
+   "do_ajustada": 568443
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 10,
+   "ft_sin_ajustar": 8751592,
+   "ft_ajustada": 8759420,
    "o_sin_ajustar": 8207692,
-   "o_ajustada": 8193239
+   "o_ajustada": 8193239,
+   "do_sin_ajustar": 543900,
+   "do_ajustada": 566180
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 11,
+   "ft_sin_ajustar": 8795429,
+   "ft_ajustada": 8779034,
    "o_sin_ajustar": 8249620,
-   "o_ajustada": 8202058
+   "o_ajustada": 8202058,
+   "do_sin_ajustar": 545809,
+   "do_ajustada": 576976
   },
   {
    "ano_trimestre": 2014,
    "mes_central": 12,
+   "ft_sin_ajustar": 8807579,
+   "ft_ajustada": 8755774,
    "o_sin_ajustar": 8259158,
-   "o_ajustada": 8189282
+   "o_ajustada": 8189282,
+   "do_sin_ajustar": 548421,
+   "do_ajustada": 566491
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 1,
+   "ft_sin_ajustar": 8810699,
+   "ft_ajustada": 8766539,
    "o_sin_ajustar": 8263091,
-   "o_ajustada": 8205516
+   "o_ajustada": 8205516,
+   "do_sin_ajustar": 547608,
+   "do_ajustada": 561023
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 2,
+   "ft_sin_ajustar": 8779034,
+   "ft_ajustada": 8761942,
    "o_sin_ajustar": 8232200,
-   "o_ajustada": 8218596
+   "o_ajustada": 8218596,
+   "do_sin_ajustar": 546834,
+   "do_ajustada": 543345
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 3,
+   "ft_sin_ajustar": 8788861,
+   "ft_ajustada": 8769340,
    "o_sin_ajustar": 8230255,
-   "o_ajustada": 8210530
+   "o_ajustada": 8210530,
+   "do_sin_ajustar": 558606,
+   "do_ajustada": 558810
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 4,
+   "ft_sin_ajustar": 8806356,
+   "ft_ajustada": 8783839,
    "o_sin_ajustar": 8211794,
-   "o_ajustada": 8213701
+   "o_ajustada": 8213701,
+   "do_sin_ajustar": 594562,
+   "do_ajustada": 570138
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 5,
+   "ft_sin_ajustar": 8802779,
+   "ft_ajustada": 8818752,
    "o_sin_ajustar": 8215613,
-   "o_ajustada": 8249153
+   "o_ajustada": 8249153,
+   "do_sin_ajustar": 587165,
+   "do_ajustada": 569599
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 6,
+   "ft_sin_ajustar": 8810382,
+   "ft_ajustada": 8846851,
    "o_sin_ajustar": 8220826,
-   "o_ajustada": 8277491
+   "o_ajustada": 8277491,
+   "do_sin_ajustar": 589556,
+   "do_ajustada": 569359
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 7,
+   "ft_sin_ajustar": 8829119,
+   "ft_ajustada": 8886380,
    "o_sin_ajustar": 8250061,
-   "o_ajustada": 8318870
+   "o_ajustada": 8318870,
+   "do_sin_ajustar": 579058,
+   "do_ajustada": 567510
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 8,
+   "ft_sin_ajustar": 8883366,
+   "ft_ajustada": 8909332,
    "o_sin_ajustar": 8302039,
-   "o_ajustada": 8341509
+   "o_ajustada": 8341509,
+   "do_sin_ajustar": 581327,
+   "do_ajustada": 567824
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 9,
+   "ft_sin_ajustar": 8884710,
+   "ft_ajustada": 8915229,
    "o_sin_ajustar": 8312069,
-   "o_ajustada": 8343297
+   "o_ajustada": 8343297,
+   "do_sin_ajustar": 572641,
+   "do_ajustada": 571931
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 10,
+   "ft_sin_ajustar": 8909433,
+   "ft_ajustada": 8913914,
    "o_sin_ajustar": 8359292,
-   "o_ajustada": 8339552
+   "o_ajustada": 8339552,
+   "do_sin_ajustar": 550142,
+   "do_ajustada": 574362
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 11,
+   "ft_sin_ajustar": 8954114,
+   "ft_ajustada": 8932068,
    "o_sin_ajustar": 8428470,
-   "o_ajustada": 8374004
+   "o_ajustada": 8374004,
+   "do_sin_ajustar": 525644,
+   "do_ajustada": 558064
   },
   {
    "ano_trimestre": 2015,
    "mes_central": 12,
+   "ft_sin_ajustar": 8983670,
+   "ft_ajustada": 8928157,
    "o_sin_ajustar": 8452067,
-   "o_ajustada": 8375759
+   "o_ajustada": 8375759,
+   "do_sin_ajustar": 531603,
+   "do_ajustada": 552398
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 1,
+   "ft_sin_ajustar": 8958796,
+   "ft_ajustada": 8915694,
    "o_sin_ajustar": 8417133,
-   "o_ajustada": 8359477
+   "o_ajustada": 8359477,
+   "do_sin_ajustar": 541663,
+   "do_ajustada": 556217
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 2,
+   "ft_sin_ajustar": 8940879,
+   "ft_ajustada": 8927960,
    "o_sin_ajustar": 8360572,
-   "o_ajustada": 8351049
+   "o_ajustada": 8351049,
+   "do_sin_ajustar": 580308,
+   "do_ajustada": 576911
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 3,
+   "ft_sin_ajustar": 8968626,
+   "ft_ajustada": 8953075,
    "o_sin_ajustar": 8376229,
-   "o_ajustada": 8359866
+   "o_ajustada": 8359866,
+   "do_sin_ajustar": 592397,
+   "do_ajustada": 593208
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 4,
+   "ft_sin_ajustar": 8981455,
+   "ft_ajustada": 8960422,
    "o_sin_ajustar": 8350311,
-   "o_ajustada": 8354611
+   "o_ajustada": 8354611,
+   "do_sin_ajustar": 631144,
+   "do_ajustada": 605811
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 5,
+   "ft_sin_ajustar": 8966706,
+   "ft_ajustada": 8980754,
    "o_sin_ajustar": 8337421,
-   "o_ajustada": 8372815
+   "o_ajustada": 8372815,
+   "do_sin_ajustar": 629285,
+   "do_ajustada": 607939
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 6,
+   "ft_sin_ajustar": 8989507,
+   "ft_ajustada": 9021666,
    "o_sin_ajustar": 8336229,
-   "o_ajustada": 8395498
+   "o_ajustada": 8395498,
+   "do_sin_ajustar": 653278,
+   "do_ajustada": 626167
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 7,
+   "ft_sin_ajustar": 8967221,
+   "ft_ajustada": 9022354,
    "o_sin_ajustar": 8333200,
-   "o_ajustada": 8401683
+   "o_ajustada": 8401683,
+   "do_sin_ajustar": 634021,
+   "do_ajustada": 620671
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 8,
+   "ft_sin_ajustar": 9011989,
+   "ft_ajustada": 9037833,
    "o_sin_ajustar": 8378381,
-   "o_ajustada": 8417867
+   "o_ajustada": 8417867,
+   "do_sin_ajustar": 633608,
+   "do_ajustada": 619966
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 9,
+   "ft_sin_ajustar": 8994638,
+   "ft_ajustada": 9029948,
    "o_sin_ajustar": 8393722,
-   "o_ajustada": 8426057
+   "o_ajustada": 8426057,
+   "do_sin_ajustar": 600916,
+   "do_ajustada": 603891
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 10,
+   "ft_sin_ajustar": 9046371,
+   "ft_ajustada": 9052913,
    "o_sin_ajustar": 8467097,
-   "o_ajustada": 8446657
+   "o_ajustada": 8446657,
+   "do_sin_ajustar": 579274,
+   "do_ajustada": 606256
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 11,
+   "ft_sin_ajustar": 9062631,
+   "ft_ajustada": 9039515,
    "o_sin_ajustar": 8500710,
-   "o_ajustada": 8440112
+   "o_ajustada": 8440112,
+   "do_sin_ajustar": 561921,
+   "do_ajustada": 599403
   },
   {
    "ano_trimestre": 2016,
    "mes_central": 12,
+   "ft_sin_ajustar": 9115128,
+   "ft_ajustada": 9057998,
    "o_sin_ajustar": 8534552,
-   "o_ajustada": 8452340
+   "o_ajustada": 8452340,
+   "do_sin_ajustar": 580576,
+   "do_ajustada": 605658
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 1,
+   "ft_sin_ajustar": 9102030,
+   "ft_ajustada": 9061092,
    "o_sin_ajustar": 8485700,
-   "o_ajustada": 8430032
+   "o_ajustada": 8430032,
+   "do_sin_ajustar": 616330,
+   "do_ajustada": 631061
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 2,
+   "ft_sin_ajustar": 9127010,
+   "ft_ajustada": 9111727,
    "o_sin_ajustar": 8484447,
-   "o_ajustada": 8476429
+   "o_ajustada": 8476429,
+   "do_sin_ajustar": 642562,
+   "do_ajustada": 635297
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 3,
+   "ft_sin_ajustar": 9147352,
+   "ft_ajustada": 9134088,
    "o_sin_ajustar": 8499904,
-   "o_ajustada": 8486186
+   "o_ajustada": 8486186,
+   "do_sin_ajustar": 647448,
+   "do_ajustada": 647902
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 4,
+   "ft_sin_ajustar": 9209964,
+   "ft_ajustada": 9190867,
    "o_sin_ajustar": 8535210,
-   "o_ajustada": 8542593
+   "o_ajustada": 8542593,
+   "do_sin_ajustar": 674754,
+   "do_ajustada": 648274
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 5,
+   "ft_sin_ajustar": 9196643,
+   "ft_ajustada": 9209573,
    "o_sin_ajustar": 8524137,
-   "o_ajustada": 8559791
+   "o_ajustada": 8559791,
+   "do_sin_ajustar": 672506,
+   "do_ajustada": 649782
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 6,
+   "ft_sin_ajustar": 9201446,
+   "ft_ajustada": 9234131,
    "o_sin_ajustar": 8537398,
-   "o_ajustada": 8599815
+   "o_ajustada": 8599815,
+   "do_sin_ajustar": 664048,
+   "do_ajustada": 634316
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 7,
+   "ft_sin_ajustar": 9209662,
+   "ft_ajustada": 9266064,
    "o_sin_ajustar": 8573496,
-   "o_ajustada": 8644134
+   "o_ajustada": 8644134,
+   "do_sin_ajustar": 636166,
+   "do_ajustada": 621929
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 8,
+   "ft_sin_ajustar": 9260921,
+   "ft_ajustada": 9292117,
    "o_sin_ajustar": 8613093,
-   "o_ajustada": 8656352
+   "o_ajustada": 8656352,
+   "do_sin_ajustar": 647829,
+   "do_ajustada": 635765
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 9,
+   "ft_sin_ajustar": 9270199,
+   "ft_ajustada": 9311077,
    "o_sin_ajustar": 8622704,
-   "o_ajustada": 8655024
+   "o_ajustada": 8655024,
+   "do_sin_ajustar": 647495,
+   "do_ajustada": 656053
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 10,
+   "ft_sin_ajustar": 9338743,
+   "ft_ajustada": 9349935,
    "o_sin_ajustar": 8712681,
-   "o_ajustada": 8692217
+   "o_ajustada": 8692217,
+   "do_sin_ajustar": 626062,
+   "do_ajustada": 657717
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 11,
+   "ft_sin_ajustar": 9379523,
+   "ft_ajustada": 9353229,
    "o_sin_ajustar": 8768667,
-   "o_ajustada": 8701580
+   "o_ajustada": 8701580,
+   "do_sin_ajustar": 610856,
+   "do_ajustada": 651649
   },
   {
    "ano_trimestre": 2017,
    "mes_central": 12,
+   "ft_sin_ajustar": 9438115,
+   "ft_ajustada": 9370829,
    "o_sin_ajustar": 8793923,
-   "o_ajustada": 8703554
+   "o_ajustada": 8703554,
+   "do_sin_ajustar": 644193,
+   "do_ajustada": 667274
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 1,
+   "ft_sin_ajustar": 9449494,
+   "ft_ajustada": 9401723,
    "o_sin_ajustar": 8787080,
-   "o_ajustada": 8726100
+   "o_ajustada": 8726100,
+   "do_sin_ajustar": 662415,
+   "do_ajustada": 675622
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 2,
+   "ft_sin_ajustar": 9456608,
+   "ft_ajustada": 9434675,
    "o_sin_ajustar": 8759081,
-   "o_ajustada": 8749384
+   "o_ajustada": 8749384,
+   "do_sin_ajustar": 697528,
+   "do_ajustada": 685292
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 3,
+   "ft_sin_ajustar": 9441395,
+   "ft_ajustada": 9427293,
    "o_sin_ajustar": 8781084,
-   "o_ajustada": 8769406
+   "o_ajustada": 8769406,
+   "do_sin_ajustar": 660312,
+   "do_ajustada": 657887
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 4,
+   "ft_sin_ajustar": 9465329,
+   "ft_ajustada": 9450178,
    "o_sin_ajustar": 8766651,
-   "o_ajustada": 8776393
+   "o_ajustada": 8776393,
+   "do_sin_ajustar": 698678,
+   "do_ajustada": 673786
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 5,
+   "ft_sin_ajustar": 9466862,
+   "ft_ajustada": 9480315,
    "o_sin_ajustar": 8755549,
-   "o_ajustada": 8791869
+   "o_ajustada": 8791869,
+   "do_sin_ajustar": 711313,
+   "do_ajustada": 688445
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 6,
+   "ft_sin_ajustar": 9450965,
+   "ft_ajustada": 9484641,
    "o_sin_ajustar": 8708738,
-   "o_ajustada": 8775368
+   "o_ajustada": 8775368,
+   "do_sin_ajustar": 742228,
+   "do_ajustada": 709273
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 7,
+   "ft_sin_ajustar": 9435530,
+   "ft_ajustada": 9491002,
    "o_sin_ajustar": 8707194,
-   "o_ajustada": 8778420
+   "o_ajustada": 8778420,
+   "do_sin_ajustar": 728335,
+   "do_ajustada": 712581
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 8,
+   "ft_sin_ajustar": 9414174,
+   "ft_ajustada": 9451348,
    "o_sin_ajustar": 8710908,
-   "o_ajustada": 8759255
+   "o_ajustada": 8759255,
+   "do_sin_ajustar": 703266,
+   "do_ajustada": 692093
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 9,
+   "ft_sin_ajustar": 9476204,
+   "ft_ajustada": 9519553,
    "o_sin_ajustar": 8773836,
-   "o_ajustada": 8807256
+   "o_ajustada": 8807256,
+   "do_sin_ajustar": 702367,
+   "do_ajustada": 712297
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 10,
+   "ft_sin_ajustar": 9525406,
+   "ft_ajustada": 9543738,
    "o_sin_ajustar": 8828991,
-   "o_ajustada": 8812738
+   "o_ajustada": 8812738,
+   "do_sin_ajustar": 696415,
+   "do_ajustada": 731000
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 11,
+   "ft_sin_ajustar": 9600333,
+   "ft_ajustada": 9575950,
    "o_sin_ajustar": 8914248,
-   "o_ajustada": 8842613
+   "o_ajustada": 8842613,
+   "do_sin_ajustar": 686084,
+   "do_ajustada": 733338
   },
   {
    "ano_trimestre": 2018,
    "mes_central": 12,
+   "ft_sin_ajustar": 9613342,
+   "ft_ajustada": 9543561,
    "o_sin_ajustar": 8927952,
-   "o_ajustada": 8833562
+   "o_ajustada": 8833562,
+   "do_sin_ajustar": 685390,
+   "do_ajustada": 709999
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 1,
+   "ft_sin_ajustar": 9581636,
+   "ft_ajustada": 9528539,
    "o_sin_ajustar": 8907637,
-   "o_ajustada": 8845300
+   "o_ajustada": 8845300,
+   "do_sin_ajustar": 673999,
+   "do_ajustada": 683238
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 2,
+   "ft_sin_ajustar": 9571748,
+   "ft_ajustada": 9543078,
    "o_sin_ajustar": 8879110,
-   "o_ajustada": 8865075
+   "o_ajustada": 8865075,
+   "do_sin_ajustar": 692638,
+   "do_ajustada": 678003
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 3,
+   "ft_sin_ajustar": 9597056,
+   "ft_ajustada": 9580936,
    "o_sin_ajustar": 8916017,
-   "o_ajustada": 8904663
+   "o_ajustada": 8904663,
+   "do_sin_ajustar": 681040,
+   "do_ajustada": 676273
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 4,
+   "ft_sin_ajustar": 9621100,
+   "ft_ajustada": 9612490,
    "o_sin_ajustar": 8925275,
-   "o_ajustada": 8936948
+   "o_ajustada": 8936948,
+   "do_sin_ajustar": 695825,
+   "do_ajustada": 675542
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 5,
+   "ft_sin_ajustar": 9620458,
+   "ft_ajustada": 9635973,
    "o_sin_ajustar": 8922608,
-   "o_ajustada": 8957905
+   "o_ajustada": 8957905,
+   "do_sin_ajustar": 697850,
+   "do_ajustada": 678067
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 6,
+   "ft_sin_ajustar": 9638104,
+   "ft_ajustada": 9677797,
    "o_sin_ajustar": 8910558,
-   "o_ajustada": 8980078
+   "o_ajustada": 8980078,
+   "do_sin_ajustar": 727546,
+   "do_ajustada": 697719
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 7,
+   "ft_sin_ajustar": 9659444,
+   "ft_ajustada": 9715255,
    "o_sin_ajustar": 8928049,
-   "o_ajustada": 9000612
+   "o_ajustada": 9000612,
+   "do_sin_ajustar": 731395,
+   "do_ajustada": 714643
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 8,
+   "ft_sin_ajustar": 9712744,
+   "ft_ajustada": 9761368,
    "o_sin_ajustar": 9000091,
-   "o_ajustada": 9056314
+   "o_ajustada": 9056314,
+   "do_sin_ajustar": 712653,
+   "do_ajustada": 705054
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 9,
+   "ft_sin_ajustar": 9686049,
+   "ft_ajustada": 9732166,
    "o_sin_ajustar": 8994360,
-   "o_ajustada": 9029477
+   "o_ajustada": 9029477,
+   "do_sin_ajustar": 691688,
+   "do_ajustada": 702689
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 10,
+   "ft_sin_ajustar": 9722047,
+   "ft_ajustada": 9744689,
    "o_sin_ajustar": 9045363,
-   "o_ajustada": 9033956
+   "o_ajustada": 9033956,
+   "do_sin_ajustar": 676684,
+   "do_ajustada": 710733
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 11,
+   "ft_sin_ajustar": 9777752,
+   "ft_ajustada": 9746505,
    "o_sin_ajustar": 9087132,
-   "o_ajustada": 9011893
+   "o_ajustada": 9011893,
+   "do_sin_ajustar": 690619,
+   "do_ajustada": 734612
   },
   {
    "ano_trimestre": 2019,
    "mes_central": 12,
+   "ft_sin_ajustar": 9848686,
+   "ft_ajustada": 9773417,
    "o_sin_ajustar": 9115641,
-   "o_ajustada": 9019116
+   "o_ajustada": 9019116,
+   "do_sin_ajustar": 733045,
+   "do_ajustada": 754301
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 1,
+   "ft_sin_ajustar": 9831245,
+   "ft_ajustada": 9768674,
    "o_sin_ajustar": 9063374,
-   "o_ajustada": 8993378
+   "o_ajustada": 8993378,
+   "do_sin_ajustar": 767871,
+   "do_ajustada": 775297
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 2,
+   "ft_sin_ajustar": 9744229,
+   "ft_ajustada": 9698664,
    "o_sin_ajustar": 8942425,
-   "o_ajustada": 8918609
+   "o_ajustada": 8918609,
+   "do_sin_ajustar": 801805,
+   "do_ajustada": 780054
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 3,
+   "ft_sin_ajustar": 9050658,
+   "ft_ajustada": 9031755,
    "o_sin_ajustar": 8235931,
-   "o_ajustada": 8224701
+   "o_ajustada": 8224701,
+   "do_sin_ajustar": 814727,
+   "do_ajustada": 807055
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 4,
+   "ft_sin_ajustar": 8390883,
+   "ft_ajustada": 8378157,
    "o_sin_ajustar": 7450523,
-   "o_ajustada": 7457661
+   "o_ajustada": 7457661,
+   "do_sin_ajustar": 940361,
+   "do_ajustada": 920497
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 5,
+   "ft_sin_ajustar": 8136699,
+   "ft_ajustada": 8135393,
    "o_sin_ajustar": 7142568,
-   "o_ajustada": 7166839
+   "o_ajustada": 7166839,
+   "do_sin_ajustar": 994130,
+   "do_ajustada": 968554
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 6,
+   "ft_sin_ajustar": 8138639,
+   "ft_ajustada": 8145286,
    "o_sin_ajustar": 7073193,
-   "o_ajustada": 7123528
+   "o_ajustada": 7123528,
+   "do_sin_ajustar": 1065447,
+   "do_ajustada": 1021758
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 7,
+   "ft_sin_ajustar": 8257210,
+   "ft_ajustada": 8278486,
    "o_sin_ajustar": 7191414,
-   "o_ajustada": 7246117
+   "o_ajustada": 7246117,
+   "do_sin_ajustar": 1065796,
+   "do_ajustada": 1032369
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 8,
+   "ft_sin_ajustar": 8402637,
+   "ft_ajustada": 8432184,
    "o_sin_ajustar": 7365055,
-   "o_ajustada": 7412695
+   "o_ajustada": 7412695,
+   "do_sin_ajustar": 1037582,
+   "do_ajustada": 1019489
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 9,
+   "ft_sin_ajustar": 8671570,
+   "ft_ajustada": 8708974,
    "o_sin_ajustar": 7667659,
-   "o_ajustada": 7699186
+   "o_ajustada": 7699186,
+   "do_sin_ajustar": 1003911,
+   "do_ajustada": 1009788
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 10,
+   "ft_sin_ajustar": 8871076,
+   "ft_ajustada": 8908378,
    "o_sin_ajustar": 7916724,
-   "o_ajustada": 7912426
+   "o_ajustada": 7912426,
+   "do_sin_ajustar": 954352,
+   "do_ajustada": 995952
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 11,
+   "ft_sin_ajustar": 8946480,
+   "ft_ajustada": 8940343,
    "o_sin_ajustar": 8026217,
-   "o_ajustada": 7961874
+   "o_ajustada": 7961874,
+   "do_sin_ajustar": 920263,
+   "do_ajustada": 978469
   },
   {
    "ano_trimestre": 2020,
    "mes_central": 12,
+   "ft_sin_ajustar": 9046634,
+   "ft_ajustada": 9002778,
    "o_sin_ajustar": 8121420,
-   "o_ajustada": 8041244
+   "o_ajustada": 8041244,
+   "do_sin_ajustar": 925214,
+   "do_ajustada": 961534
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 1,
+   "ft_sin_ajustar": 9105948,
+   "ft_ajustada": 9060894,
    "o_sin_ajustar": 8167623,
-   "o_ajustada": 8108831
+   "o_ajustada": 8108831,
+   "do_sin_ajustar": 938324,
+   "do_ajustada": 952063
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 2,
+   "ft_sin_ajustar": 9089294,
+   "ft_ajustada": 9045637,
    "o_sin_ajustar": 8148206,
-   "o_ajustada": 8125919
+   "o_ajustada": 8125919,
+   "do_sin_ajustar": 941088,
+   "do_ajustada": 919718
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 3,
+   "ft_sin_ajustar": 9029103,
+   "ft_ajustada": 9004340,
    "o_sin_ajustar": 8104129,
-   "o_ajustada": 8090860
+   "o_ajustada": 8090860,
+   "do_sin_ajustar": 924974,
+   "do_ajustada": 913480
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 4,
+   "ft_sin_ajustar": 8938272,
+   "ft_ajustada": 8929334,
    "o_sin_ajustar": 8041110,
-   "o_ajustada": 8047208
+   "o_ajustada": 8047208,
+   "do_sin_ajustar": 897161,
+   "do_ajustada": 882126
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 5,
+   "ft_sin_ajustar": 8884950,
+   "ft_ajustada": 8896154,
    "o_sin_ajustar": 8041191,
-   "o_ajustada": 8067405
+   "o_ajustada": 8067405,
+   "do_sin_ajustar": 843758,
+   "do_ajustada": 828750
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 6,
+   "ft_sin_ajustar": 8948328,
+   "ft_ajustada": 8979247,
    "o_sin_ajustar": 8148948,
-   "o_ajustada": 8206365
+   "o_ajustada": 8206365,
+   "do_sin_ajustar": 799380,
+   "do_ajustada": 772881
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 7,
+   "ft_sin_ajustar": 9030678,
+   "ft_ajustada": 9074183,
    "o_sin_ajustar": 8258775,
-   "o_ajustada": 8324382
+   "o_ajustada": 8324382,
+   "do_sin_ajustar": 771903,
+   "do_ajustada": 749801
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 8,
+   "ft_sin_ajustar": 9111082,
+   "ft_ajustada": 9160822,
    "o_sin_ajustar": 8345240,
-   "o_ajustada": 8404883
+   "o_ajustada": 8404883,
+   "do_sin_ajustar": 765842,
+   "do_ajustada": 755940
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 9,
+   "ft_sin_ajustar": 9199520,
+   "ft_ajustada": 9244255,
    "o_sin_ajustar": 8456511,
-   "o_ajustada": 8497706
+   "o_ajustada": 8497706,
+   "do_sin_ajustar": 743008,
+   "do_ajustada": 746549
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 10,
+   "ft_sin_ajustar": 9255050,
+   "ft_ajustada": 9284637,
    "o_sin_ajustar": 8558362,
-   "o_ajustada": 8561363
+   "o_ajustada": 8561363,
+   "do_sin_ajustar": 696688,
+   "do_ajustada": 723274
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 11,
+   "ft_sin_ajustar": 9350584,
+   "ft_ajustada": 9326567,
    "o_sin_ajustar": 8678287,
-   "o_ajustada": 8614352
+   "o_ajustada": 8614352,
+   "do_sin_ajustar": 672297,
+   "do_ajustada": 712214
   },
   {
    "ano_trimestre": 2021,
    "mes_central": 12,
+   "ft_sin_ajustar": 9396126,
+   "ft_ajustada": 9337502,
    "o_sin_ajustar": 8712890,
-   "o_ajustada": 8627344
+   "o_ajustada": 8627344,
+   "do_sin_ajustar": 683236,
+   "do_ajustada": 710158
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 1,
+   "ft_sin_ajustar": 9479464,
+   "ft_ajustada": 9416021,
    "o_sin_ajustar": 8768645,
-   "o_ajustada": 8695780
+   "o_ajustada": 8695780,
+   "do_sin_ajustar": 710820,
+   "do_ajustada": 720241
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 2,
+   "ft_sin_ajustar": 9541602,
+   "ft_ajustada": 9489023,
    "o_sin_ajustar": 8797561,
-   "o_ajustada": 8764309
+   "o_ajustada": 8764309,
+   "do_sin_ajustar": 744041,
+   "do_ajustada": 724713
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 3,
+   "ft_sin_ajustar": 9577493,
+   "ft_ajustada": 9545983,
    "o_sin_ajustar": 8835478,
-   "o_ajustada": 8817894
+   "o_ajustada": 8817894,
+   "do_sin_ajustar": 742016,
+   "do_ajustada": 728088
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 4,
+   "ft_sin_ajustar": 9604618,
+   "ft_ajustada": 9597726,
    "o_sin_ajustar": 8855076,
-   "o_ajustada": 8859445
+   "o_ajustada": 8859445,
+   "do_sin_ajustar": 749542,
+   "do_ajustada": 738281
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 5,
+   "ft_sin_ajustar": 9587345,
+   "ft_ajustada": 9605732,
    "o_sin_ajustar": 8838432,
-   "o_ajustada": 8866337
+   "o_ajustada": 8866337,
+   "do_sin_ajustar": 748913,
+   "do_ajustada": 739395
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 6,
+   "ft_sin_ajustar": 9610900,
+   "ft_ajustada": 9649702,
    "o_sin_ajustar": 8849831,
-   "o_ajustada": 8909105
+   "o_ajustada": 8909105,
+   "do_sin_ajustar": 761069,
+   "do_ajustada": 740597
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 7,
+   "ft_sin_ajustar": 9615766,
+   "ft_ajustada": 9667531,
    "o_sin_ajustar": 8853293,
-   "o_ajustada": 8924291
+   "o_ajustada": 8924291,
+   "do_sin_ajustar": 762473,
+   "do_ajustada": 743240
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 8,
+   "ft_sin_ajustar": 9616732,
+   "ft_ajustada": 9674579,
    "o_sin_ajustar": 8843544,
-   "o_ajustada": 8909128
+   "o_ajustada": 8909128,
+   "do_sin_ajustar": 773188,
+   "do_ajustada": 765451
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 9,
+   "ft_sin_ajustar": 9637256,
+   "ft_ajustada": 9687778,
    "o_sin_ajustar": 8869323,
-   "o_ajustada": 8917390
+   "o_ajustada": 8917390,
+   "do_sin_ajustar": 767933,
+   "do_ajustada": 770388
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 10,
+   "ft_sin_ajustar": 9650165,
+   "ft_ajustada": 9682801,
    "o_sin_ajustar": 8883090,
-   "o_ajustada": 8891317
+   "o_ajustada": 8891317,
+   "do_sin_ajustar": 767075,
+   "do_ajustada": 791483
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 11,
+   "ft_sin_ajustar": 9730299,
+   "ft_ajustada": 9714379,
    "o_sin_ajustar": 8965230,
-   "o_ajustada": 8905776
+   "o_ajustada": 8905776,
+   "do_sin_ajustar": 765069,
+   "do_ajustada": 808603
   },
   {
    "ano_trimestre": 2022,
    "mes_central": 12,
+   "ft_sin_ajustar": 9795863,
+   "ft_ajustada": 9743328,
    "o_sin_ajustar": 9008546,
-   "o_ajustada": 8924348
+   "o_ajustada": 8924348,
+   "do_sin_ajustar": 787317,
+   "do_ajustada": 818980
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 1,
+   "ft_sin_ajustar": 9854774,
+   "ft_ajustada": 9790408,
    "o_sin_ajustar": 9030162,
-   "o_ajustada": 8954788
+   "o_ajustada": 8954788,
+   "do_sin_ajustar": 824612,
+   "do_ajustada": 835620
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 2,
+   "ft_sin_ajustar": 9876077,
+   "ft_ajustada": 9818410,
    "o_sin_ajustar": 9006145,
-   "o_ajustada": 8971203
+   "o_ajustada": 8971203,
+   "do_sin_ajustar": 869932,
+   "do_ajustada": 847207
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 3,
+   "ft_sin_ajustar": 9860631,
+   "ft_ajustada": 9820398,
    "o_sin_ajustar": 9006729,
-   "o_ajustada": 8984645
+   "o_ajustada": 8984645,
+   "do_sin_ajustar": 853902,
+   "do_ajustada": 835753
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 4,
+   "ft_sin_ajustar": 9876146,
+   "ft_ajustada": 9862435,
    "o_sin_ajustar": 9034231,
-   "o_ajustada": 9031551
+   "o_ajustada": 9031551,
+   "do_sin_ajustar": 841916,
+   "do_ajustada": 830884
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 5,
+   "ft_sin_ajustar": 9877419,
+   "ft_ajustada": 9891660,
    "o_sin_ajustar": 9035114,
-   "o_ajustada": 9057485
+   "o_ajustada": 9057485,
+   "do_sin_ajustar": 842305,
+   "do_ajustada": 834175
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 6,
+   "ft_sin_ajustar": 9896817,
+   "ft_ajustada": 9932870,
    "o_sin_ajustar": 9028647,
-   "o_ajustada": 9083873
+   "o_ajustada": 9083873,
+   "do_sin_ajustar": 868170,
+   "do_ajustada": 848996
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 7,
+   "ft_sin_ajustar": 9895618,
+   "ft_ajustada": 9946046,
    "o_sin_ajustar": 9005443,
-   "o_ajustada": 9075785
+   "o_ajustada": 9075785,
+   "do_sin_ajustar": 890175,
+   "do_ajustada": 870261
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 8,
+   "ft_sin_ajustar": 9906411,
+   "ft_ajustada": 9966501,
    "o_sin_ajustar": 9023452,
-   "o_ajustada": 9091935
+   "o_ajustada": 9091935,
+   "do_sin_ajustar": 882959,
+   "do_ajustada": 874566
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 9,
+   "ft_sin_ajustar": 9935943,
+   "ft_ajustada": 9985513,
    "o_sin_ajustar": 9052989,
-   "o_ajustada": 9104227
+   "o_ajustada": 9104227,
+   "do_sin_ajustar": 882955,
+   "do_ajustada": 881285
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 10,
+   "ft_sin_ajustar": 10012773,
+   "ft_ajustada": 10047135,
    "o_sin_ajustar": 9138417,
-   "o_ajustada": 9150381
+   "o_ajustada": 9150381,
+   "do_sin_ajustar": 874357,
+   "do_ajustada": 896754
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 11,
+   "ft_sin_ajustar": 10077246,
+   "ft_ajustada": 10067628,
    "o_sin_ajustar": 9223135,
-   "o_ajustada": 9168236
+   "o_ajustada": 9168236,
+   "do_sin_ajustar": 854111,
+   "do_ajustada": 899392
   },
   {
    "ano_trimestre": 2023,
    "mes_central": 12,
+   "ft_sin_ajustar": 10127768,
+   "ft_ajustada": 10080541,
    "o_sin_ajustar": 9273426,
-   "o_ajustada": 9191774
+   "o_ajustada": 9191774,
+   "do_sin_ajustar": 854341,
+   "do_ajustada": 888767
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 1,
+   "ft_sin_ajustar": 10174908,
+   "ft_ajustada": 10109946,
    "o_sin_ajustar": 9309608,
-   "o_ajustada": 9231689
+   "o_ajustada": 9231689,
+   "do_sin_ajustar": 865300,
+   "do_ajustada": 878258
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 2,
+   "ft_sin_ajustar": 10193231,
+   "ft_ajustada": 10133585,
    "o_sin_ajustar": 9308685,
-   "o_ajustada": 9272065
+   "o_ajustada": 9272065,
+   "do_sin_ajustar": 884546,
+   "do_ajustada": 861520
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 3,
+   "ft_sin_ajustar": 10209534,
+   "ft_ajustada": 10164196,
    "o_sin_ajustar": 9339296,
-   "o_ajustada": 9312918
+   "o_ajustada": 9312918,
+   "do_sin_ajustar": 870239,
+   "do_ajustada": 851278
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 4,
+   "ft_sin_ajustar": 10177708,
+   "ft_ajustada": 10156422,
    "o_sin_ajustar": 9331647,
-   "o_ajustada": 9322340
+   "o_ajustada": 9322340,
+   "do_sin_ajustar": 846061,
+   "do_ajustada": 834082
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 5,
+   "ft_sin_ajustar": 10170425,
+   "ft_ajustada": 10181178,
    "o_sin_ajustar": 9321380,
-   "o_ajustada": 9339930
+   "o_ajustada": 9339930,
+   "do_sin_ajustar": 849045,
+   "do_ajustada": 841249
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 6,
+   "ft_sin_ajustar": 10137870,
+   "ft_ajustada": 10174391,
    "o_sin_ajustar": 9257480,
-   "o_ajustada": 9311286
+   "o_ajustada": 9311286,
+   "do_sin_ajustar": 880390,
+   "do_ajustada": 863105
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 7,
+   "ft_sin_ajustar": 10137429,
+   "ft_ajustada": 10191571,
    "o_sin_ajustar": 9235064,
-   "o_ajustada": 9308360
+   "o_ajustada": 9308360,
+   "do_sin_ajustar": 902365,
+   "do_ajustada": 883211
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 8,
+   "ft_sin_ajustar": 10128900,
+   "ft_ajustada": 10189879,
    "o_sin_ajustar": 9243400,
-   "o_ajustada": 9314259
+   "o_ajustada": 9314259,
+   "do_sin_ajustar": 885500,
+   "do_ajustada": 875620
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 9,
+   "ft_sin_ajustar": 10117034,
+   "ft_ajustada": 10167138,
    "o_sin_ajustar": 9248984,
-   "o_ajustada": 9302967
+   "o_ajustada": 9302967,
+   "do_sin_ajustar": 868050,
+   "do_ajustada": 864171
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 10,
+   "ft_sin_ajustar": 10117368,
+   "ft_ajustada": 10149696,
    "o_sin_ajustar": 9285958,
-   "o_ajustada": 9300912
+   "o_ajustada": 9300912,
+   "do_sin_ajustar": 831410,
+   "do_ajustada": 848783
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 11,
+   "ft_sin_ajustar": 10124056,
+   "ft_ajustada": 10117608,
    "o_sin_ajustar": 9306059,
-   "o_ajustada": 9256549
+   "o_ajustada": 9256549,
+   "do_sin_ajustar": 817996,
+   "do_ajustada": 861058
   },
   {
    "ano_trimestre": 2024,
    "mes_central": 12,
+   "ft_sin_ajustar": 10213545,
+   "ft_ajustada": 10171906,
    "o_sin_ajustar": 9394112,
-   "o_ajustada": 9314579
+   "o_ajustada": 9314579,
+   "do_sin_ajustar": 819433,
+   "do_ajustada": 857327
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 1,
+   "ft_sin_ajustar": 10256604,
+   "ft_ajustada": 10197469,
    "o_sin_ajustar": 9396874,
-   "o_ajustada": 9321523
+   "o_ajustada": 9321523,
+   "do_sin_ajustar": 859731,
+   "do_ajustada": 875946
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 2,
+   "ft_sin_ajustar": 10284511,
+   "ft_ajustada": 10228866,
    "o_sin_ajustar": 9388838,
-   "o_ajustada": 9354532
+   "o_ajustada": 9354532,
+   "do_sin_ajustar": 895673,
+   "do_ajustada": 874333
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 3,
+   "ft_sin_ajustar": 10267025,
+   "ft_ajustada": 10219263,
    "o_sin_ajustar": 9359307,
-   "o_ajustada": 9330008
+   "o_ajustada": 9330008,
+   "do_sin_ajustar": 907718,
+   "do_ajustada": 889255
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 4,
+   "ft_sin_ajustar": 10264135,
+   "ft_ajustada": 10234073,
    "o_sin_ajustar": 9346212,
-   "o_ajustada": 9330590
+   "o_ajustada": 9330590,
+   "do_sin_ajustar": 917923,
+   "do_ajustada": 903483
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 5,
+   "ft_sin_ajustar": 10231361,
+   "ft_ajustada": 10234155,
    "o_sin_ajustar": 9321521,
-   "o_ajustada": 9334269
+   "o_ajustada": 9334269,
+   "do_sin_ajustar": 909840,
+   "do_ajustada": 899887
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 6,
+   "ft_sin_ajustar": 10219282,
+   "ft_ajustada": 10255690,
    "o_sin_ajustar": 9330309,
-   "o_ajustada": 9383026
+   "o_ajustada": 9383026,
+   "do_sin_ajustar": 888973,
+   "do_ajustada": 872664
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 7,
+   "ft_sin_ajustar": 10230985,
+   "ft_ajustada": 10289918,
    "o_sin_ajustar": 9355097,
-   "o_ajustada": 9431941
+   "o_ajustada": 9431941,
+   "do_sin_ajustar": 875888,
+   "do_ajustada": 857977
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 8,
+   "ft_sin_ajustar": 10252005,
+   "ft_ajustada": 10314748,
    "o_sin_ajustar": 9377617,
-   "o_ajustada": 9451826
+   "o_ajustada": 9451826,
+   "do_sin_ajustar": 874388,
+   "do_ajustada": 862921
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 9,
+   "ft_sin_ajustar": 10252508,
+   "ft_ajustada": 10300220,
    "o_sin_ajustar": 9386410,
-   "o_ajustada": 9440735
+   "o_ajustada": 9440735,
+   "do_sin_ajustar": 866097,
+   "do_ajustada": 859485
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 10,
+   "ft_sin_ajustar": 10266465,
+   "ft_ajustada": 10297109,
    "o_sin_ajustar": 9401582,
-   "o_ajustada": 9416372
+   "o_ajustada": 9416372,
+   "do_sin_ajustar": 864882,
+   "do_ajustada": 880737
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 11,
+   "ft_sin_ajustar": 10302577,
+   "ft_ajustada": 10297039,
    "o_sin_ajustar": 9473270,
-   "o_ajustada": 9425721
+   "o_ajustada": 9425721,
+   "do_sin_ajustar": 829307,
+   "do_ajustada": 871318
   },
   {
    "ano_trimestre": 2025,
    "mes_central": 12,
+   "ft_sin_ajustar": 10361531,
+   "ft_ajustada": 10323160,
    "o_sin_ajustar": 9503088,
-   "o_ajustada": 9424812
+   "o_ajustada": 9424812,
+   "do_sin_ajustar": 858444,
+   "do_ajustada": 898349
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 1,
+   "ft_sin_ajustar": 10354140,
+   "ft_ajustada": 10295981,
    "o_sin_ajustar": 9491627,
-   "o_ajustada": 9416190
+   "o_ajustada": 9416190,
+   "do_sin_ajustar": 862513,
+   "do_ajustada": 879791
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 2,
+   "ft_sin_ajustar": 10359303,
+   "ft_ajustada": 10303237,
    "o_sin_ajustar": 9434192,
-   "o_ajustada": 9400003
+   "o_ajustada": 9400003,
+   "do_sin_ajustar": 925111,
+   "do_ajustada": 903234
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 3,
+   "ft_sin_ajustar": 10372400,
+   "ft_ajustada": 10322269,
    "o_sin_ajustar": 9427606,
-   "o_ajustada": 9396774
+   "o_ajustada": 9396774,
+   "do_sin_ajustar": 944794,
+   "do_ajustada": 925494
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 4,
+   "ft_sin_ajustar": 10397687,
+   "ft_ajustada": 10363386,
    "o_sin_ajustar": 9416372,
-   "o_ajustada": 9398244
+   "o_ajustada": 9398244,
+   "do_sin_ajustar": 981315,
+   "do_ajustada": 965142
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 5,
+   "ft_sin_ajustar": 10383568,
+   "ft_ajustada": 10382233,
    "o_sin_ajustar": 9403299,
-   "o_ajustada": 9413941
+   "o_ajustada": 9413941,
+   "do_sin_ajustar": 980270,
+   "do_ajustada": 968291
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 6,
+   "ft_sin_ajustar": 10295061,
+   "ft_ajustada": 10328357,
    "o_sin_ajustar": 9314017,
-   "o_ajustada": 9366151
+   "o_ajustada": 9366151,
+   "do_sin_ajustar": 981044,
+   "do_ajustada": 962206
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 7,
+   "ft_sin_ajustar": 10263145,
+   "ft_ajustada": 10320523,
    "o_sin_ajustar": 9273745,
-   "o_ajustada": 9350463
+   "o_ajustada": 9350463,
+   "do_sin_ajustar": 989400,
+   "do_ajustada": 970059
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 8,
+   "ft_sin_ajustar": 10282718,
+   "ft_ajustada": 10342414,
    "o_sin_ajustar": 9274742,
-   "o_ajustada": 9348079
+   "o_ajustada": 9348079,
+   "do_sin_ajustar": 1007976,
+   "do_ajustada": 994334
   },
   {
    "ano_trimestre": 2026,
    "mes_central": 9,
+   "ft_sin_ajustar": 10387288,
+   "ft_ajustada": 10431853,
    "o_sin_ajustar": 9350997,
-   "o_ajustada": 9403490
+   "o_ajustada": 9403490,
+   "do_sin_ajustar": 1036291,
+   "do_ajustada": 1028363
   }
  ]
 }

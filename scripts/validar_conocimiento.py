@@ -55,6 +55,15 @@ fallos: list[str] = []
 checks = 0
 
 
+def _recorta(xs: list, n: int = 3) -> str:
+    """Una lista de 188 trimestres no se lee: se muestran los primeros y el total."""
+    if not xs:
+        return "ninguno"
+    if len(xs) <= n:
+        return str(xs)
+    return f"{xs[:n]} y {len(xs) - n} más ({len(xs)} en total)"
+
+
 def check(ok: bool, etiqueta: str, detalle: str = "") -> None:
     global checks
     checks += 1
@@ -725,10 +734,14 @@ def main() -> int:
 
     # --- serie con ajuste estacional (referencia externa, archivo hermano)
     # El ajuste lo calcula el INE y no se puede recomputar aquí. Lo que SÍ se puede
-    # verificar es la transcripción: la columna sin ajustar de la misma planilla debe
-    # reproducir `o` de la tabla integrada. Si eso coincide, el ajuste opera sobre el
-    # mismo universo que mide este repo; si no, la transcripción está desplazada
+    # verificar es la transcripción: la columna sin ajustar de cada magnitud debe
+    # reproducir `ft`, `o` y `do` de la tabla integrada. Si eso coincide, el ajuste opera
+    # sobre el mismo universo que mide este repo; si no, la transcripción está desplazada
     # (el error clásico es el rótulo "Dic - Feb", que el INE fecha por su mes central).
+    # Se contrastan las TRES magnitudes, y el desvío declarado se comprueba trimestre a
+    # trimestre: una tolerancia holgada taparía justo lo que hay que vigilar.
+    AE_MAG = {"ft": "fuerza de trabajo", "o": "personas ocupadas",
+              "do": "personas desocupadas"}
     ae_path = CONO / "referencia-ine-ajuste-estacional.json"
     if not ae_path.exists():
         print("  (sin referencia-ine-ajuste-estacional.json: se omite)")
@@ -736,21 +749,57 @@ def main() -> int:
         print("  (sin tabla integrada: se omite el contraste del ajuste estacional)")
     else:
         ae = json.load(open(ae_path, encoding="utf-8"))
-        ti = pd.read_parquet(INTEGRADO, columns=["ano_trimestre", "mes_central", "o"])
-        tabla = {(int(r.ano_trimestre), int(r.mes_central)): float(r.o)
-                 for r in ti.itertuples()}
-        pares = [(d, tabla[(d["ano_trimestre"], d["mes_central"])])
-                 for d in ae["serie"]
+        serie = ae["serie"]
+        ti = pd.read_parquet(INTEGRADO,
+                             columns=["ano_trimestre", "mes_central", *AE_MAG])
+        tabla = {(int(r.ano_trimestre), int(r.mes_central)):
+                 {k: float(getattr(r, k)) for k in AE_MAG} for r in ti.itertuples()}
+        pares = [(d, tabla[(d["ano_trimestre"], d["mes_central"])]) for d in serie
                  if (d["ano_trimestre"], d["mes_central"]) in tabla]
-        check(len(pares) == len(ae["serie"]),
+        check(len(pares) == len(serie),
               "ajuste estacional · todo punto del INE tiene pareja en la tabla integrada",
-              f"{len(pares)} de {len(ae['serie'])}")
-        if pares:
-            peor = max(abs(d["o_sin_ajustar"] - o) for d, o in pares)
-            check(peor <= TOL_PLANILLA,
-                  "ajuste estacional · la columna sin ajustar reproduce la tabla integrada",
-                  f"{len(pares)} trimestres, peor desvío {peor:.1f} personas")
-        ultimo = ae["serie"][-1]
+              f"{len(pares)} de {len(serie)}")
+
+        campos = [f"{k}_{c}" for k in AE_MAG for c in ("sin_ajustar", "ajustada")]
+        faltan = [c for c in campos if any(c not in d for d in serie)]
+        check(not faltan,
+              "ajuste estacional · las tres magnitudes están en toda la serie",
+              f"{len(campos)} campos × {len(serie)} trimestres"
+              + (f" · faltan {faltan}" if faltan else ""))
+
+        if faltan:
+            print("  (faltan campos en la serie: se omite el contraste por magnitud)")
+        elif pares:
+            for k, nombre in AE_MAG.items():
+                desv = [(abs(d[f"{k}_sin_ajustar"] - t[k]),
+                         (d["ano_trimestre"], d["mes_central"])) for d, t in pares]
+                peor = max(x for x, _ in desv)
+                check(peor <= TOL_PLANILLA,
+                      f"ajuste estacional · {nombre} sin ajustar reproduce la tabla integrada",
+                      f"{len(pares)} trimestres, peor desvío {peor:.1f} personas")
+                # El desvío que supera una persona está declarado en el archivo, trimestre
+                # por trimestre. Si aparece uno nuevo, falla aquí y no se diluye en la
+                # tolerancia; si el declarado desaparece, también, porque ya no es cierto.
+                sobre = sorted(f"{a} / mes_central {m}" for x, (a, m) in desv if x >= 1)
+                declarados = sorted(
+                    ae["verificacion"]["por_magnitud"][k]["trimestres_sobre_una_persona"])
+                check(sobre == declarados,
+                      f"ajuste estacional · {nombre}: los desvíos sobre una persona son los "
+                      f"declarados",
+                      f"medidos {_recorta(sobre)} · declarados {_recorta(declarados)}")
+
+            # La identidad `ft = o + do` se cumple en las dos columnas de la planilla, y
+            # en la ajustada eso NO es trivial: dice que el INE no desestacionaliza las
+            # tres series por separado (ver `identidad` en el archivo). Si una publicación
+            # futura cambiara de método, se nota aquí.
+            for c, etiq in (("sin_ajustar", "sin ajustar"), ("ajustada", "ajustadas")):
+                res = max(abs(d[f"ft_{c}"] - d[f"o_{c}"] - d[f"do_{c}"]) for d in serie)
+                check(res <= 1,
+                      f"ajuste estacional · identidad ft = o + do en las cifras {etiq}",
+                      f"residuo máximo {res} persona(s) sobre {len(serie)} trimestres "
+                      f"(1 es el redondeo de tres cifras por separado)")
+
+        ultimo = serie[-1]
         check((ultimo["ano_trimestre"], ultimo["mes_central"]) == (ano, mes),
               "ajuste estacional · la serie llega al release vigente",
               f"serie termina en {ultimo['ano_trimestre']}-{ultimo['mes_central']:02d}, "
