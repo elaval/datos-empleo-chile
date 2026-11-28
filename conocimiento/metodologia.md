@@ -143,7 +143,9 @@ nivel de población. Tres razones, en orden de importancia:
    constante, así que no es ruido: es dirección. Cada par declara su magnitud en
    `sesgo_de_permanencia`, que es un dato para tener en mente, no una corrección que se pueda
    restar de las transiciones.
-3. **El panel se cortó en 2020.** El par 2019-2020 tiene 3 enlaces de 86.031. No hay
+3. **El panel se cortó en 2020.** El par 2019-2020 no es enlazable: un puñado de personas
+   sobre una muestra de más de 80 mil (el conteo exacto depende del mes central del release y
+   lo declara `flujos.json` → `no_derivable`; en el vigente, 2 de 80.201). No hay
    transición que cruce la pandemia, y un salto 2019-2021 no la reemplaza: son veinticuatro
    meses, no doce.
 
