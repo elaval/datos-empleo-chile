@@ -1,5 +1,5 @@
 {
- "version": "3.8",
+ "version": "3.9",
  "actualizado": "2026-11-27",
  "nota": "Hallazgos = insights CURADOS sobre la evidencia. Cada uno enlaza la evidencia que lo respalda y declara su confianza y sus caveats. Un hallazgo NO es un hecho crudo (eso está en evidencia/): es una interpretación verificable. Regla de rigor: no citar un hallazgo sin su ventana_temporal y sus caveats. El campo no_implica marca explícitamente lo que el hallazgo NO permite concluir.",
  "esquema": {
@@ -65,7 +65,8 @@
     "comparar-exige-el-intervalo-de-la-diferencia": "Para decidir si dos grupos difieren, el intervalo que corresponde es el de su DIFERENCIA, no el de cada uno por separado. Dos intervalos que se solapan no prueban que las cifras sean iguales; dos que no se solapan sí indican que la diferencia excede el muestreo.",
     "precision-solo-desde-2019": "Los intervalos de confianza existen desde NDE 2019: antes, los microdatos públicos no traen la variable de conglomerado y la varianza de diseño no es computable. Los trimestres anteriores no se rellenan con una fórmula de muestreo aleatorio simple, que subestimaría el error.",
     "celdas-chicas-en-el-corte-por-edad": "El corte por edad de los flujos parte las ~21 mil personas enlazadas en dieciocho filas, así que la fila de los desocupados de un tramo ronda las decenas. Cada fila declara su `n` y si alcanza los 60 casos muestrales que el INE exige para leer una cifra; bajo ese umbral se publica con el aviso puesto, no escondida. Comparar dos tramos exige el intervalo de la DIFERENCIA, no el de cada uno.",
-    "seccion-caenes-bajo-el-minimo-de-casos": "Una sección CAENES puede descansar sobre menos de 60 casos muestrales, el umbral bajo el cual el propio INE no lee una celda. El nivel se publica igual, con sus casos a la vista y con alcanza_el_minimo_de_casos_del_ine en falso: esconderlo diría menos que mostrarlo marcado. Esa cifra no se cita, no se ordena contra las demás y no entra a un gráfico junto a secciones que sí se sostienen. En JAS 2026 ocurre en «Organizaciones y órganos extraterritoriales», con siete casos."
+    "seccion-caenes-bajo-el-minimo-de-casos": "Una sección CAENES puede descansar sobre menos de 60 casos muestrales, el umbral bajo el cual el propio INE no lee una celda. El nivel se publica igual, con sus casos a la vista y con alcanza_el_minimo_de_casos_del_ine en falso: esconderlo diría menos que mostrarlo marcado. Esa cifra no se cita, no se ordena contra las demás y no entra a un gráfico junto a secciones que sí se sostienen. En JAS 2026 ocurre en «Organizaciones y órganos extraterritoriales», con siete casos.",
+    "horizonte-de-tres-meses-no-de-uno": "El flujo corto del panel es de TRES meses, no de uno: la ENE revisita a la misma persona cada tres meses y el reenlace a uno y a dos meses es cero. Describe qué pasó entre el trimestre móvil de hace un trimestre y el vigente, así que no responde qué pasó en el último mes publicado ni permite abrir su variación en entradas y salidas."
    }
   }
  },

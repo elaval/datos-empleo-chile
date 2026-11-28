@@ -1,6 +1,6 @@
 {
- "version": "1.4",
- "actualizado": "2026-11-02",
+ "version": "1.5",
+ "actualizado": "2026-11-28",
  "nota": "Catálogo de indicadores = CONTRATO del dominio. Define qué significa cada indicador, su unidad, escala y cómo se computa. Es estable: cambia solo si cambia la definición, no en cada release. La evidencia (conocimiento/evidencia/) se computa según estas definiciones. Para provenance, escalas y advertencias, ver conocimiento/metodologia.md.",
  "identidades": {
   "fuerza_de_trabajo": "ft = o + do",
@@ -427,6 +427,26 @@
     "panel-cortado-en-2020",
     "identidad-aritmetica-no-causal",
     "celdas-chicas-en-el-corte-por-edad"
+   ]
+  },
+  "flujos_de_personas_tres_meses": {
+   "nombre": "Transiciones de la misma persona a tres meses",
+   "definicion": "Lo mismo que el flujo a doce meses, en el horizonte más corto que el panel permite: del trimestre móvil de hace un trimestre al vigente. Agrega el PERFIL DE QUIENES ENTRAN al empleo —categoría ocupacional y formalidad del empleo de llegada, y de dónde venían— siempre contra el perfil de quienes ya estaban ocupados, porque una composición de entrantes sola no significa nada.",
+   "unidad": "porcentaje de la submuestra enlazada",
+   "escala": "proporcion",
+   "formula_microdatos": "Enlace por (`idrph`, mes de entrevista) entre el trimestre base y el de llegada, personas de 15 años o más; tabulación de `activ` en t contra t+3. El trimestre base se define por los meses de entrevista tres antes de cada mes del de llegada, no por `ano_trimestre`, para que el par siga bien cuando el trimestre cruza el año. Se comprueba enlace por enlace que el desfase sea exactamente de tres meses: el validador exige cero enlaces fuera de desfase.",
+   "por_que_no_hay_version_mensual": "El panel revisita cada tres meses y nunca al mes siguiente: medido sobre 1,5 millones de entrevistas de 2022 a 2026, el reenlace a un mes y a dos meses es CERO, y a tres meses 67,6 %. La variación de ocupados entre dos trimestres móviles vecinos NO se puede abrir en entradas y salidas, y no por una carencia de esta capa.",
+   "validacion_del_enlace": "Coherencia entre quienes tienen más de una entrevista: 99,75 % mismo sexo, 99,997 % misma región, 99,40 % con avance de edad plausible. Queda del orden de medio punto de enlaces falsos.",
+   "fuente_nacional": "conocimiento/evidencia/flujos.json → `tres_meses`",
+   "cobertura_temporal": "Diecisiete pares, uno por año desde 2010, todos del mismo paso de trimestres. A diferencia del par anual, el de 2020 SÍ enlaza (39.153 personas, 67,2 %): describe la pandemia por dentro, no la cruza. Su muestra base es la más chica de la serie (58.258) por el operativo reducido de ese año.",
+   "ventaja_sobre_el_par_anual": "Casi el triple de muestra enlazada —57.872 contra 20.624 en el release vigente, con permanencia de 70,0 % contra 25,8 %—, así que el corte por edad deja de tener celdas de decenas de casos: los desocupados de 15 a 24 pasan de rondar el mínimo del INE a 582 casos con un margen de 5,43 pp.",
+   "lo_que_no_es": "No es una estimación poblacional, igual que el par anual: ni el perfil de los entrantes ni, sobre todo, el saldo entre entradas y salidas de la submuestra enlazada. Ese saldo sirve para poner a escala el neto agregado —los flujos brutos rondan el 11 % del stock ocupado en cada dirección, contra un neto de décimas— y para nada más: no reemplaza a la variación agregada ni la contradice. El sesgo de permanencia es menor que a doce meses porque cae menos gente, pero no desaparece ni cambia de signo.",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "flujos-no-son-estimacion-poblacional",
+    "sesgo-de-permanencia-del-panel",
+    "horizonte-de-tres-meses-no-de-uno",
+    "identidad-aritmetica-no-causal"
    ]
   },
   "precision_de_las_estimaciones": {

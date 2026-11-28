@@ -173,6 +173,82 @@ fórmula de muestreo aleatorio simple inflada a ojo, la misma diferencia quedaba
 umbral y se habría descartado un hallazgo real: el atajo no solo exagera el error, lo exagera lo
 suficiente para borrar cosas que están ahí.
 
+## 3-quater-bis. El panel son seis entrevistas cada tres meses — y por eso no hay flujo mensual
+
+El panel rotativo de la ENE vuelve a entrevistar a la misma persona **cada tres meses, seis
+veces, cubriendo quince meses**. Está medido sobre las entrevistas de 2022 a 2026, reenlazando
+la misma `idrph` de 15 años o más:
+
+| desfase | 1 mes | 2 meses | 3 meses | 6 meses | 9 meses | 12 meses | 15 meses | 18 meses |
+|---|---|---|---|---|---|---|---|---|
+| reenlace | **0,0 %** | **0,0 %** | 67,6 % | 50,7 % | 36,6 % | 23,9 % | 11,8 % | **0,0 %** |
+
+El espaciamiento es exacto, no aproximado: en las 342.570 parejas consecutivas de personas con
+seis entrevistas, la separación es de tres meses en el **100 %** de los casos.
+
+La tabla de arriba se midió una vez, sobre 2022-2026, y cubre desfases largos que un par de
+trimestres no alcanza. Lo que **se recomputa en cada release** es el tramo corto, en
+`flujos.json` → `tres_meses.reenlace_por_desfase`: sobre los seis meses de entrevista contiguos
+que cubren el par, los desfases de 1, 2, 4 y 5 meses dan **cero** —sobre 2,3 millones de
+entrevistas base en el de un mes— y el de 3 meses da 74,5 %. Solo reenlaza en múltiplos de tres,
+y el validador lo exige: si un desfase que no es múltiplo de tres deja de ser cero, cambió el
+operativo del INE o el enlace está cruzando personas distintas.
+
+**Los dos ceros del principio son la respuesta a una pregunta que va a volver.** Cuando se
+pregunte cómo se reparte el alza de ocupados del último mes —qué categoría, qué nivel educativo,
+qué tipo de contrato traen «los empleos nuevos»—, la respuesta es que **no se puede abrir en
+entradas y salidas, y no por una carencia de esta capa**: la encuesta no vuelve a entrevistar a
+nadie al mes siguiente, así que no existe la observación que haría falta. La variación entre dos
+trimestres móviles vecinos es un saldo neto entre dos fotos que además comparten dos de sus tres
+meses. Lo que sí se puede desglosar es el **nivel** de cada categoría en cada trimestre y su
+diferencia; eso es otra cosa, y conviene decir cuál es.
+
+Hay además una trampa previa que hay que esquivar antes de contar nada: **aparecer en varios
+trimestres móviles no es ser entrevistado varias veces**. Una entrevista de septiembre entra en
+jul-sep, ago-oct y sep-nov. Medido entre 2023 y 2026: de 1.500.198 entrevistas distintas,
+1.436.530 aparecen en exactamente tres trimestres móviles. Por eso el enlace se hace sobre
+(`idrph`, mes de entrevista) y nunca sobre el trimestre: confundirlos convierte una observación
+en tres.
+
+El enlace por `idrph` se verificó por coherencia: entre quienes tienen más de una entrevista, el
+sexo coincide en 99,75 %, la región en 99,997 %, y el avance de edad entre entrevistas
+consecutivas es plausible en 99,40 %. Queda del orden de medio punto de enlaces falsos, que es
+poco pero no cero.
+
+### Qué agrega el horizonte de tres meses (`flujos.json` → `tres_meses`)
+
+La capa publicaba solo el par a doce meses. El desfase de tres meses se agregó porque da tres
+cosas que el anual no puede dar:
+
+1. **Casi el triple de muestra enlazada** — 57.872 personas contra 20.624 en el release vigente,
+   con una permanencia de 70,0 % contra 25,8 %. El corte por edad deja de tener celdas de
+   decenas de casos: la de los desocupados de 15 a 24, que a doce meses ronda el mínimo del INE,
+   a tres meses tiene 582 casos y un margen de 5,43 pp.
+2. **Transiciones dentro de 2020.** El par anual 2019-2020 es irrecuperable —2 enlaces de
+   80.201— y así seguirá declarado. A tres meses, MJJ → ASO 2020 enlaza 39.153 personas
+   (67,2 %). No «cruza» la pandemia, pero la describe por dentro, que es más de lo que había.
+3. **El perfil de quienes ENTRAN al empleo** (`quienes_entran_al_empleo`), que es la pregunta
+   que el saldo agregado no responde. Se publica siempre contra el perfil de quienes ya estaban
+   ocupados, porque una composición de entrantes sola no significa nada.
+
+El sesgo de permanencia es **menor** a tres meses que a doce, porque cae menos gente, pero no
+desaparece ni cambia de signo: se mide en cada par, igual que en el bloque anual. Y el horizonte
+es de tres meses, no de uno: no responde qué pasó en el último mes publicado.
+
+**Las tres advertencias de §3-quater valen enteras aquí.** `fact_cal` sigue siendo transversal,
+la permanencia sigue sin ser aleatoria, y nada de este bloque es un nivel poblacional: ni el
+perfil de los entrantes ni, sobre todo, el saldo entre entradas y salidas de la submuestra. Ese
+saldo sirve para poner a escala el neto —a tres meses los flujos brutos rondan el 11 % del stock
+ocupado en cada dirección, contra un neto de décimas— y para nada más. No reemplaza a la
+variación agregada ni la contradice.
+
+Cinco comprobaciones del validador cuidan el bloque. La que importa es el centinela del enlace:
+**`enlaces_descartados_por_desfase` tiene que ser cero**, porque el panel revisita cada tres
+meses y nada más; un solo enlace a otro desfase significa que el cruce está tomando trimestres
+que no se corresponden, y la matriz saldría igual de plausible estando mal. Las otras cuatro
+comprueban que cada fila sume 100 %, que los enlaces no superen la muestra, que el último par
+llegue al release y que la permanencia a tres meses supere la del par anual.
+
 ## 3-quinquies. ⚠️ Una diferencia pequeña entre grupos puede ser solo muestreo
 
 La ENE es una muestra **estratificada por conglomerados**, no aleatoria simple. Tratarla como
@@ -258,6 +334,10 @@ la tabla maestra (misma ponderación `fact_cal`).
 - **Muestral:** cortes muy finos (ej. una región × un grupo etario × un año) pueden tener
   alto error muestral. Los cortes de esta capa son de una sola dimensión por eso.
 - **Formalidad e informalidad** tienen serie consistente **desde 2017** (definición OIT).
+- **No permite abrir en entradas y salidas la variación de un mes.** El panel revisita a la
+  misma persona cada tres meses, nunca al mes siguiente: el reenlace a uno y a dos meses es
+  CERO. «Quiénes son los empleos nuevos del último mes» no tiene respuesta con esta encuesta;
+  a tres meses sí (sección 3-quater-bis).
 
 ## 7. Escala de escalas rápida (cheat-sheet para el agente)
 

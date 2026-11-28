@@ -1,6 +1,6 @@
 {
   "release": "2026-09-aso",
-  "generado": "2026-11-27",
+  "generado": "2026-11-28",
   "generador": "scripts/generar_conocimiento.py",
   "fuentes": {
     "nacional": "data/processed/agregados/integrado/ene_trimestre_totales.parquet",

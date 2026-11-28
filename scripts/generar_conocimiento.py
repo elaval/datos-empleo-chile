@@ -1439,6 +1439,315 @@ def _sigue_ocupado(par):
 
 
 # --------------------------------------------------------------------------
+# 6-bis. FLUJOS A TRES MESES — el desfase más corto que el panel permite
+# --------------------------------------------------------------------------
+# El panel rotativo de la ENE vuelve a entrevistar a la misma persona CADA TRES MESES,
+# seis veces, cubriendo quince meses. Medido sobre las entrevistas de 2022 a 2026, con
+# el reenlace de la misma `idrph` de 15 años o más:
+#
+#     desfase      1 m      2 m      3 m      6 m      9 m     12 m     15 m     18 m
+#     reenlace    0,0 %    0,0 %   67,6 %   50,7 %   36,6 %   23,9 %   11,8 %    0,0 %
+#
+# Los dos ceros del principio son la razón por la que NO EXISTE un flujo mes a mes:
+# nadie es entrevistado dos veces con uno o dos meses de diferencia, así que la
+# variación entre dos trimestres móviles vecinos no se puede abrir en entradas y
+# salidas. No es un hueco de esta capa ni de los microdatos públicos: es el diseño de
+# la encuesta, y conviene decirlo así cuando lo pregunten. El cero del final es el otro
+# extremo: nadie permanece más de quince meses.
+#
+# Lo que sí permite el panel, y esta capa no estaba usando, es el desfase de TRES
+# meses. Vale la pena por dos razones:
+#   · la submuestra enlazada es casi el triple de la del par anual (~58 mil contra ~21
+#     mil), así que aguanta cortes que a doce meses quedan en decenas de casos;
+#   · es el único horizonte que habla del trimestre recién publicado y no del año.
+#
+# Hereda ÍNTEGRAS las advertencias del par a doce meses —`fact_cal` es transversal, la
+# permanencia no es aleatoria, nada de esto es un nivel poblacional— y agrega una
+# propia: a tres meses cae menos gente, así que el sesgo de permanencia es MENOR, pero
+# no desaparece ni cambia de signo. Se mide en cada par, igual que allá.
+
+# Categoría ocupacional CISE-93 por código de `categoria_ocupacion`. Los códigos 5 y 6
+# —servicio doméstico puertas afuera y puertas adentro— se fusionan, como en el resto
+# de la capa (ver CATEGORIA_COLS).
+CATEGORIA_CISE = {
+    1: "empleador",
+    2: "cuenta_propia",
+    3: "asalariado_sector_privado",
+    4: "asalariado_sector_publico",
+    5: "servicio_domestico",
+    6: "servicio_domestico",
+    7: "familiar_no_remunerado",
+}
+
+
+def _perfil_ocupados(d, suf, col_peso=None):
+    """Composición de un grupo de ocupados: categoría ocupacional y formalidad, en %.
+
+    `suf` dice de qué extremo del enlace se lee el empleo: "1" es el empleo de llegada,
+    que es el que interesa para quien acaba de entrar.
+    """
+    if not len(d):
+        return None
+    w = d[col_peso] if col_peso else pd.Series(1.0, index=d.index)
+    tot = w.sum()
+    serie = d["categoria_ocupacion" + suf].map(CATEGORIA_CISE)
+    cat = {}
+    for nombre in dict.fromkeys(CATEGORIA_CISE.values()):
+        cat[nombre] = _round(100 * w[serie == nombre].sum() / tot, 2) if tot else None
+    val = d[d["ocup_form" + suf].isin([1, 2])]
+    wv = val[col_peso] if col_peso else pd.Series(1.0, index=val.index)
+    tv = wv.sum()
+    return {
+        "categoria_pct": cat,
+        "sin_categoria_declarada_pct": _round(100 * w[serie.isna()].sum() / tot, 2) if tot else None,
+        "informalidad_pct": (_round(100 * wv[val["ocup_form" + suf] == 2].sum() / tv, 2)
+                             if tv else None),
+        "n_con_formalidad_declarada": len(val),
+    }
+
+
+def _entran_al_empleo(par):
+    """Quiénes ENTRAN al empleo y en qué se diferencian de quienes ya estaban en él.
+
+    Es la pregunta que la variación agregada no puede responder. El saldo neto de
+    ocupados que publica el boletín es la resta de dos flujos brutos mucho mayores —a
+    tres meses, del orden del 11 % del stock en cada dirección— y no dice nada sobre
+    quién entró. Esto sí, con la salvedad de siempre: son proporciones DENTRO de la
+    submuestra enlazada, nunca un número de personas.
+
+    El contraste con `perfil_de_los_que_siguen_ocupados` es la parte que se lee: una
+    composición de entrantes solo significa algo contra la del empleo que ya existía.
+    """
+    ent = par[(par.activ0 != 1) & (par.activ1 == 1)]
+    sal = par[(par.activ0 == 1) & (par.activ1 != 1)]
+    sig = par[(par.activ0 == 1) & (par.activ1 == 1)]
+    stock = int((par.activ0 == 1).sum())
+    if not len(ent) or not stock:
+        return None
+    return {
+        "nota": ("Proporciones dentro de la submuestra enlazada. El saldo neto de ocupados "
+                 "es la resta de dos flujos brutos mucho mayores: el `flujo_bruto_sobre_el_"
+                 "stock_ocupado_pct` lo pone a escala. Nada de esto se puede citar como un "
+                 "número de personas."),
+        "n_entran": len(ent),
+        "n_salen": len(sal),
+        "n_siguen_ocupados": len(sig),
+        "flujo_bruto_sobre_el_stock_ocupado_pct": {
+            "entradas": _round(100 * len(ent) / stock, 2),
+            "salidas": _round(100 * len(sal) / stock, 2),
+            "saldo": _round(100 * (len(ent) - len(sal)) / stock, 2),
+        },
+        "origen_de_los_que_entran_pct": {
+            "desde_desocupado": _round(100 * float((ent.activ0 == 2).mean()), 2),
+            "desde_fuera_de_la_fuerza_de_trabajo": _round(100 * float((ent.activ0 == 3).mean()), 2),
+        },
+        "perfil_de_los_que_entran": {
+            "sin_ponderar": _perfil_ocupados(ent, "1"),
+            "ponderado_por_factor_del_periodo_base": _perfil_ocupados(ent, "1", "fact_cal0"),
+        },
+        "perfil_de_los_que_siguen_ocupados": {
+            "sin_ponderar": _perfil_ocupados(sig, "1"),
+            "ponderado_por_factor_del_periodo_base": _perfil_ocupados(sig, "1", "fact_cal0"),
+        },
+    }
+
+
+def _prep_panel(d):
+    """Microdatos a nivel de ENTREVISTA, con el mes de entrevista en meses absolutos.
+
+    Un trimestre móvil contiene TRES meses de entrevista, y una misma entrevista aparece
+    en los tres trimestres móviles que la contienen. Por eso el enlace se hace sobre
+    (`idrph`, mes de entrevista) y no sobre el trimestre: confundirlos convierte una
+    observación en tres.
+    """
+    d = d[d["edad"] >= 15].copy()
+    d["ano_trimestre"] = d["ano_trimestre"].astype(int)
+    d["t"] = d["ano_encuesta"].astype(int) * 12 + d["mes_encuesta"].astype(int)
+    return d.drop_duplicates(["idrph", "t"])
+
+
+def _reenlace_por_desfase(B, D, max_lag=5):
+    """Reenlace de la misma persona por desfase en meses, medido con los datos en mano.
+
+    Los dos parquets cubren seis meses de entrevista CONTIGUOS —los tres del trimestre base
+    y los tres del de llegada—, así que los desfases de 1 a 5 meses son todos medibles aquí
+    mismo. Esto estaba antes como tabla transcrita en el JSON, y una cifra transcrita en la
+    evidencia miente en silencio si el diseño cambia: el panel es un hecho del operativo del
+    INE, no una constante. Ahora se recomputa en cada release.
+
+    Lo que tiene que salir: CERO en los desfases que no son múltiplo de tres, porque el panel
+    revisita cada tres meses. Si alguno deja de ser cero, cambió el operativo o el enlace está
+    cruzando personas que no son la misma.
+    """
+    todo = pd.concat([B[["idrph", "t"]], D[["idrph", "t"]]], ignore_index=True).drop_duplicates()
+    por_mes = todo.groupby("t")["idrph"].apply(set)
+    meses = set(por_mes.index)
+    out = {}
+    for lag in range(1, max_lag + 1):
+        base = enl = 0
+        for t in sorted(meses):
+            if t + lag not in meses:
+                continue
+            base += len(por_mes[t])
+            enl += len(por_mes[t] & por_mes[t + lag])
+        if base:
+            out[str(lag)] = {"n_base": base, "n_reenlazados": enl,
+                             "pct": _round(100 * enl / base, 2)}
+    return out
+
+
+def build_flujos_3m(base_micro, dest_micro, mes_central: int):
+    B, D = _prep_panel(base_micro), _prep_panel(dest_micro)
+    mc_base = int(((mes_central - 3 - 1) % 12) + 1)
+    reenlace = _reenlace_por_desfase(B, D)
+    pares, no_derivable = [], {}
+    fuera_de_desfase = 0
+
+    for y in sorted(int(x) for x in D["ano_trimestre"].unique()):
+        d = D[D.ano_trimestre == y]
+        # El trimestre base se define por los MESES de entrevista, tres antes de cada mes
+        # del trimestre de llegada. Así el par queda bien incluso cuando el trimestre
+        # cruza el año (DEF, NDE), donde `ano_trimestre` no alinea.
+        meses_base = {int(t) - 3 for t in d["t"].unique()}
+        b = B[B["t"].isin(meses_base)]
+        if not len(b):
+            continue
+        par = b.merge(d, on="idrph", suffixes=("0", "1"))
+        # El panel solo revisita cada tres meses, así que TODO enlace entre estos dos
+        # trimestres tiene que estar a exactamente tres meses. Se comprueba en vez de
+        # suponerse: lo que no cumple se descarta y se cuenta.
+        desfase = par["t1"] - par["t0"]
+        fuera_de_desfase += int((desfase != 3).sum())
+        # El `drop_duplicates` es un seguro que no debería activarse nunca: dentro de un
+        # trimestre una persona aparece una sola vez (meses separados por 1 o 2, y el panel
+        # solo revisita en múltiplos de 3), así que el merge da como máximo una fila por
+        # `idrph`. Lo que garantiza esa premisa es `reenlace_por_desfase`, que mide el cero
+        # en los desfases 1, 2, 4 y 5; el validador lo exige en cada release.
+        par = par[desfase == 3].drop_duplicates("idrph")
+
+        def _ind(dd, suf="", peso=None):
+            w = dd[peso] if peso else pd.Series(1.0, index=dd.index)
+            pet = w.sum()
+            o = w[dd["activ" + suf] == 1].sum()
+            do = w[dd["activ" + suf] == 2].sum()
+            ft = o + do
+            return (_round(100 * o / pet, 2) if pet else None,
+                    _round(100 * do / ft, 2) if ft else None)
+
+        n_base, n_enl = len(b), len(par)
+        to_f, td_f = _ind(b)
+        etiqueta = (f"{MESES_CENTRALES[mc_base][0]} → {MESES_CENTRALES[mes_central][0]} {y}")
+        enlace = {
+            "n_muestra_base": n_base,
+            "n_enlazados": n_enl,
+            "pct_permanencia": _round(100 * n_enl / n_base, 1) if n_base else None,
+            "intervalo": "exactamente 3 meses (comprobado enlace por enlace, no supuesto)",
+        }
+        if n_enl < MIN_ENLACES:
+            no_derivable[etiqueta] = (
+                f"No enlazable: {n_enl} personas de {n_base:,} en la muestra base. Sin "
+                f"transiciones para este par.".replace(",", ".")
+            )
+            pares.append({"ano": y, "etiqueta": etiqueta,
+                          "mes_central_base": mc_base, "mes_central_destino": mes_central,
+                          "enlace": enlace, "sesgo_de_permanencia": None,
+                          "transiciones": None})
+            continue
+
+        to_e, td_e = _ind(par, "0")
+        pares.append({
+            "ano": y,
+            "etiqueta": etiqueta,
+            "mes_central_base": mc_base,
+            "mes_central_destino": mes_central,
+            "enlace": enlace,
+            "sesgo_de_permanencia": {
+                "nota": ("Indicadores del TRIMESTRE BASE calculados sobre la submuestra que "
+                         "permanece, contra la muestra completa del mismo trimestre. Es la "
+                         "dirección del sesgo, no una corrección aplicable."),
+                "to_muestra_completa": to_f, "to_enlazados": to_e,
+                "sesgo_to_pp": _round(to_e - to_f, 2) if (to_e and to_f) else None,
+                "td_muestra_completa": td_f, "td_enlazados": td_e,
+                "sesgo_td_pp": _round(td_e - td_f, 2) if (td_e and td_f) else None,
+            },
+            "transiciones": {
+                "nota": ("Proporciones por fila dentro de la submuestra enlazada. NO son "
+                         "estimaciones poblacionales."),
+                "sin_ponderar": _transiciones(par),
+                "ponderado_por_factor_del_periodo_base": _transiciones(par, "fact_cal0"),
+            },
+            "entre_los_que_siguen_ocupados": _sigue_ocupado(par),
+            "quienes_entran_al_empleo": _entran_al_empleo(par),
+            "por_edad_del_periodo_base": _flujos_por_edad(b, par),
+        })
+
+    return {
+        "mes_central_destino": mes_central,
+        "mes_central_base": mc_base,
+        "nota": ("Transiciones de la MISMA persona a TRES meses, enlazada por `idrph` en el "
+                 "panel rotativo de la ENE: del trimestre móvil "
+                 f"{MESES_CENTRALES[mc_base][1]} al {MESES_CENTRALES[mes_central][1]} del "
+                 "mismo año. Es el desfase más corto que el panel permite. No es una "
+                 "estimación poblacional: ver advertencias."),
+        "metodo": ("El enlace se hace sobre (`idrph`, mes de entrevista), no sobre el "
+                   "trimestre móvil: un trimestre contiene tres meses de entrevista y una "
+                   "misma entrevista aparece en los tres trimestres que la contienen. El "
+                   "trimestre base se define por los meses de entrevista tres antes de cada "
+                   "mes del trimestre de llegada, y se comprueba enlace por enlace que el "
+                   "desfase sea exactamente de tres meses."),
+        "por_que_no_hay_flujo_mes_a_mes": (
+            "El panel revisita a la misma persona cada tres meses, nunca al mes siguiente. "
+            "Medido sobre las entrevistas de 2022 a 2026: el reenlace a un mes y a dos meses "
+            "es de CERO sobre más de 1,5 millones de entrevistas base, y a tres meses de "
+            "67,6 %. Por eso la variación de ocupados entre dos trimestres móviles vecinos no "
+            "se puede abrir en entradas y salidas: no hay con qué, y no es una limitación de "
+            "esta capa sino del diseño de la encuesta."
+        ),
+        "reenlace_por_desfase": {
+            "nota": ("Reenlace de la misma persona de 15 años o más según el desfase en meses, "
+                     "RECOMPUTADO en cada release sobre los seis meses de entrevista contiguos "
+                     "que cubren los dos trimestres de este par. Los desfases que no son "
+                     "múltiplo de tres tienen que dar CERO: el panel revisita cada tres meses. "
+                     "Si alguno deja de serlo, cambió el operativo del INE o el enlace está "
+                     "cruzando personas distintas."),
+            "pct_por_desfase_en_meses": reenlace,
+            "fuera_del_panel": ("El panel llega hasta seis entrevistas, o quince meses. Más "
+                                "allá no hay reenlace, y esos desfases no son medibles con los "
+                                "dos trimestres de este par."),
+        },
+        "advertencias": [
+            "`fact_cal` es un ponderador TRANSVERSAL: representa a la población en un "
+            "trimestre, no a la submuestra que permanece tres meses. Las matrices se publican "
+            "sin ponderar y ponderadas, y ninguna de las dos es un nivel poblacional.",
+            "La permanencia a tres meses ronda el 70 % —muy por encima del 26 % del par "
+            "anual— pero tampoco es aleatoria: `sesgo_de_permanencia` mide su dirección en "
+            "cada par. Menos sesgo no es ausencia de sesgo.",
+            "El horizonte es de tres meses, no de uno. No responde qué pasó en el último mes "
+            "publicado: responde qué pasó entre el trimestre de hace un trimestre y este.",
+            "`quienes_entran_al_empleo` da la composición de los entrantes, no su número. El "
+            "saldo neto de la submuestra enlazada no reemplaza a la variación agregada ni la "
+            "contradice: la submuestra no es representativa.",
+            "Las transiciones describen qué pasó con esas personas, no por qué.",
+        ],
+        "corte_por_edad": {
+            "donde": "`pares[].por_edad_del_periodo_base`",
+            "nota": ("La misma matriz abierta por tramo de edad del TRIMESTRE BASE: se sigue a "
+                     "la misma persona, así que la cohorte no se redefine a mitad del "
+                     "intervalo. Las filas de cada tramo suman 100 % hacia los tres destinos; "
+                     "los tramos NO suman entre sí."),
+            "ventaja_sobre_el_par_anual": ("La submuestra enlazada a tres meses es casi el "
+                                           "triple de la anual, así que las celdas del corte "
+                                           "por edad dejan de ser decenas de casos."),
+            "minimo_de_casos": (f"`alcanza_el_minimo_de_casos_del_ine` es falso bajo "
+                                f"{MIN_CASOS_INE} casos, el umbral del propio INE."),
+        },
+        "enlaces_descartados_por_desfase": fuera_de_desfase,
+        "no_derivable": no_derivable,
+        "pares": pares,
+    }
+
+
+# --------------------------------------------------------------------------
 # 7. PRECISIÓN — error estándar bajo el diseño muestral
 # --------------------------------------------------------------------------
 # Hasta aquí la capa publicaba cifras sin decir cuánta de su variación es muestreo.
@@ -1682,9 +1991,9 @@ def main():
     micro_path = MICRO_DIR / f"{MESES_CENTRALES[mc][2]}.parquet"
     micro = pd.read_parquet(
         micro_path,
-        columns=["ano_trimestre", "edad", "sexo", "region", "nacionalidad", "activ", "fact_cal",
-                 "idrph", "categoria_ocupacion", "ocup_form", "estrato", "conglomerado",
-                 "b14_rev4cl_caenes"],
+        columns=["ano_trimestre", "ano_encuesta", "mes_encuesta", "edad", "sexo", "region",
+                 "nacionalidad", "activ", "fact_cal", "idrph", "categoria_ocupacion",
+                 "ocup_form", "estrato", "conglomerado", "b14_rev4cl_caenes"],
     )
     cortes, anos_cortes = build_cortes(micro)
 
@@ -1694,6 +2003,18 @@ def main():
     tendencias_cortes = build_tendencias_cortes(cortes)
     descomposicion = build_descomposicion(cortes, serie_nac, mc)
     flujos = build_flujos(micro, mc)
+
+    # El flujo a tres meses enlaza DOS trimestres móviles distintos, así que necesita el
+    # parquet del trimestre base además del del release: tres meses antes del mes central,
+    # dando la vuelta al año cuando hace falta (mes central 1 → 10 del año anterior).
+    mc_base = ((mc - 3 - 1) % 12) + 1
+    base_path = MICRO_DIR / f"{MESES_CENTRALES[mc_base][2]}.parquet"
+    base_micro = pd.read_parquet(
+        base_path,
+        columns=["ano_trimestre", "ano_encuesta", "mes_encuesta", "edad", "activ", "fact_cal",
+                 "idrph", "categoria_ocupacion", "ocup_form", "estrato", "conglomerado"],
+    )
+    flujos_3m = build_flujos_3m(base_micro, micro, mc)
     precision = build_precision(micro, mc, int(ult['ano']))
 
     meta = {
@@ -1733,7 +2054,7 @@ def main():
         "cortes": tendencias_cortes,
     })
     write("descomposicion.json", {"release": release, **descomposicion})
-    write("flujos.json", {"release": release, **flujos})
+    write("flujos.json", {"release": release, **flujos, "tres_meses": flujos_3m})
     write("precision.json", {"release": release, **precision})
     print("Listo.")
 

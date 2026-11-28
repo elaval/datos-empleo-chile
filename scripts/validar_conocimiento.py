@@ -357,6 +357,79 @@ def main() -> int:
         check(not sin_sesgo, "flujos · toda matriz publicada declara su sesgo de permanencia",
               "; ".join(sin_sesgo) if sin_sesgo else "ninguna sin declarar")
 
+        # Flujos a tres meses. Mismas comprobaciones que el par anual, más dos propias del
+        # horizonte corto. La primera es el centinela del enlace: el panel de la ENE revisita
+        # cada TRES meses y nada más, así que si aparece un solo enlace a otro desfase es que
+        # el merge está cruzando trimestres que no se corresponden, y la matriz saldría
+        # plausible estando mal. La segunda es estructural: a tres meses cae menos gente que
+        # a doce, así que la permanencia tiene que ser mayor; si se invierte, los dos bloques
+        # están leyendo poblaciones distintas.
+        t3 = fl.get("tres_meses")
+        if t3:
+            peor3, n3, malos3 = 0.0, 0, []
+            for par in t3["pares"]:
+                e = par["enlace"]
+                if e["n_enlazados"] > e["n_muestra_base"]:
+                    malos3.append(f"{par['etiqueta']}: más enlaces que muestra")
+                tr = par.get("transiciones")
+                if not tr:
+                    if par["etiqueta"] not in t3["no_derivable"]:
+                        malos3.append(f"{par['etiqueta']}: sin matriz y sin declararse no derivable")
+                    continue
+                if not par.get("sesgo_de_permanencia"):
+                    malos3.append(f"{par['etiqueta']}: matriz sin sesgo de permanencia")
+                for version in ("sin_ponderar", "ponderado_por_factor_del_periodo_base"):
+                    for est, fila in tr[version].items():
+                        suma = sum(v for k, v in fila.items()
+                                   if k.startswith("a_") and v is not None)
+                        n3 += 1
+                        peor3 = max(peor3, abs(suma - 100))
+                q = par.get("quienes_entran_al_empleo")
+                if q:
+                    orig = sum(v for v in q["origen_de_los_que_entran_pct"].values()
+                               if v is not None)
+                    if abs(orig - 100) > 0.05:
+                        malos3.append(f"{par['etiqueta']}: el origen de los entrantes suma {orig}")
+                    for cual in ("perfil_de_los_que_entran", "perfil_de_los_que_siguen_ocupados"):
+                        for version, perfil in q[cual].items():
+                            if not perfil:
+                                continue
+                            tot = sum(v for v in perfil["categoria_pct"].values()
+                                      if v is not None)
+                            tot += perfil["sin_categoria_declarada_pct"] or 0
+                            if abs(tot - 100) > 0.05:
+                                malos3.append(
+                                    f"{par['etiqueta']}/{cual}/{version}: categorías suman {tot}")
+            check(not malos3, "flujos 3m · enlaces, pares y composiciones declaradas",
+                  "; ".join(malos3) if malos3 else f"{len(t3['pares'])} pares")
+            check(peor3 < 0.05, "flujos 3m · cada fila de la matriz suma 100 %",
+                  f"{n3} filas, peor desvío {peor3:.3f} pp")
+            check(t3["enlaces_descartados_por_desfase"] == 0,
+                  "flujos 3m · todo enlace está a exactamente tres meses",
+                  f"{t3['enlaces_descartados_por_desfase']} enlaces fuera de desfase")
+            # El otro centinela, y el que sostiene la afirmación de que NO existe flujo
+            # mensual: el panel revisita cada tres meses, así que el reenlace en un desfase
+            # que no sea múltiplo de tres tiene que ser cero. Se mide sobre los seis meses
+            # contiguos del par, no se transcribe, para que un cambio de operativo del INE
+            # aparezca aquí en vez de dejar una tabla vieja mintiendo en la evidencia.
+            re3 = t3["reenlace_por_desfase"]["pct_por_desfase_en_meses"]
+            no_multiplos = {k: v["pct"] for k, v in re3.items()
+                            if int(k) % 3 != 0 and v["pct"]}
+            check(not no_multiplos,
+                  "flujos 3m · solo reenlaza en desfases múltiplos de tres meses",
+                  f"desfases no múltiplos con reenlace: {no_multiplos}" if no_multiplos
+                  else f"cero en {sorted(k for k in re3 if int(k) % 3)} meses, "
+                       f"{re3['3']['pct']} % a tres meses")
+            u3 = t3["pares"][-1]
+            check(u3["ano"] == ano and u3["mes_central_destino"] == fl["mes_central"],
+                  "flujos 3m · el último par llega al release",
+                  f"{u3['etiqueta']}, destino mes central {u3['mes_central_destino']}, "
+                  f"release {ano}-{fl['mes_central']:02d}")
+            p3 = u3["enlace"]["pct_permanencia"]
+            p12 = fl["pares"][-1]["enlace"]["pct_permanencia"]
+            check(p3 > p12, "flujos 3m · la permanencia supera la del par anual",
+                  f"3 meses {p3} % contra 12 meses {p12} %")
+
     # Precisión: los intervalos tienen que colgar de las MISMAS cifras que publica la capa,
     # y el efecto de diseño tiene que ser mayor que 1. Ese último chequeo es el centinela:
     # si alguien calcula la varianza ignorando estratos y conglomerados, los intervalos
