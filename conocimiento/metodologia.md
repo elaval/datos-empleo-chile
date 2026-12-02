@@ -251,6 +251,87 @@ que no se corresponden, y la matriz saldría igual de plausible estando mal. Las
 comprueban que cada fila sume 100 %, que los enlaces no superen la muestra, que el último par
 llegue al release y que la permanencia a tres meses supere la del par anual.
 
+## 3-quater-ter. Trayectorias: la secuencia dice cosas que el par esconde
+
+Los dos bloques anteriores miden **pares**: un origen y un destino. Un par no distingue a quien
+estuvo ocupado todo el año de quien entró, salió y volvió: los dos aparecen como «ocupado →
+ocupado». `flujos.json` → `trayectorias` usa cinco puntos seguidos del panel —cada tres meses,
+cubriendo doce— como una **secuencia**, con una ventana por año.
+
+Cada punto se busca por desfase exacto sobre la clave (`idrph`, mes de entrevista menos el
+desfase), así que el intervalo entre puntos es de tres meses por construcción. Las secuencias se
+publican como texto con un carácter por punto —`O` ocupado, `D` desocupado, `F` fuera de la
+fuerza de trabajo— **del punto más antiguo al trimestre del release**: `OFFFF` es quien estaba
+ocupado hace un año y lleva nueve meses fuera de la fuerza de trabajo.
+
+### Las tres cosas que agrega
+
+1. **Estabilidad.** En las dieciséis ventanas, entre **66,6 % y 69,5 %** de las personas con
+   trayectoria completa están en el mismo estado en los cinco puntos, y dos secuencias
+   —ocupado siempre y fuera de la fuerza de trabajo siempre— concentran cerca del 70 %. Un par
+   origen-destino no puede mostrarlo.
+2. **Exposición contra foto.** La tasa de desocupación mide un instante; la trayectoria mide a
+   cuánta gente le pasó en doce meses. La razón entre ambas va de **2,8 a 3,7** según la
+   ventana: pasa por la desocupación cerca del triple de gente de la que aparece desocupada en
+   la foto, y casi nadie lo está en los cinco puntos. **La razón es lo citable; los dos niveles,
+   no**, porque vienen de una submuestra sesgada.
+3. **Retención asimétrica de la formalidad.** El par da el flujo neto entre formal e informal;
+   la secuencia da la probabilidad de salir de cada uno, y no se parecen: quien empieza formal
+   termina formal en más del 90 % de los casos, mientras que **cerca de tres cuartos de los
+   informales siguen informales** doce meses después (`retencion_de_formalidad.segun_el_primer_punto`).
+   Disponible desde las ventanas que terminan en 2018: `ocup_form` no existe antes de 2017, y
+   las ventanas anteriores lo declaran en vez de dejar un `null`.
+
+### Lo que NO agrega
+
+**No son horizontes pareados nuevos.** Los desfases de 6 y 9 meses aparecen como puntos
+*intermedios* de una ventana de doce, no como matrices origen-destino propias: esas siguen
+postergadas (ADR-0005). Quien necesite la matriz a seis meses no la encontrará en este bloque.
+
+### ⚠️ Las ventanas no son comparables en su TAMAÑO
+
+La permanencia del panel a doce meses **cayó**: alrededor del 35 % entre 2010 y 2017, alrededor
+del 25 % desde 2021, con el corte en 2018-2019. Por eso el porcentaje de trayectorias completas
+baja de ~34 % en las ventanas viejas a ~19 % en las nuevas. **Eso es atrición del panel, no un
+cambio del mercado laboral**, y confundirlo sería fácil. La tabla va recomputada en cada release
+en `comparabilidad_entre_ventanas.reenlace_por_desfase_y_ano_pct`, por la misma razón del
+ADR-0005: el panel es un hecho del operativo del INE, no una constante. Lo comparable entre
+ventanas es la **estructura** —estabilidad, razón de exposición, retención—, no el tamaño.
+
+La ventana que cruza 2019-2020 no existe: cero trayectorias completas, declarada en
+`no_derivable`. Las de 2018-2019 y 2020-2021 sí, con muestra reducida.
+
+### ⚠️ `fact_cal` NO corrige el sesgo de esta submuestra, y está medido
+
+Sobrevivir cinco entrevistas selecciona hogares que no se mudan: la submuestra es **más vieja y
+menos activa** que la muestra del trimestre. `sesgo_de_la_submuestra` publica los indicadores de
+la muestra completa y de las trayectorias, **con y sin ponderar**, justamente para que se vea
+que ponderar no cierra la brecha: `fact_cal` está calibrado a la muestra completa del trimestre,
+no a quien permanece doce meses, y aplicarlo la abre un poco más. Todo lo del bloque se lee como
+**estructura de transiciones**; para niveles está la evidencia transversal de la capa.
+
+Dos límites más del cálculo, los dos declarados en el propio bloque:
+
+- **`retencion_de_formalidad` y `persistencia_de_categoria` se calculan SOLO entre quienes están
+  ocupados en los cinco puntos.** No describen a quien entra o sale del empleo, que es
+  precisamente el grupo con más informalidad. En el release vigente, los que entran en el último
+  tramo son 64,7 % informales contra 20,6 % de los que llevan la ventana completa ocupados.
+- **Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria
+  completa.** El módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15
+  durante la ventana queda sin estado en los puntos previos: fue entrevistado, pero estaba fuera
+  del universo. No es pérdida de enlace, y por eso va dicho en `enlace.nota_de_cobertura` en vez
+  de quedar como una diferencia inexplicada entre dos conteos.
+
+Siete comprobaciones del validador cuidan el bloque, y las dos que importan son centinelas del
+**enlace**, que es lo único que podría fallar en silencio —un cruce de personas distintas daría
+secuencias igual de plausibles y describiría a nadie—: la permanencia tiene que **decaer** al
+exigir más puntos del panel, y el reenlace tiene que **decaer con el desfase** dentro de cada
+año. Las otras cinco comprueban que cada secuencia tenga un estado por punto y del glosario, que
+el `n` de cada secuencia cuadre con su porcentaje, que las distribuciones sumen 100 %, que la
+exposición no sea menor que la foto, que el perfil de los entrantes nunca vaya sin su contraste
+y que la última ventana llegue al release. Las nueve se probaron en negativo: con un defecto
+inyectado, cada una falla sola.
+
 ## 3-quinquies. ⚠️ Una diferencia pequeña entre grupos puede ser solo muestreo
 
 La ENE es una muestra **estratificada por conglomerados**, no aleatoria simple. Tratarla como
@@ -340,6 +421,11 @@ la tabla maestra (misma ponderación `fact_cal`).
   misma persona cada tres meses, nunca al mes siguiente: el reenlace a uno y a dos meses es
   CERO. «Quiénes son los empleos nuevos del último mes» no tiene respuesta con esta encuesta;
   a tres meses sí (sección 3-quater-bis).
+- **Las trayectorias del panel no dan niveles, y su tamaño no se compara entre ventanas.**
+  Describen la estructura de las transiciones de una submuestra más vieja y menos activa que la
+  muestra del trimestre, y `fact_cal` no lo corrige. La caída del porcentaje de trayectorias
+  completas entre las ventanas viejas y las nuevas es atrición del panel, no un cambio del
+  mercado laboral (sección 3-quater-ter).
 
 ## 7. Escala de escalas rápida (cheat-sheet para el agente)
 

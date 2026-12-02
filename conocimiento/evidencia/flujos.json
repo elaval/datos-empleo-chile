@@ -21162,5 +21162,4531 @@
         ]
       }
     ]
+  },
+  "trayectorias": {
+    "mes_central_destino": 9,
+    "puntos": 5,
+    "desfases_en_meses": [
+      12,
+      9,
+      6,
+      3,
+      0
+    ],
+    "nota": "La MISMA persona en cinco puntos seguidos del panel rotativo de la ENE, separados por tres meses, cubriendo doce: del trimestre móvil agosto-septiembre-octubre de un año al del siguiente. Mide secuencias, no pares: estabilidad, exposición acumulada y retención. No es una estimación poblacional: ver advertencias.",
+    "metodo": "Cada punto se busca por desfase exacto sobre (`idrph`, mes de entrevista) —la clave (persona, t − desfase)—, así que el intervalo entre puntos es de tres meses por construcción. Se publican solo las trayectorias con estado de actividad en los cinco puntos.",
+    "glosario_de_estados": {
+      "O": "ocupado",
+      "D": "desocupado",
+      "F": "fuera de la fuerza de trabajo",
+      "orden": "El primer carácter es el punto más antiguo —doce meses antes del release— y el último es el trimestre del release."
+    },
+    "que_no_agrega": "No son horizontes pareados nuevos. Los desfases de 6 y 9 meses aparecen aquí como puntos INTERMEDIOS de una ventana de doce, no como matrices origen-destino propias: esas siguen postergadas (ADR-0005). Quien necesite la matriz a seis meses no la encontrará en este bloque.",
+    "advertencias": [
+      "`fact_cal` es un ponderador TRANSVERSAL y NO corrige el sesgo de esta submuestra: el bloque `sesgo_de_la_submuestra` publica las brechas con y sin ponderar justamente para que eso se vea. Ninguna cifra de aquí es un nivel poblacional; para niveles está la evidencia transversal de la capa.",
+      "Sobrevivir cinco entrevistas selecciona hogares estables: la submuestra es más vieja y menos activa que la muestra del trimestre. Todo lo que sigue se lee como ESTRUCTURA de transiciones, no como magnitud.",
+      "La exposición acumulada a la desocupación es mucho mayor que la tasa del trimestre, y esa diferencia no es un error de ninguna de las dos: miden cosas distintas. La razón entre ambas es lo citable; los dos niveles, no.",
+      "`retencion_de_formalidad` y `persistencia_de_categoria` se calculan SOLO entre quienes están ocupados en los cinco puntos. No describen a quien entra o sale del empleo, que es justamente el grupo con más informalidad.",
+      "Las secuencias describen qué pasó con esas personas, no por qué. Una secuencia OFFFF no dice si fue despido, estudio, cuidado o jubilación."
+    ],
+    "comparabilidad_entre_ventanas": {
+      "nota": "Las ventanas NO son comparables en su tamaño. La permanencia del panel a doce meses cayó de alrededor del 35 % en 2010-2017 a alrededor del 25 % en 2021-2026, con el corte en 2018-2019. Por eso el porcentaje de trayectorias completas baja de ~34 % a ~19 % entre las ventanas viejas y las nuevas: cambió cuánta gente retiene el panel, no el mercado laboral. Lo comparable entre ventanas es la ESTRUCTURA —estabilidad, razón de exposición, retención—, no el tamaño de la submuestra.",
+      "reenlace_por_desfase_y_ano_pct": {
+        "2010": {
+          "3m": 78.9,
+          "6m": 62.8,
+          "9m": 48.4,
+          "12m": 35.0
+        },
+        "2011": {
+          "3m": 79.6,
+          "6m": 63.4,
+          "9m": 48.7,
+          "12m": 35.4
+        },
+        "2012": {
+          "3m": 79.4,
+          "6m": 63.2,
+          "9m": 48.5,
+          "12m": 34.8
+        },
+        "2013": {
+          "3m": 79.4,
+          "6m": 63.3,
+          "9m": 48.9,
+          "12m": 35.7
+        },
+        "2014": {
+          "3m": 79.9,
+          "6m": 63.6,
+          "9m": 48.7,
+          "12m": 35.1
+        },
+        "2015": {
+          "3m": 79.3,
+          "6m": 63.4,
+          "9m": 48.8,
+          "12m": 35.5
+        },
+        "2016": {
+          "3m": 79.6,
+          "6m": 63.6,
+          "9m": 48.9,
+          "12m": 35.3
+        },
+        "2017": {
+          "3m": 79.6,
+          "6m": 63.6,
+          "9m": 49.0,
+          "12m": 35.7
+        },
+        "2018": {
+          "3m": 80.1,
+          "6m": 64.1,
+          "9m": 47.1,
+          "12m": 27.3
+        },
+        "2019": {
+          "3m": 48.9,
+          "6m": 20.7,
+          "9m": 4.6,
+          "12m": 0.0
+        },
+        "2020": {
+          "3m": 54.1,
+          "6m": 43.0,
+          "9m": 38.4,
+          "12m": 32.1
+        },
+        "2021": {
+          "3m": 66.4,
+          "6m": 51.6,
+          "9m": 37.0,
+          "12m": 25.4
+        },
+        "2022": {
+          "3m": 65.8,
+          "6m": 49.1,
+          "9m": 35.2,
+          "12m": 22.4
+        },
+        "2023": {
+          "3m": 67.1,
+          "6m": 50.2,
+          "9m": 35.6,
+          "12m": 22.5
+        },
+        "2024": {
+          "3m": 66.1,
+          "6m": 49.7,
+          "9m": 36.5,
+          "12m": 24.9
+        },
+        "2025": {
+          "3m": 68.9,
+          "6m": 52.0,
+          "9m": 38.1,
+          "12m": 25.5
+        },
+        "2026": {
+          "3m": 70.4,
+          "6m": 53.6,
+          "9m": 39.1
+        }
+      },
+      "como_leerlo": "Porcentaje de personas de 15 años o más entrevistadas en un mes de ese año que vuelven a aparecer `n` meses después. Recomputado en cada release sobre los cuatro trimestres móviles de la ventana, no transcrito.",
+      "ojo_con_2019": "El año 2019 cae a cero a doce meses: el operativo presencial se suspendió en 2020. Es la misma razón por la que la ventana que cruza ese período va en `no_derivable`."
+    },
+    "no_derivable": {
+      "ASO 2019 → ASO 2020": "No enlazable: 0 trayectorias completas de 58.956 en la muestra del trimestre. Sin secuencias para esta ventana."
+    },
+    "ventanas": [
+      {
+        "ano": 2011,
+        "etiqueta": "ASO 2010 → ASO 2011",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2010,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2010,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2011,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2011,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2011,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 87577,
+          "n_trayectorias_completas": 29577,
+          "pct_del_destino": 33.77,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 80.96,
+            "3": 63.78,
+            "4": 47.67,
+            "5": 33.77
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 54.38,
+              "td": 7.19,
+              "tp": 58.59,
+              "informalidad": null,
+              "edad_promedio": 43.1
+            },
+            "trayectorias": {
+              "to": 54.23,
+              "td": 6.31,
+              "tp": 57.89,
+              "informalidad": null,
+              "edad_promedio": 45.5
+            },
+            "brecha_pp": {
+              "to": -0.15,
+              "td": -0.88,
+              "tp": -0.7,
+              "informalidad": null,
+              "edad_promedio": 2.4
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 56.86,
+              "td": 7.44,
+              "tp": 61.42,
+              "informalidad": null,
+              "edad_promedio": 41.5
+            },
+            "trayectorias": {
+              "to": 55.87,
+              "td": 7.53,
+              "tp": 60.42,
+              "informalidad": null,
+              "edad_promedio": 43.2
+            },
+            "brecha_pp": {
+              "to": -0.99,
+              "td": 0.09,
+              "tp": -1.0,
+              "informalidad": null,
+              "edad_promedio": 1.7
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 66.63,
+          "cambios_de_estado_pct": {
+            "0": 66.63,
+            "1": 11.04,
+            "2": 15.0,
+            "3": 5.87,
+            "4": 1.46
+          },
+          "promedio_de_cambios": 0.64
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 242,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 11332,
+              "pct": 38.31
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 8357,
+              "pct": 28.26
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 437,
+              "pct": 1.48
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 426,
+              "pct": 1.44
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 421,
+              "pct": 1.42
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 387,
+              "pct": 1.31
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 385,
+              "pct": 1.3
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 361,
+              "pct": 1.22
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 347,
+              "pct": 1.17
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 321,
+              "pct": 1.09
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 316,
+              "pct": 1.07
+            },
+            {
+              "secuencia": "DOOOO",
+              "n": 267,
+              "pct": 0.9
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.65,
+          "paso_por_la_desocupacion_alguna_vez_pct": 12.68,
+          "razon_exposicion_sobre_foto": 3.47,
+          "desocupado_en_todos_los_puntos_pct": 0.06
+        },
+        "retencion_de_formalidad": {
+          "no_derivable": "`ocup_form` (formalidad) no está en los microdatos de la ENE en esta ventana: la variable aparece desde 2017. Sin ella en los cinco puntos no hay retención que medir."
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 11332,
+          "categorias_distintas_pct": {
+            "1": 71.59,
+            "2": 24.59,
+            "3": 3.63,
+            "4": 0.19
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 16041,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 84.1,
+            "desocupado": 3.78,
+            "fuera_de_la_fuerza_de_trabajo": 12.11
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 12.57,
+              "2": 7.27,
+              "3": 5.2,
+              "4": 4.32,
+              "5": 70.64
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 2016,
+            "pct_de_los_ocupados_del_ultimo_punto": 12.57,
+            "origen_pct": {
+              "desde_desocupado": 24.06,
+              "desde_fuera_de_la_fuerza_de_trabajo": 75.94
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 3.17,
+                  "cuenta_propia": 37.9,
+                  "asalariado_sector_privado": 44.3,
+                  "asalariado_sector_publico": 3.17,
+                  "servicio_domestico": 6.89,
+                  "familiar_no_remunerado": 4.56
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 3.19,
+                  "cuenta_propia": 35.57,
+                  "asalariado_sector_privado": 47.48,
+                  "asalariado_sector_publico": 2.94,
+                  "servicio_domestico": 7.04,
+                  "familiar_no_remunerado": 3.78
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 5.16,
+                  "cuenta_propia": 20.29,
+                  "asalariado_sector_privado": 56.72,
+                  "asalariado_sector_publico": 13.03,
+                  "servicio_domestico": 3.6,
+                  "familiar_no_remunerado": 1.19
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 5.27,
+                  "cuenta_propia": 18.78,
+                  "asalariado_sector_privado": 59.42,
+                  "asalariado_sector_publico": 11.81,
+                  "servicio_domestico": 3.67,
+                  "familiar_no_remunerado": 1.06
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2012,
+        "etiqueta": "ASO 2011 → ASO 2012",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2011,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2011,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2012,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2012,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2012,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 85570,
+          "n_trayectorias_completas": 29205,
+          "pct_del_destino": 34.13,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 80.38,
+            "3": 63.19,
+            "4": 47.37,
+            "5": 34.13
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 55.0,
+              "td": 6.42,
+              "tp": 58.77,
+              "informalidad": null,
+              "edad_promedio": 43.5
+            },
+            "trayectorias": {
+              "to": 54.82,
+              "td": 5.63,
+              "tp": 58.09,
+              "informalidad": null,
+              "edad_promedio": 45.9
+            },
+            "brecha_pp": {
+              "to": -0.18,
+              "td": -0.79,
+              "tp": -0.68,
+              "informalidad": null,
+              "edad_promedio": 2.4
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 57.38,
+              "td": 6.69,
+              "tp": 61.49,
+              "informalidad": null,
+              "edad_promedio": 41.8
+            },
+            "trayectorias": {
+              "to": 57.52,
+              "td": 6.24,
+              "tp": 61.35,
+              "informalidad": null,
+              "edad_promedio": 43.9
+            },
+            "brecha_pp": {
+              "to": 0.14,
+              "td": -0.45,
+              "tp": -0.14,
+              "informalidad": null,
+              "edad_promedio": 2.1
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 67.47,
+          "cambios_de_estado_pct": {
+            "0": 67.47,
+            "1": 11.2,
+            "2": 14.33,
+            "3": 5.52,
+            "4": 1.49
+          },
+          "promedio_de_cambios": 0.62
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 240,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 11389,
+              "pct": 39.0
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 8301,
+              "pct": 28.42
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 453,
+              "pct": 1.55
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 393,
+              "pct": 1.35
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 387,
+              "pct": 1.33
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 363,
+              "pct": 1.24
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 356,
+              "pct": 1.22
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 348,
+              "pct": 1.19
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 346,
+              "pct": 1.18
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 333,
+              "pct": 1.14
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 315,
+              "pct": 1.08
+            },
+            {
+              "secuencia": "DOOOO",
+              "n": 262,
+              "pct": 0.9
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.27,
+          "paso_por_la_desocupacion_alguna_vez_pct": 11.99,
+          "razon_exposicion_sobre_foto": 3.67,
+          "desocupado_en_todos_los_puntos_pct": 0.05
+        },
+        "retencion_de_formalidad": {
+          "no_derivable": "`ocup_form` (formalidad) no está en los microdatos de la ENE en esta ventana: la variable aparece desde 2017. Sin ella en los cinco puntos no hay retención que medir."
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 11389,
+          "categorias_distintas_pct": {
+            "1": 72.55,
+            "2": 24.03,
+            "3": 3.28,
+            "4": 0.13
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 16011,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 84.34,
+            "desocupado": 3.67,
+            "fuera_de_la_fuerza_de_trabajo": 11.99
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 12.32,
+              "2": 6.63,
+              "3": 5.46,
+              "4": 4.47,
+              "5": 71.13
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 1972,
+            "pct_de_los_ocupados_del_ultimo_punto": 12.32,
+            "origen_pct": {
+              "desde_desocupado": 23.28,
+              "desde_fuera_de_la_fuerza_de_trabajo": 76.72
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.93,
+                  "cuenta_propia": 36.97,
+                  "asalariado_sector_privado": 46.65,
+                  "asalariado_sector_publico": 3.4,
+                  "servicio_domestico": 6.59,
+                  "familiar_no_remunerado": 4.46
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.38,
+                  "cuenta_propia": 34.5,
+                  "asalariado_sector_privado": 50.47,
+                  "asalariado_sector_publico": 3.17,
+                  "servicio_domestico": 6.6,
+                  "familiar_no_remunerado": 3.88
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 4.91,
+                  "cuenta_propia": 19.06,
+                  "asalariado_sector_privado": 57.06,
+                  "asalariado_sector_publico": 13.75,
+                  "servicio_domestico": 4.04,
+                  "familiar_no_remunerado": 1.18
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 4.62,
+                  "cuenta_propia": 17.64,
+                  "asalariado_sector_privado": 60.39,
+                  "asalariado_sector_publico": 12.49,
+                  "servicio_domestico": 3.9,
+                  "familiar_no_remunerado": 0.96
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2013,
+        "etiqueta": "ASO 2012 → ASO 2013",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2012,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2012,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2013,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2013,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2013,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 83847,
+          "n_trayectorias_completas": 27752,
+          "pct_del_destino": 33.1,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 80.49,
+            "3": 62.89,
+            "4": 46.61,
+            "5": 33.1
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 55.04,
+              "td": 6.08,
+              "tp": 58.6,
+              "informalidad": null,
+              "edad_promedio": 43.8
+            },
+            "trayectorias": {
+              "to": 55.01,
+              "td": 5.39,
+              "tp": 58.15,
+              "informalidad": null,
+              "edad_promedio": 46.3
+            },
+            "brecha_pp": {
+              "to": -0.03,
+              "td": -0.69,
+              "tp": -0.45,
+              "informalidad": null,
+              "edad_promedio": 2.5
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 57.61,
+              "td": 5.95,
+              "tp": 61.25,
+              "informalidad": null,
+              "edad_promedio": 42.0
+            },
+            "trayectorias": {
+              "to": 57.25,
+              "td": 5.55,
+              "tp": 60.62,
+              "informalidad": null,
+              "edad_promedio": 44.2
+            },
+            "brecha_pp": {
+              "to": -0.36,
+              "td": -0.4,
+              "tp": -0.63,
+              "informalidad": null,
+              "edad_promedio": 2.2
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.1,
+          "cambios_de_estado_pct": {
+            "0": 68.1,
+            "1": 10.89,
+            "2": 14.31,
+            "3": 5.26,
+            "4": 1.44
+          },
+          "promedio_de_cambios": 0.61
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 240,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 10989,
+              "pct": 39.6
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 7902,
+              "pct": 28.47
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 417,
+              "pct": 1.5
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 382,
+              "pct": 1.38
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 365,
+              "pct": 1.32
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 362,
+              "pct": 1.3
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 361,
+              "pct": 1.3
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 340,
+              "pct": 1.23
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 324,
+              "pct": 1.17
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 316,
+              "pct": 1.14
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 316,
+              "pct": 1.14
+            },
+            {
+              "secuencia": "FFFOF",
+              "n": 231,
+              "pct": 0.83
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.13,
+          "paso_por_la_desocupacion_alguna_vez_pct": 11.19,
+          "razon_exposicion_sobre_foto": 3.57,
+          "desocupado_en_todos_los_puntos_pct": 0.03
+        },
+        "retencion_de_formalidad": {
+          "no_derivable": "`ocup_form` (formalidad) no está en los microdatos de la ENE en esta ventana: la variable aparece desde 2017. Sin ella en los cinco puntos no hay retención que medir."
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 10989,
+          "categorias_distintas_pct": {
+            "1": 73.05,
+            "2": 23.85,
+            "3": 3.0,
+            "4": 0.1
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 15267,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 85.4,
+            "desocupado": 3.16,
+            "fuera_de_la_fuerza_de_trabajo": 11.44
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.65,
+              "2": 6.94,
+              "3": 5.32,
+              "4": 4.11,
+              "5": 71.98
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 1779,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.65,
+            "origen_pct": {
+              "desde_desocupado": 22.54,
+              "desde_fuera_de_la_fuerza_de_trabajo": 77.46
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 2.14,
+                  "cuenta_propia": 38.73,
+                  "asalariado_sector_privado": 44.63,
+                  "asalariado_sector_publico": 3.26,
+                  "servicio_domestico": 6.24,
+                  "familiar_no_remunerado": 5.0
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.63,
+                  "cuenta_propia": 37.12,
+                  "asalariado_sector_privado": 47.27,
+                  "asalariado_sector_publico": 3.13,
+                  "servicio_domestico": 5.5,
+                  "familiar_no_remunerado": 5.34
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 4.99,
+                  "cuenta_propia": 19.5,
+                  "asalariado_sector_privado": 56.99,
+                  "asalariado_sector_publico": 14.0,
+                  "servicio_domestico": 3.26,
+                  "familiar_no_remunerado": 1.26
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 5.03,
+                  "cuenta_propia": 17.38,
+                  "asalariado_sector_privado": 59.59,
+                  "asalariado_sector_publico": 13.93,
+                  "servicio_domestico": 3.06,
+                  "familiar_no_remunerado": 1.0
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2014,
+        "etiqueta": "ASO 2013 → ASO 2014",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2013,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2013,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2014,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2014,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2014,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 84787,
+          "n_trayectorias_completas": 28766,
+          "pct_del_destino": 33.93,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 80.56,
+            "3": 63.57,
+            "4": 47.82,
+            "5": 33.93
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 55.19,
+              "td": 6.48,
+              "tp": 59.01,
+              "informalidad": null,
+              "edad_promedio": 44.1
+            },
+            "trayectorias": {
+              "to": 55.41,
+              "td": 5.52,
+              "tp": 58.65,
+              "informalidad": null,
+              "edad_promedio": 46.4
+            },
+            "brecha_pp": {
+              "to": 0.22,
+              "td": -0.96,
+              "tp": -0.36,
+              "informalidad": null,
+              "edad_promedio": 2.3
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 57.6,
+              "td": 6.56,
+              "tp": 61.65,
+              "informalidad": null,
+              "edad_promedio": 42.2
+            },
+            "trayectorias": {
+              "to": 56.86,
+              "td": 5.88,
+              "tp": 60.41,
+              "informalidad": null,
+              "edad_promedio": 44.3
+            },
+            "brecha_pp": {
+              "to": -0.74,
+              "td": -0.68,
+              "tp": -1.24,
+              "informalidad": null,
+              "edad_promedio": 2.1
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.87,
+          "cambios_de_estado_pct": {
+            "0": 68.87,
+            "1": 10.53,
+            "2": 13.99,
+            "3": 5.2,
+            "4": 1.4
+          },
+          "promedio_de_cambios": 0.6
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 239,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 11615,
+              "pct": 40.38
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 8177,
+              "pct": 28.43
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 457,
+              "pct": 1.59
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 386,
+              "pct": 1.34
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 376,
+              "pct": 1.31
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 366,
+              "pct": 1.27
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 363,
+              "pct": 1.26
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 356,
+              "pct": 1.24
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 356,
+              "pct": 1.24
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 331,
+              "pct": 1.15
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 296,
+              "pct": 1.03
+            },
+            {
+              "secuencia": "FFFOF",
+              "n": 239,
+              "pct": 0.83
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.24,
+          "paso_por_la_desocupacion_alguna_vez_pct": 10.81,
+          "razon_exposicion_sobre_foto": 3.34,
+          "desocupado_en_todos_los_puntos_pct": 0.07
+        },
+        "retencion_de_formalidad": {
+          "no_derivable": "`ocup_form` (formalidad) no está en los microdatos de la ENE en esta ventana: la variable aparece desde 2017. Sin ella en los cinco puntos no hay retención que medir."
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 11615,
+          "categorias_distintas_pct": {
+            "1": 72.24,
+            "2": 24.49,
+            "3": 3.13,
+            "4": 0.14
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 15940,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 85.73,
+            "desocupado": 2.97,
+            "fuera_de_la_fuerza_de_trabajo": 11.3
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.65,
+              "2": 6.27,
+              "3": 5.11,
+              "4": 4.11,
+              "5": 72.87
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 1857,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.65,
+            "origen_pct": {
+              "desde_desocupado": 24.99,
+              "desde_fuera_de_la_fuerza_de_trabajo": 75.01
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 2.15,
+                  "cuenta_propia": 38.72,
+                  "asalariado_sector_privado": 44.91,
+                  "asalariado_sector_publico": 3.72,
+                  "servicio_domestico": 6.25,
+                  "familiar_no_remunerado": 4.25
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 3.53,
+                  "cuenta_propia": 36.15,
+                  "asalariado_sector_privado": 47.19,
+                  "asalariado_sector_publico": 3.68,
+                  "servicio_domestico": 5.77,
+                  "familiar_no_remunerado": 3.68
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 4.86,
+                  "cuenta_propia": 20.85,
+                  "asalariado_sector_privado": 55.21,
+                  "asalariado_sector_publico": 14.46,
+                  "servicio_domestico": 3.29,
+                  "familiar_no_remunerado": 1.32
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 4.72,
+                  "cuenta_propia": 18.69,
+                  "asalariado_sector_privado": 58.91,
+                  "asalariado_sector_publico": 13.19,
+                  "servicio_domestico": 3.61,
+                  "familiar_no_remunerado": 0.87
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2015,
+        "etiqueta": "ASO 2014 → ASO 2015",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2014,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2014,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2015,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2015,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2015,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 83542,
+          "n_trayectorias_completas": 27684,
+          "pct_del_destino": 33.14,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 80.36,
+            "3": 62.48,
+            "4": 46.76,
+            "5": 33.14
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 54.94,
+              "td": 6.49,
+              "tp": 58.75,
+              "informalidad": null,
+              "edad_promedio": 44.5
+            },
+            "trayectorias": {
+              "to": 54.97,
+              "td": 5.69,
+              "tp": 58.29,
+              "informalidad": null,
+              "edad_promedio": 46.8
+            },
+            "brecha_pp": {
+              "to": 0.03,
+              "td": -0.8,
+              "tp": -0.46,
+              "informalidad": null,
+              "edad_promedio": 2.3
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 58.06,
+              "td": 6.45,
+              "tp": 62.06,
+              "informalidad": null,
+              "edad_promedio": 42.5
+            },
+            "trayectorias": {
+              "to": 58.39,
+              "td": 5.59,
+              "tp": 61.85,
+              "informalidad": null,
+              "edad_promedio": 44.2
+            },
+            "brecha_pp": {
+              "to": 0.33,
+              "td": -0.86,
+              "tp": -0.21,
+              "informalidad": null,
+              "edad_promedio": 1.7
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.27,
+          "cambios_de_estado_pct": {
+            "0": 68.27,
+            "1": 11.08,
+            "2": 13.95,
+            "3": 5.28,
+            "4": 1.42
+          },
+          "promedio_de_cambios": 0.61
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 243,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 11008,
+              "pct": 39.76
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 7876,
+              "pct": 28.45
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 438,
+              "pct": 1.58
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 418,
+              "pct": 1.51
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 360,
+              "pct": 1.3
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 351,
+              "pct": 1.27
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 330,
+              "pct": 1.19
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 327,
+              "pct": 1.18
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 323,
+              "pct": 1.17
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 319,
+              "pct": 1.15
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 306,
+              "pct": 1.11
+            },
+            {
+              "secuencia": "FFFOF",
+              "n": 247,
+              "pct": 0.89
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.32,
+          "paso_por_la_desocupacion_alguna_vez_pct": 11.18,
+          "razon_exposicion_sobre_foto": 3.37,
+          "desocupado_en_todos_los_puntos_pct": 0.05
+        },
+        "retencion_de_formalidad": {
+          "no_derivable": "`ocup_form` (formalidad) no está en los microdatos de la ENE en esta ventana: la variable aparece desde 2017. Sin ella en los cinco puntos no hay retención que medir."
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 11008,
+          "categorias_distintas_pct": {
+            "1": 73.44,
+            "2": 23.58,
+            "3": 2.84,
+            "4": 0.14
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 15219,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 85.74,
+            "desocupado": 3.13,
+            "fuera_de_la_fuerza_de_trabajo": 11.12
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.27,
+              "2": 6.91,
+              "3": 5.22,
+              "4": 4.28,
+              "5": 72.33
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 1715,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.27,
+            "origen_pct": {
+              "desde_desocupado": 22.68,
+              "desde_fuera_de_la_fuerza_de_trabajo": 77.32
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.52,
+                  "cuenta_propia": 40.99,
+                  "asalariado_sector_privado": 43.44,
+                  "asalariado_sector_publico": 3.97,
+                  "servicio_domestico": 5.77,
+                  "familiar_no_remunerado": 4.31
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.9,
+                  "cuenta_propia": 39.8,
+                  "asalariado_sector_privado": 43.6,
+                  "asalariado_sector_publico": 6.36,
+                  "servicio_domestico": 4.75,
+                  "familiar_no_remunerado": 3.59
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 4.73,
+                  "cuenta_propia": 19.44,
+                  "asalariado_sector_privado": 56.35,
+                  "asalariado_sector_publico": 14.83,
+                  "servicio_domestico": 3.55,
+                  "familiar_no_remunerado": 1.09
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 4.77,
+                  "cuenta_propia": 17.2,
+                  "asalariado_sector_privado": 59.54,
+                  "asalariado_sector_publico": 14.18,
+                  "servicio_domestico": 3.45,
+                  "familiar_no_remunerado": 0.86
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2016,
+        "etiqueta": "ASO 2015 → ASO 2016",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2015,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2015,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2016,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2016,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2016,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 82787,
+          "n_trayectorias_completas": 27925,
+          "pct_del_destino": 33.73,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 80.6,
+            "3": 63.41,
+            "4": 47.38,
+            "5": 33.73
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 55.18,
+              "td": 6.26,
+              "tp": 58.87,
+              "informalidad": null,
+              "edad_promedio": 45.1
+            },
+            "trayectorias": {
+              "to": 54.88,
+              "td": 5.56,
+              "tp": 58.11,
+              "informalidad": null,
+              "edad_promedio": 47.5
+            },
+            "brecha_pp": {
+              "to": -0.3,
+              "td": -0.7,
+              "tp": -0.76,
+              "informalidad": null,
+              "edad_promedio": 2.4
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 57.78,
+              "td": 6.68,
+              "tp": 61.91,
+              "informalidad": null,
+              "edad_promedio": 42.7
+            },
+            "trayectorias": {
+              "to": 57.52,
+              "td": 5.68,
+              "tp": 60.98,
+              "informalidad": null,
+              "edad_promedio": 44.8
+            },
+            "brecha_pp": {
+              "to": -0.26,
+              "td": -1.0,
+              "tp": -0.93,
+              "informalidad": null,
+              "edad_promedio": 2.1
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.44,
+          "cambios_de_estado_pct": {
+            "0": 68.44,
+            "1": 10.87,
+            "2": 14.14,
+            "3": 5.24,
+            "4": 1.31
+          },
+          "promedio_de_cambios": 0.6
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 238,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 11093,
+              "pct": 39.72
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 8004,
+              "pct": 28.66
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 428,
+              "pct": 1.53
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 399,
+              "pct": 1.43
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 367,
+              "pct": 1.31
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 354,
+              "pct": 1.27
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 343,
+              "pct": 1.23
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 335,
+              "pct": 1.2
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 328,
+              "pct": 1.17
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 324,
+              "pct": 1.16
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 324,
+              "pct": 1.16
+            },
+            {
+              "secuencia": "FFFOF",
+              "n": 256,
+              "pct": 0.92
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.23,
+          "paso_por_la_desocupacion_alguna_vez_pct": 11.16,
+          "razon_exposicion_sobre_foto": 3.45,
+          "desocupado_en_todos_los_puntos_pct": 0.05
+        },
+        "retencion_de_formalidad": {
+          "no_derivable": "`ocup_form` (formalidad) no está en los microdatos de la ENE en esta ventana: la variable aparece desde 2017. Sin ella en los cinco puntos no hay retención que medir."
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 11093,
+          "categorias_distintas_pct": {
+            "1": 73.08,
+            "2": 23.71,
+            "3": 3.13,
+            "4": 0.08
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 15324,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 85.28,
+            "desocupado": 3.48,
+            "fuera_de_la_fuerza_de_trabajo": 11.24
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.37,
+              "2": 6.94,
+              "3": 5.12,
+              "4": 4.18,
+              "5": 72.39
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 1742,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.37,
+            "origen_pct": {
+              "desde_desocupado": 23.65,
+              "desde_fuera_de_la_fuerza_de_trabajo": 76.35
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.66,
+                  "cuenta_propia": 39.9,
+                  "asalariado_sector_privado": 45.12,
+                  "asalariado_sector_publico": 4.13,
+                  "servicio_domestico": 4.71,
+                  "familiar_no_remunerado": 4.48
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.67,
+                  "cuenta_propia": 37.63,
+                  "asalariado_sector_privado": 48.48,
+                  "asalariado_sector_publico": 3.83,
+                  "servicio_domestico": 4.53,
+                  "familiar_no_remunerado": 3.86
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 4.72,
+                  "cuenta_propia": 19.62,
+                  "asalariado_sector_privado": 56.48,
+                  "asalariado_sector_publico": 14.89,
+                  "servicio_domestico": 3.25,
+                  "familiar_no_remunerado": 1.05
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 4.82,
+                  "cuenta_propia": 17.45,
+                  "asalariado_sector_privado": 58.75,
+                  "asalariado_sector_publico": 13.88,
+                  "servicio_domestico": 4.35,
+                  "familiar_no_remunerado": 0.76
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": null,
+                "n_con_formalidad_declarada": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2017,
+        "etiqueta": "ASO 2016 → ASO 2017",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2016,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2016,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2017,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2017,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2017,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 82487,
+          "n_trayectorias_completas": 27473,
+          "pct_del_destino": 33.31,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 79.95,
+            "3": 62.44,
+            "4": 46.6,
+            "5": 33.31
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 55.33,
+              "td": 6.75,
+              "tp": 59.34,
+              "informalidad": 30.8,
+              "edad_promedio": 45.4
+            },
+            "trayectorias": {
+              "to": 55.13,
+              "td": 5.79,
+              "tp": 58.51,
+              "informalidad": 33.38,
+              "edad_promedio": 47.9
+            },
+            "brecha_pp": {
+              "to": -0.2,
+              "td": -0.96,
+              "tp": -0.83,
+              "informalidad": 2.58,
+              "edad_promedio": 2.5
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 58.27,
+              "td": 6.98,
+              "tp": 62.65,
+              "informalidad": 28.96,
+              "edad_promedio": 43.0
+            },
+            "trayectorias": {
+              "to": 57.27,
+              "td": 6.48,
+              "tp": 61.23,
+              "informalidad": 30.81,
+              "edad_promedio": 45.3
+            },
+            "brecha_pp": {
+              "to": -1.0,
+              "td": -0.5,
+              "tp": -1.42,
+              "informalidad": 1.85,
+              "edad_promedio": 2.3
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.67,
+          "cambios_de_estado_pct": {
+            "0": 68.67,
+            "1": 10.56,
+            "2": 14.2,
+            "3": 5.25,
+            "4": 1.32
+          },
+          "promedio_de_cambios": 0.6
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 241,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 10934,
+              "pct": 39.8
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 7918,
+              "pct": 28.82
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 389,
+              "pct": 1.42
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 386,
+              "pct": 1.41
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 385,
+              "pct": 1.4
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 382,
+              "pct": 1.39
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 359,
+              "pct": 1.31
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 351,
+              "pct": 1.28
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 344,
+              "pct": 1.25
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 280,
+              "pct": 1.02
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 276,
+              "pct": 1.0
+            },
+            {
+              "secuencia": "FFFOF",
+              "n": 229,
+              "pct": 0.83
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.39,
+          "paso_por_la_desocupacion_alguna_vez_pct": 10.95,
+          "razon_exposicion_sobre_foto": 3.24,
+          "desocupado_en_todos_los_puntos_pct": 0.05
+        },
+        "retencion_de_formalidad": {
+          "no_derivable": "Nadie de esta ventana declara formalidad en los cinco puntos."
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 10934,
+          "categorias_distintas_pct": {
+            "1": 72.27,
+            "2": 24.56,
+            "3": 3.13,
+            "4": 0.05
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 15145,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 86.38,
+            "desocupado": 3.13,
+            "fuera_de_la_fuerza_de_trabajo": 10.49
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.4,
+              "2": 7.08,
+              "3": 5.43,
+              "4": 3.9,
+              "5": 72.2
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 1726,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.4,
+            "origen_pct": {
+              "desde_desocupado": 24.28,
+              "desde_fuera_de_la_fuerza_de_trabajo": 75.72
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 2.09,
+                  "cuenta_propia": 39.34,
+                  "asalariado_sector_privado": 46.06,
+                  "asalariado_sector_publico": 3.3,
+                  "servicio_domestico": 5.33,
+                  "familiar_no_remunerado": 3.88
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 67.44,
+                "n_con_formalidad_declarada": 1726
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.83,
+                  "cuenta_propia": 35.63,
+                  "asalariado_sector_privado": 51.64,
+                  "asalariado_sector_publico": 2.66,
+                  "servicio_domestico": 4.94,
+                  "familiar_no_remunerado": 3.29
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 62.24,
+                "n_con_formalidad_declarada": 1726
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 4.23,
+                  "cuenta_propia": 20.82,
+                  "asalariado_sector_privado": 55.28,
+                  "asalariado_sector_publico": 15.1,
+                  "servicio_domestico": 3.52,
+                  "familiar_no_remunerado": 1.05
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 23.85,
+                "n_con_formalidad_declarada": 10934
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 4.56,
+                  "cuenta_propia": 19.68,
+                  "asalariado_sector_privado": 57.34,
+                  "asalariado_sector_publico": 14.11,
+                  "servicio_domestico": 3.59,
+                  "familiar_no_remunerado": 0.71
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 22.02,
+                "n_con_formalidad_declarada": 10934
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2018,
+        "etiqueta": "ASO 2017 → ASO 2018",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2017,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2017,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2018,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2018,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2018,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 82929,
+          "n_trayectorias_completas": 28152,
+          "pct_del_destino": 33.95,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 80.77,
+            "3": 63.53,
+            "4": 47.99,
+            "5": 33.95
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 55.12,
+              "td": 7.0,
+              "tp": 59.27,
+              "informalidad": 30.9,
+              "edad_promedio": 45.6
+            },
+            "trayectorias": {
+              "to": 54.53,
+              "td": 6.3,
+              "tp": 58.2,
+              "informalidad": 32.64,
+              "edad_promedio": 48.2
+            },
+            "brecha_pp": {
+              "to": -0.59,
+              "td": -0.7,
+              "tp": -1.07,
+              "informalidad": 1.74,
+              "edad_promedio": 2.6
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 58.01,
+              "td": 7.41,
+              "tp": 62.65,
+              "informalidad": 28.55,
+              "edad_promedio": 43.1
+            },
+            "trayectorias": {
+              "to": 56.96,
+              "td": 6.96,
+              "tp": 61.22,
+              "informalidad": 30.15,
+              "edad_promedio": 45.3
+            },
+            "brecha_pp": {
+              "to": -1.05,
+              "td": -0.45,
+              "tp": -1.43,
+              "informalidad": 1.6,
+              "edad_promedio": 2.2
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.99,
+          "cambios_de_estado_pct": {
+            "0": 68.99,
+            "1": 10.79,
+            "2": 13.7,
+            "3": 5.16,
+            "4": 1.36
+          },
+          "promedio_de_cambios": 0.59
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 242,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 11173,
+              "pct": 39.69
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 8232,
+              "pct": 29.24
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 425,
+              "pct": 1.51
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 404,
+              "pct": 1.44
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 355,
+              "pct": 1.26
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 352,
+              "pct": 1.25
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 346,
+              "pct": 1.23
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 341,
+              "pct": 1.21
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 335,
+              "pct": 1.19
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 285,
+              "pct": 1.01
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 272,
+              "pct": 0.97
+            },
+            {
+              "secuencia": "OOFFF",
+              "n": 241,
+              "pct": 0.86
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.67,
+          "paso_por_la_desocupacion_alguna_vez_pct": 11.46,
+          "razon_exposicion_sobre_foto": 3.12,
+          "desocupado_en_todos_los_puntos_pct": 0.06
+        },
+        "retencion_de_formalidad": {
+          "nota": "Solo entre quienes están ocupados en los cinco puntos y declaran formalidad en todos: fuera del empleo la variable no existe, así que este bloque NO habla de quien entra o sale del empleo.",
+          "n": 11173,
+          "formal_en_todos_los_puntos_pct": 63.33,
+          "informal_en_todos_los_puntos_pct": 14.03,
+          "cambio_de_formalidad_alguna_vez_pct": 22.63,
+          "segun_el_primer_punto": {
+            "nota": "La asimetría es la lectura: las dos filas se comparan entre sí, no con el total.",
+            "desde_formal": {
+              "n": 8462,
+              "termina_formal_pct": 93.05,
+              "termina_informal_pct": 6.95
+            },
+            "desde_informal": {
+              "n": 2711,
+              "termina_formal_pct": 25.34,
+              "termina_informal_pct": 74.66
+            }
+          }
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 11173,
+          "categorias_distintas_pct": {
+            "1": 74.13,
+            "2": 22.82,
+            "3": 3.01,
+            "4": 0.04
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 15352,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 86.15,
+            "desocupado": 3.42,
+            "fuera_de_la_fuerza_de_trabajo": 10.43
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.1,
+              "2": 6.63,
+              "3": 5.35,
+              "4": 4.14,
+              "5": 72.78
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 1704,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.1,
+            "origen_pct": {
+              "desde_desocupado": 26.23,
+              "desde_fuera_de_la_fuerza_de_trabajo": 73.77
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.64,
+                  "cuenta_propia": 42.37,
+                  "asalariado_sector_privado": 44.84,
+                  "asalariado_sector_publico": 2.35,
+                  "servicio_domestico": 5.4,
+                  "familiar_no_remunerado": 3.4
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 65.9,
+                "n_con_formalidad_declarada": 1704
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.56,
+                  "cuenta_propia": 41.81,
+                  "asalariado_sector_privado": 46.73,
+                  "asalariado_sector_publico": 2.19,
+                  "servicio_domestico": 5.48,
+                  "familiar_no_remunerado": 2.22
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 64.74,
+                "n_con_formalidad_declarada": 1704
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 5.07,
+                  "cuenta_propia": 19.87,
+                  "asalariado_sector_privado": 55.46,
+                  "asalariado_sector_publico": 15.47,
+                  "servicio_domestico": 3.03,
+                  "familiar_no_remunerado": 1.09
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 23.38,
+                "n_con_formalidad_declarada": 11173
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 5.0,
+                  "cuenta_propia": 17.86,
+                  "asalariado_sector_privado": 58.78,
+                  "asalariado_sector_publico": 14.55,
+                  "servicio_domestico": 2.95,
+                  "familiar_no_remunerado": 0.87
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 20.94,
+                "n_con_formalidad_declarada": 11173
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2019,
+        "etiqueta": "ASO 2018 → ASO 2019",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2018,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2018,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2019,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2019,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2019,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 80201,
+          "n_trayectorias_completas": 15290,
+          "pct_del_destino": 19.06,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 69.81,
+            "3": 48.26,
+            "4": 32.59,
+            "5": 19.06
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 54.72,
+              "td": 6.65,
+              "tp": 58.62,
+              "informalidad": 30.75,
+              "edad_promedio": 46.0
+            },
+            "trayectorias": {
+              "to": 53.64,
+              "td": 5.16,
+              "tp": 56.55,
+              "informalidad": 35.5,
+              "edad_promedio": 49.1
+            },
+            "brecha_pp": {
+              "to": -1.08,
+              "td": -1.49,
+              "tp": -2.07,
+              "informalidad": 4.75,
+              "edad_promedio": 3.1
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 58.17,
+              "td": 7.14,
+              "tp": 62.65,
+              "informalidad": 28.56,
+              "edad_promedio": 43.3
+            },
+            "trayectorias": {
+              "to": 55.72,
+              "td": 6.09,
+              "tp": 59.33,
+              "informalidad": 33.87,
+              "edad_promedio": 46.3
+            },
+            "brecha_pp": {
+              "to": -2.45,
+              "td": -1.05,
+              "tp": -3.32,
+              "informalidad": 5.31,
+              "edad_promedio": 3.0
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.21,
+          "cambios_de_estado_pct": {
+            "0": 68.21,
+            "1": 10.47,
+            "2": 14.32,
+            "3": 5.54,
+            "4": 1.46
+          },
+          "promedio_de_cambios": 0.62
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 228,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 5937,
+              "pct": 38.83
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 4482,
+              "pct": 29.31
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 238,
+              "pct": 1.56
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 229,
+              "pct": 1.5
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 221,
+              "pct": 1.45
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 213,
+              "pct": 1.39
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 209,
+              "pct": 1.37
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 205,
+              "pct": 1.34
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 198,
+              "pct": 1.29
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 176,
+              "pct": 1.15
+            },
+            {
+              "secuencia": "FFFOF",
+              "n": 143,
+              "pct": 0.94
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 131,
+              "pct": 0.86
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 2.92,
+          "paso_por_la_desocupacion_alguna_vez_pct": 10.12,
+          "razon_exposicion_sobre_foto": 3.47,
+          "desocupado_en_todos_los_puntos_pct": 0.07
+        },
+        "retencion_de_formalidad": {
+          "nota": "Solo entre quienes están ocupados en los cinco puntos y declaran formalidad en todos: fuera del empleo la variable no existe, así que este bloque NO habla de quien entra o sale del empleo.",
+          "n": 5937,
+          "formal_en_todos_los_puntos_pct": 60.84,
+          "informal_en_todos_los_puntos_pct": 16.05,
+          "cambio_de_formalidad_alguna_vez_pct": 23.11,
+          "segun_el_primer_punto": {
+            "nota": "La asimetría es la lectura: las dos filas se comparan entre sí, no con el total.",
+            "desde_formal": {
+              "n": 4336,
+              "termina_formal_pct": 92.3,
+              "termina_informal_pct": 7.7
+            },
+            "desde_informal": {
+              "n": 1601,
+              "termina_formal_pct": 24.05,
+              "termina_informal_pct": 75.95
+            }
+          }
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 5937,
+          "categorias_distintas_pct": {
+            "1": 73.99,
+            "2": 23.13,
+            "3": 2.73,
+            "4": 0.15
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 8201,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 86.12,
+            "desocupado": 3.16,
+            "fuera_de_la_fuerza_de_trabajo": 10.72
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.85,
+              "2": 7.18,
+              "3": 4.54,
+              "4": 4.04,
+              "5": 72.39
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 972,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.85,
+            "origen_pct": {
+              "desde_desocupado": 22.74,
+              "desde_fuera_de_la_fuerza_de_trabajo": 77.26
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.95,
+                  "cuenta_propia": 43.42,
+                  "asalariado_sector_privado": 41.67,
+                  "asalariado_sector_publico": 2.98,
+                  "servicio_domestico": 5.86,
+                  "familiar_no_remunerado": 4.12
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 66.98,
+                "n_con_formalidad_declarada": 972
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.89,
+                  "cuenta_propia": 38.33,
+                  "asalariado_sector_privado": 48.35,
+                  "asalariado_sector_publico": 2.51,
+                  "servicio_domestico": 5.57,
+                  "familiar_no_remunerado": 3.34
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 66.94,
+                "n_con_formalidad_declarada": 972
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 4.92,
+                  "cuenta_propia": 22.01,
+                  "asalariado_sector_privado": 53.66,
+                  "asalariado_sector_publico": 15.19,
+                  "servicio_domestico": 2.93,
+                  "familiar_no_remunerado": 1.28
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 26.11,
+                "n_con_formalidad_declarada": 5937
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 4.0,
+                  "cuenta_propia": 20.52,
+                  "asalariado_sector_privado": 56.22,
+                  "asalariado_sector_publico": 15.98,
+                  "servicio_domestico": 2.49,
+                  "familiar_no_remunerado": 0.79
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 23.91,
+                "n_con_formalidad_declarada": 5937
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2020,
+        "etiqueta": "ASO 2019 → ASO 2020",
+        "enlace": {
+          "n_muestra_destino": 58956,
+          "n_trayectorias_completas": 0,
+          "pct_del_destino": 0.0,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 66.41,
+            "3": 50.95,
+            "4": 15.52,
+            "5": 0.0
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": null,
+        "estabilidad": null,
+        "secuencias": null
+      },
+      {
+        "ano": 2021,
+        "etiqueta": "ASO 2020 → ASO 2021",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2020,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2020,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2021,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2021,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2021,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 84489,
+          "n_trayectorias_completas": 10402,
+          "pct_del_destino": 12.31,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 77.09,
+            "3": 61.62,
+            "4": 21.1,
+            "5": 12.31
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 46.96,
+              "td": 7.16,
+              "tp": 50.58,
+              "informalidad": 30.31,
+              "edad_promedio": 46.5
+            },
+            "trayectorias": {
+              "to": 45.6,
+              "td": 6.91,
+              "tp": 48.98,
+              "informalidad": 27.35,
+              "edad_promedio": 48.0
+            },
+            "brecha_pp": {
+              "to": -1.36,
+              "td": -0.25,
+              "tp": -1.6,
+              "informalidad": -2.96,
+              "edad_promedio": 1.5
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 52.97,
+              "td": 8.08,
+              "tp": 57.62,
+              "informalidad": 27.93,
+              "edad_promedio": 43.8
+            },
+            "trayectorias": {
+              "to": 50.34,
+              "td": 7.69,
+              "tp": 54.53,
+              "informalidad": 24.46,
+              "edad_promedio": 45.4
+            },
+            "brecha_pp": {
+              "to": -2.63,
+              "td": -0.39,
+              "tp": -3.09,
+              "informalidad": -3.47,
+              "edad_promedio": 1.6
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.82,
+          "cambios_de_estado_pct": {
+            "0": 68.82,
+            "1": 11.51,
+            "2": 13.18,
+            "3": 5.15,
+            "4": 1.34
+          },
+          "promedio_de_cambios": 0.59
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 224,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "FFFFF",
+              "n": 3973,
+              "pct": 38.19
+            },
+            {
+              "secuencia": "OOOOO",
+              "n": 3166,
+              "pct": 30.44
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 192,
+              "pct": 1.85
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 140,
+              "pct": 1.35
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 133,
+              "pct": 1.28
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 129,
+              "pct": 1.24
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 117,
+              "pct": 1.12
+            },
+            {
+              "secuencia": "FFOOO",
+              "n": 106,
+              "pct": 1.02
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 99,
+              "pct": 0.95
+            },
+            {
+              "secuencia": "DOOOO",
+              "n": 95,
+              "pct": 0.91
+            },
+            {
+              "secuencia": "OOOFF",
+              "n": 93,
+              "pct": 0.89
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 87,
+              "pct": 0.84
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.38,
+          "paso_por_la_desocupacion_alguna_vez_pct": 12.16,
+          "razon_exposicion_sobre_foto": 3.59,
+          "desocupado_en_todos_los_puntos_pct": 0.19
+        },
+        "retencion_de_formalidad": {
+          "nota": "Solo entre quienes están ocupados en los cinco puntos y declaran formalidad en todos: fuera del empleo la variable no existe, así que este bloque NO habla de quien entra o sale del empleo.",
+          "n": 3166,
+          "formal_en_todos_los_puntos_pct": 73.63,
+          "informal_en_todos_los_puntos_pct": 9.0,
+          "cambio_de_formalidad_alguna_vez_pct": 17.37,
+          "segun_el_primer_punto": {
+            "nota": "La asimetría es la lectura: las dos filas se comparan entre sí, no con el total.",
+            "desde_formal": {
+              "n": 2625,
+              "termina_formal_pct": 95.5,
+              "termina_informal_pct": 4.5
+            },
+            "desde_informal": {
+              "n": 541,
+              "termina_formal_pct": 36.04,
+              "termina_informal_pct": 63.96
+            }
+          }
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 3166,
+          "categorias_distintas_pct": {
+            "1": 79.5,
+            "2": 18.57,
+            "3": 1.83,
+            "4": 0.09
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 4743,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 78.26,
+            "desocupado": 5.59,
+            "fuera_de_la_fuerza_de_trabajo": 16.15
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 13.73,
+              "2": 7.59,
+              "3": 5.88,
+              "4": 6.05,
+              "5": 66.75
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 651,
+            "pct_de_los_ocupados_del_ultimo_punto": 13.73,
+            "origen_pct": {
+              "desde_desocupado": 22.89,
+              "desde_fuera_de_la_fuerza_de_trabajo": 77.11
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.84,
+                  "cuenta_propia": 40.4,
+                  "asalariado_sector_privado": 45.31,
+                  "asalariado_sector_publico": 3.23,
+                  "servicio_domestico": 6.3,
+                  "familiar_no_remunerado": 2.92
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 61.6,
+                "n_con_formalidad_declarada": 651
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 2.82,
+                  "cuenta_propia": 41.27,
+                  "asalariado_sector_privado": 45.7,
+                  "asalariado_sector_publico": 3.39,
+                  "servicio_domestico": 5.08,
+                  "familiar_no_remunerado": 1.74
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 56.6,
+                "n_con_formalidad_declarada": 651
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 3.57,
+                  "cuenta_propia": 13.42,
+                  "asalariado_sector_privado": 57.96,
+                  "asalariado_sector_publico": 22.27,
+                  "servicio_domestico": 2.31,
+                  "familiar_no_remunerado": 0.47
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 14.66,
+                "n_con_formalidad_declarada": 3166
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 2.88,
+                  "cuenta_propia": 12.08,
+                  "asalariado_sector_privado": 63.41,
+                  "asalariado_sector_publico": 19.27,
+                  "servicio_domestico": 2.07,
+                  "familiar_no_remunerado": 0.28
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 13.56,
+                "n_con_formalidad_declarada": 3166
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2022,
+        "etiqueta": "ASO 2021 → ASO 2022",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2021,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2021,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2022,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2022,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2022,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 76458,
+          "n_trayectorias_completas": 12447,
+          "pct_del_destino": 16.28,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 67.27,
+            "3": 44.03,
+            "4": 25.6,
+            "5": 16.28
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 49.1,
+              "td": 7.32,
+              "tp": 52.97,
+              "informalidad": 31.1,
+              "edad_promedio": 46.8
+            },
+            "trayectorias": {
+              "to": 46.22,
+              "td": 6.23,
+              "tp": 49.29,
+              "informalidad": 32.56,
+              "edad_promedio": 49.4
+            },
+            "brecha_pp": {
+              "to": -2.88,
+              "td": -1.09,
+              "tp": -3.68,
+              "informalidad": 1.46,
+              "edad_promedio": 2.6
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 55.02,
+              "td": 7.97,
+              "tp": 59.78,
+              "informalidad": 27.67,
+              "edad_promedio": 44.1
+            },
+            "trayectorias": {
+              "to": 50.32,
+              "td": 7.11,
+              "tp": 54.17,
+              "informalidad": 30.01,
+              "edad_promedio": 47.0
+            },
+            "brecha_pp": {
+              "to": -4.7,
+              "td": -0.86,
+              "tp": -5.61,
+              "informalidad": 2.34,
+              "edad_promedio": 2.9
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 69.02,
+          "cambios_de_estado_pct": {
+            "0": 69.02,
+            "1": 10.75,
+            "2": 13.3,
+            "3": 5.54,
+            "4": 1.38
+          },
+          "promedio_de_cambios": 0.6
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 227,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "FFFFF",
+              "n": 4701,
+              "pct": 37.77
+            },
+            {
+              "secuencia": "OOOOO",
+              "n": 3878,
+              "pct": 31.16
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 204,
+              "pct": 1.64
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 169,
+              "pct": 1.36
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 160,
+              "pct": 1.29
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 156,
+              "pct": 1.25
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 142,
+              "pct": 1.14
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 140,
+              "pct": 1.12
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 133,
+              "pct": 1.07
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 129,
+              "pct": 1.04
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 124,
+              "pct": 1.0
+            },
+            {
+              "secuencia": "OOFFF",
+              "n": 114,
+              "pct": 0.92
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.07,
+          "paso_por_la_desocupacion_alguna_vez_pct": 11.28,
+          "razon_exposicion_sobre_foto": 3.68,
+          "desocupado_en_todos_los_puntos_pct": 0.1
+        },
+        "retencion_de_formalidad": {
+          "nota": "Solo entre quienes están ocupados en los cinco puntos y declaran formalidad en todos: fuera del empleo la variable no existe, así que este bloque NO habla de quien entra o sale del empleo.",
+          "n": 3878,
+          "formal_en_todos_los_puntos_pct": 65.47,
+          "informal_en_todos_los_puntos_pct": 13.95,
+          "cambio_de_formalidad_alguna_vez_pct": 20.58,
+          "segun_el_primer_punto": {
+            "nota": "La asimetría es la lectura: las dos filas se comparan entre sí, no con el total.",
+            "desde_formal": {
+              "n": 2952,
+              "termina_formal_pct": 93.43,
+              "termina_informal_pct": 6.57
+            },
+            "desde_informal": {
+              "n": 926,
+              "termina_formal_pct": 27.32,
+              "termina_informal_pct": 72.68
+            }
+          }
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 3878,
+          "categorias_distintas_pct": {
+            "1": 75.84,
+            "2": 21.69,
+            "3": 2.4,
+            "4": 0.08
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 5753,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 81.89,
+            "desocupado": 3.77,
+            "fuera_de_la_fuerza_de_trabajo": 14.34
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 12.6,
+              "2": 8.5,
+              "3": 6.66,
+              "4": 4.83,
+              "5": 67.41
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 725,
+            "pct_de_los_ocupados_del_ultimo_punto": 12.6,
+            "origen_pct": {
+              "desde_desocupado": 23.59,
+              "desde_fuera_de_la_fuerza_de_trabajo": 76.41
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.66,
+                  "cuenta_propia": 41.38,
+                  "asalariado_sector_privado": 43.72,
+                  "asalariado_sector_publico": 5.93,
+                  "servicio_domestico": 4.14,
+                  "familiar_no_remunerado": 3.17
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 66.34,
+                "n_con_formalidad_declarada": 725
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.74,
+                  "cuenta_propia": 40.07,
+                  "asalariado_sector_privado": 46.74,
+                  "asalariado_sector_publico": 5.42,
+                  "servicio_domestico": 3.44,
+                  "familiar_no_remunerado": 2.59
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 66.04,
+                "n_con_formalidad_declarada": 725
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 3.04,
+                  "cuenta_propia": 19.55,
+                  "asalariado_sector_privado": 54.8,
+                  "asalariado_sector_publico": 18.23,
+                  "servicio_domestico": 3.61,
+                  "familiar_no_remunerado": 0.77
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 22.36,
+                "n_con_formalidad_declarada": 3878
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 2.72,
+                  "cuenta_propia": 17.14,
+                  "asalariado_sector_privado": 59.8,
+                  "asalariado_sector_publico": 16.67,
+                  "servicio_domestico": 3.08,
+                  "familiar_no_remunerado": 0.59
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 20.2,
+                "n_con_formalidad_declarada": 3878
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2023,
+        "etiqueta": "ASO 2022 → ASO 2023",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2022,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2022,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2023,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2023,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2023,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 83398,
+          "n_trayectorias_completas": 12401,
+          "pct_del_destino": 14.87,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 68.48,
+            "3": 43.51,
+            "4": 26.66,
+            "5": 14.87
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 50.35,
+              "td": 8.47,
+              "tp": 55.01,
+              "informalidad": 30.49,
+              "edad_promedio": 47.0
+            },
+            "trayectorias": {
+              "to": 46.59,
+              "td": 8.18,
+              "tp": 50.75,
+              "informalidad": 31.27,
+              "edad_promedio": 50.2
+            },
+            "brecha_pp": {
+              "to": -3.76,
+              "td": -0.29,
+              "tp": -4.26,
+              "informalidad": 0.78,
+              "edad_promedio": 3.2
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 55.64,
+              "td": 8.89,
+              "tp": 61.07,
+              "informalidad": 27.04,
+              "edad_promedio": 44.4
+            },
+            "trayectorias": {
+              "to": 50.72,
+              "td": 8.71,
+              "tp": 55.56,
+              "informalidad": 28.31,
+              "edad_promedio": 47.9
+            },
+            "brecha_pp": {
+              "to": -4.92,
+              "td": -0.18,
+              "tp": -5.51,
+              "informalidad": 1.27,
+              "edad_promedio": 3.5
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.7,
+          "cambios_de_estado_pct": {
+            "0": 68.7,
+            "1": 11.08,
+            "2": 13.51,
+            "3": 5.35,
+            "4": 1.36
+          },
+          "promedio_de_cambios": 0.6
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 229,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "FFFFF",
+              "n": 4533,
+              "pct": 36.55
+            },
+            {
+              "secuencia": "OOOOO",
+              "n": 3971,
+              "pct": 32.02
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 194,
+              "pct": 1.56
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 168,
+              "pct": 1.35
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 154,
+              "pct": 1.24
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 146,
+              "pct": 1.18
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 141,
+              "pct": 1.14
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 140,
+              "pct": 1.13
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 122,
+              "pct": 0.98
+            },
+            {
+              "secuencia": "OOFFF",
+              "n": 113,
+              "pct": 0.91
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 112,
+              "pct": 0.9
+            },
+            {
+              "secuencia": "OOOFF",
+              "n": 108,
+              "pct": 0.87
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 4.15,
+          "paso_por_la_desocupacion_alguna_vez_pct": 12.56,
+          "razon_exposicion_sobre_foto": 3.02,
+          "desocupado_en_todos_los_puntos_pct": 0.13
+        },
+        "retencion_de_formalidad": {
+          "nota": "Solo entre quienes están ocupados en los cinco puntos y declaran formalidad en todos: fuera del empleo la variable no existe, así que este bloque NO habla de quien entra o sale del empleo.",
+          "n": 3971,
+          "formal_en_todos_los_puntos_pct": 67.77,
+          "informal_en_todos_los_puntos_pct": 13.02,
+          "cambio_de_formalidad_alguna_vez_pct": 19.21,
+          "segun_el_primer_punto": {
+            "nota": "La asimetría es la lectura: las dos filas se comparan entre sí, no con el total.",
+            "desde_formal": {
+              "n": 3092,
+              "termina_formal_pct": 93.82,
+              "termina_informal_pct": 6.18
+            },
+            "desde_informal": {
+              "n": 879,
+              "termina_formal_pct": 25.26,
+              "termina_informal_pct": 74.74
+            }
+          }
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 3971,
+          "categorias_distintas_pct": {
+            "1": 77.08,
+            "2": 20.25,
+            "3": 2.57,
+            "4": 0.1
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 5778,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 84.49,
+            "desocupado": 3.51,
+            "fuera_de_la_fuerza_de_trabajo": 11.99
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 13.31,
+              "2": 7.67,
+              "3": 6.54,
+              "4": 3.76,
+              "5": 68.73
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 769,
+            "pct_de_los_ocupados_del_ultimo_punto": 13.31,
+            "origen_pct": {
+              "desde_desocupado": 25.75,
+              "desde_fuera_de_la_fuerza_de_trabajo": 74.25
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.82,
+                  "cuenta_propia": 41.87,
+                  "asalariado_sector_privado": 45.77,
+                  "asalariado_sector_publico": 4.03,
+                  "servicio_domestico": 3.77,
+                  "familiar_no_remunerado": 2.73
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 62.68,
+                "n_con_formalidad_declarada": 769
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.48,
+                  "cuenta_propia": 41.54,
+                  "asalariado_sector_privado": 46.23,
+                  "asalariado_sector_publico": 4.37,
+                  "servicio_domestico": 4.04,
+                  "familiar_no_remunerado": 2.34
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 61.17,
+                "n_con_formalidad_declarada": 769
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 3.3,
+                  "cuenta_propia": 17.98,
+                  "asalariado_sector_privado": 57.67,
+                  "asalariado_sector_publico": 18.56,
+                  "servicio_domestico": 2.06,
+                  "familiar_no_remunerado": 0.43
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 21.35,
+                "n_con_formalidad_declarada": 3971
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 3.15,
+                  "cuenta_propia": 16.15,
+                  "asalariado_sector_privado": 62.19,
+                  "asalariado_sector_publico": 16.54,
+                  "servicio_domestico": 1.7,
+                  "familiar_no_remunerado": 0.27
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 18.32,
+                "n_con_formalidad_declarada": 3971
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2024,
+        "etiqueta": "ASO 2023 → ASO 2024",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2023,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2023,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2024,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2024,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2024,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 77603,
+          "n_trayectorias_completas": 13220,
+          "pct_del_destino": 17.04,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 69.68,
+            "3": 46.61,
+            "4": 29.03,
+            "5": 17.04
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 51.57,
+              "td": 8.37,
+              "tp": 56.28,
+              "informalidad": 30.85,
+              "edad_promedio": 47.1
+            },
+            "trayectorias": {
+              "to": 50.35,
+              "td": 7.17,
+              "tp": 54.24,
+              "informalidad": 32.12,
+              "edad_promedio": 49.7
+            },
+            "brecha_pp": {
+              "to": -1.22,
+              "td": -1.2,
+              "tp": -2.04,
+              "informalidad": 1.27,
+              "edad_promedio": 2.6
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 56.33,
+              "td": 8.58,
+              "tp": 61.62,
+              "informalidad": 27.05,
+              "edad_promedio": 44.7
+            },
+            "trayectorias": {
+              "to": 54.98,
+              "td": 7.42,
+              "tp": 59.38,
+              "informalidad": 26.91,
+              "edad_promedio": 47.1
+            },
+            "brecha_pp": {
+              "to": -1.35,
+              "td": -1.16,
+              "tp": -2.24,
+              "informalidad": -0.14,
+              "edad_promedio": 2.4
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 68.79,
+          "cambios_de_estado_pct": {
+            "0": 68.79,
+            "1": 10.6,
+            "2": 13.34,
+            "3": 5.68,
+            "4": 1.59
+          },
+          "promedio_de_cambios": 0.61
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 237,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 4739,
+              "pct": 35.85
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 4341,
+              "pct": 32.84
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 168,
+              "pct": 1.27
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 167,
+              "pct": 1.26
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 158,
+              "pct": 1.2
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 158,
+              "pct": 1.2
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 151,
+              "pct": 1.14
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 149,
+              "pct": 1.13
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 143,
+              "pct": 1.08
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 127,
+              "pct": 0.96
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 127,
+              "pct": 0.96
+            },
+            {
+              "secuencia": "OOFFF",
+              "n": 121,
+              "pct": 0.92
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 3.89,
+          "paso_por_la_desocupacion_alguna_vez_pct": 13.46,
+          "razon_exposicion_sobre_foto": 3.46,
+          "desocupado_en_todos_los_puntos_pct": 0.11
+        },
+        "retencion_de_formalidad": {
+          "nota": "Solo entre quienes están ocupados en los cinco puntos y declaran formalidad en todos: fuera del empleo la variable no existe, así que este bloque NO habla de quien entra o sale del empleo.",
+          "n": 4739,
+          "formal_en_todos_los_puntos_pct": 66.93,
+          "informal_en_todos_los_puntos_pct": 14.12,
+          "cambio_de_formalidad_alguna_vez_pct": 18.95,
+          "segun_el_primer_punto": {
+            "nota": "La asimetría es la lectura: las dos filas se comparan entre sí, no con el total.",
+            "desde_formal": {
+              "n": 3668,
+              "termina_formal_pct": 92.97,
+              "termina_informal_pct": 7.03
+            },
+            "desde_informal": {
+              "n": 1071,
+              "termina_formal_pct": 24.74,
+              "termina_informal_pct": 75.26
+            }
+          }
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 4739,
+          "categorias_distintas_pct": {
+            "1": 78.48,
+            "2": 19.27,
+            "3": 2.22,
+            "4": 0.04
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 6656,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 85.1,
+            "desocupado": 4.36,
+            "fuera_de_la_fuerza_de_trabajo": 10.55
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 12.74,
+              "2": 6.94,
+              "3": 5.2,
+              "4": 3.92,
+              "5": 71.2
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 848,
+            "pct_de_los_ocupados_del_ultimo_punto": 12.74,
+            "origen_pct": {
+              "desde_desocupado": 27.0,
+              "desde_fuera_de_la_fuerza_de_trabajo": 73.0
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 2.0,
+                  "cuenta_propia": 42.81,
+                  "asalariado_sector_privado": 44.1,
+                  "asalariado_sector_publico": 4.36,
+                  "servicio_domestico": 4.36,
+                  "familiar_no_remunerado": 2.36
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 65.09,
+                "n_con_formalidad_declarada": 848
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.43,
+                  "cuenta_propia": 39.01,
+                  "asalariado_sector_privado": 50.61,
+                  "asalariado_sector_publico": 3.83,
+                  "servicio_domestico": 3.52,
+                  "familiar_no_remunerado": 1.6
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 58.75,
+                "n_con_formalidad_declarada": 848
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 3.17,
+                  "cuenta_propia": 18.32,
+                  "asalariado_sector_privado": 57.19,
+                  "asalariado_sector_publico": 18.02,
+                  "servicio_domestico": 2.7,
+                  "familiar_no_remunerado": 0.61
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 22.45,
+                "n_con_formalidad_declarada": 4739
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 2.57,
+                  "cuenta_propia": 15.88,
+                  "asalariado_sector_privado": 61.56,
+                  "asalariado_sector_publico": 17.5,
+                  "servicio_domestico": 2.18,
+                  "familiar_no_remunerado": 0.32
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 18.64,
+                "n_con_formalidad_declarada": 4739
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2025,
+        "etiqueta": "ASO 2024 → ASO 2025",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2024,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2024,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2025,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2025,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2025,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 79836,
+          "n_trayectorias_completas": 13950,
+          "pct_del_destino": 17.47,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 71.36,
+            "3": 48.94,
+            "4": 30.9,
+            "5": 17.47
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 51.53,
+              "td": 8.39,
+              "tp": 56.25,
+              "informalidad": 29.9,
+              "edad_promedio": 47.2
+            },
+            "trayectorias": {
+              "to": 49.0,
+              "td": 8.29,
+              "tp": 53.43,
+              "informalidad": 30.66,
+              "edad_promedio": 50.1
+            },
+            "brecha_pp": {
+              "to": -2.53,
+              "td": -0.1,
+              "tp": -2.82,
+              "informalidad": 0.76,
+              "edad_promedio": 2.9
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 56.66,
+              "td": 8.45,
+              "tp": 61.88,
+              "informalidad": 26.2,
+              "edad_promedio": 45.0
+            },
+            "trayectorias": {
+              "to": 52.97,
+              "td": 8.92,
+              "tp": 58.16,
+              "informalidad": 27.26,
+              "edad_promedio": 48.0
+            },
+            "brecha_pp": {
+              "to": -3.69,
+              "td": 0.47,
+              "tp": -3.72,
+              "informalidad": 1.06,
+              "edad_promedio": 3.0
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 69.45,
+          "cambios_de_estado_pct": {
+            "0": 69.45,
+            "1": 10.82,
+            "2": 13.15,
+            "3": 5.25,
+            "4": 1.33
+          },
+          "promedio_de_cambios": 0.58
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 237,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 4921,
+              "pct": 35.28
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 4738,
+              "pct": 33.96
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 198,
+              "pct": 1.42
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 168,
+              "pct": 1.2
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 166,
+              "pct": 1.19
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 161,
+              "pct": 1.15
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 153,
+              "pct": 1.1
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 138,
+              "pct": 0.99
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 131,
+              "pct": 0.94
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 128,
+              "pct": 0.92
+            },
+            {
+              "secuencia": "OOFFF",
+              "n": 122,
+              "pct": 0.87
+            },
+            {
+              "secuencia": "DOOOO",
+              "n": 115,
+              "pct": 0.82
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 4.43,
+          "paso_por_la_desocupacion_alguna_vez_pct": 13.58,
+          "razon_exposicion_sobre_foto": 3.07,
+          "desocupado_en_todos_los_puntos_pct": 0.21
+        },
+        "retencion_de_formalidad": {
+          "nota": "Solo entre quienes están ocupados en los cinco puntos y declaran formalidad en todos: fuera del empleo la variable no existe, así que este bloque NO habla de quien entra o sale del empleo.",
+          "n": 4921,
+          "formal_en_todos_los_puntos_pct": 68.36,
+          "informal_en_todos_los_puntos_pct": 12.31,
+          "cambio_de_formalidad_alguna_vez_pct": 19.33,
+          "segun_el_primer_punto": {
+            "nota": "La asimetría es la lectura: las dos filas se comparan entre sí, no con el total.",
+            "desde_formal": {
+              "n": 3831,
+              "termina_formal_pct": 94.07,
+              "termina_informal_pct": 5.93
+            },
+            "desde_informal": {
+              "n": 1090,
+              "termina_formal_pct": 25.78,
+              "termina_informal_pct": 74.22
+            }
+          }
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 4921,
+          "categorias_distintas_pct": {
+            "1": 78.58,
+            "2": 19.04,
+            "3": 2.32,
+            "4": 0.06
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 6836,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 85.33,
+            "desocupado": 4.18,
+            "fuera_de_la_fuerza_de_trabajo": 10.49
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.4,
+              "2": 7.3,
+              "3": 5.18,
+              "4": 4.14,
+              "5": 71.99
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 779,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.4,
+            "origen_pct": {
+              "desde_desocupado": 32.22,
+              "desde_fuera_de_la_fuerza_de_trabajo": 67.78
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 2.05,
+                  "cuenta_propia": 41.46,
+                  "asalariado_sector_privado": 45.31,
+                  "asalariado_sector_publico": 3.98,
+                  "servicio_domestico": 4.24,
+                  "familiar_no_remunerado": 2.95
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 67.39,
+                "n_con_formalidad_declarada": 779
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.27,
+                  "cuenta_propia": 39.91,
+                  "asalariado_sector_privado": 48.47,
+                  "asalariado_sector_publico": 5.14,
+                  "servicio_domestico": 3.07,
+                  "familiar_no_remunerado": 2.15
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 64.2,
+                "n_con_formalidad_declarada": 779
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 3.05,
+                  "cuenta_propia": 16.83,
+                  "asalariado_sector_privado": 59.68,
+                  "asalariado_sector_publico": 17.03,
+                  "servicio_domestico": 2.95,
+                  "familiar_no_remunerado": 0.47
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 21.05,
+                "n_con_formalidad_declarada": 4921
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 2.92,
+                  "cuenta_propia": 15.45,
+                  "asalariado_sector_privado": 62.91,
+                  "asalariado_sector_publico": 15.91,
+                  "servicio_domestico": 2.52,
+                  "familiar_no_remunerado": 0.29
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 18.91,
+                "n_con_formalidad_declarada": 4921
+              }
+            }
+          }
+        }
+      },
+      {
+        "ano": 2026,
+        "etiqueta": "ASO 2025 → ASO 2026",
+        "puntos": [
+          {
+            "p": 0,
+            "ano": 2025,
+            "desfase_en_meses": 12,
+            "mes_central": 9
+          },
+          {
+            "p": 1,
+            "ano": 2025,
+            "desfase_en_meses": 9,
+            "mes_central": 12
+          },
+          {
+            "p": 2,
+            "ano": 2026,
+            "desfase_en_meses": 6,
+            "mes_central": 3
+          },
+          {
+            "p": 3,
+            "ano": 2026,
+            "desfase_en_meses": 3,
+            "mes_central": 6
+          },
+          {
+            "p": 4,
+            "ano": 2026,
+            "desfase_en_meses": 0,
+            "mes_central": 9
+          }
+        ],
+        "enlace": {
+          "n_muestra_destino": 80927,
+          "n_trayectorias_completas": 15445,
+          "pct_del_destino": 19.09,
+          "intervalo": "cinco puntos separados por exactamente tres meses, buscados por desfase sobre (`idrph`, mes de entrevista) y no supuestos",
+          "permanencia_por_puntos_exigidos_pct": {
+            "2": 71.51,
+            "3": 50.33,
+            "4": 32.57,
+            "5": 19.09
+          },
+          "nota_de_cobertura": "Una persona puede haber sido entrevistada en los cinco puntos y no tener trayectoria completa: el módulo de actividad de la ENE empieza a los 15 años, así que quien cumplió 15 durante la ventana queda sin estado en los puntos previos. No es pérdida de enlace, es el universo de la encuesta."
+        },
+        "sesgo_de_la_submuestra": {
+          "nota": "Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con trayectoria completa, contra la muestra completa del mismo trimestre. Es la dirección y el tamaño del sesgo, no una corrección aplicable.",
+          "sin_ponderar": {
+            "muestra_completa": {
+              "to": 50.68,
+              "td": 9.78,
+              "tp": 56.17,
+              "informalidad": 30.35,
+              "edad_promedio": 47.5
+            },
+            "trayectorias": {
+              "to": 49.04,
+              "td": 9.24,
+              "tp": 54.04,
+              "informalidad": 29.87,
+              "edad_promedio": 49.8
+            },
+            "brecha_pp": {
+              "to": -1.64,
+              "td": -0.54,
+              "tp": -2.13,
+              "informalidad": -0.48,
+              "edad_promedio": 2.3
+            }
+          },
+          "ponderado_por_fact_cal": {
+            "muestra_completa": {
+              "to": 55.96,
+              "td": 9.98,
+              "tp": 62.16,
+              "informalidad": 27.0,
+              "edad_promedio": 45.3
+            },
+            "trayectorias": {
+              "to": 53.84,
+              "td": 9.24,
+              "tp": 59.32,
+              "informalidad": 25.56,
+              "edad_promedio": 47.7
+            },
+            "brecha_pp": {
+              "to": -2.12,
+              "td": -0.74,
+              "tp": -2.84,
+              "informalidad": -1.44,
+              "edad_promedio": 2.4
+            }
+          },
+          "fact_cal_no_corrige": "Comparar las dos brechas: `fact_cal` es un ponderador TRANSVERSAL calibrado a la muestra completa del trimestre, no a quien permanece doce meses. Aplicarlo a la submuestra no cierra la brecha. Por eso las cifras de este bloque se leen como ESTRUCTURA de transiciones y nunca como niveles: para niveles está la evidencia transversal de la capa.",
+          "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años."
+        },
+        "estabilidad": {
+          "nota": "Un par origen-destino no distingue a quien no se movió de quien volvió al mismo estado: la secuencia sí.",
+          "mismo_estado_en_todos_los_puntos_pct": 69.25,
+          "cambios_de_estado_pct": {
+            "0": 69.25,
+            "1": 10.79,
+            "2": 13.31,
+            "3": 5.21,
+            "4": 1.44
+          },
+          "promedio_de_cambios": 0.59
+        },
+        "secuencias": {
+          "nota": "El primer carácter es el punto más antiguo y el último el trimestre del release. Se publican las más frecuentes, no las 243 posibles.",
+          "distintas_observadas": 239,
+          "posibles": 243,
+          "mas_frecuentes": [
+            {
+              "secuencia": "OOOOO",
+              "n": 5524,
+              "pct": 35.77
+            },
+            {
+              "secuencia": "FFFFF",
+              "n": 5143,
+              "pct": 33.3
+            },
+            {
+              "secuencia": "OFFFF",
+              "n": 230,
+              "pct": 1.49
+            },
+            {
+              "secuencia": "OOOOF",
+              "n": 205,
+              "pct": 1.33
+            },
+            {
+              "secuencia": "OOFOO",
+              "n": 166,
+              "pct": 1.07
+            },
+            {
+              "secuencia": "OOOFO",
+              "n": 164,
+              "pct": 1.06
+            },
+            {
+              "secuencia": "OFOOO",
+              "n": 157,
+              "pct": 1.02
+            },
+            {
+              "secuencia": "FOFFF",
+              "n": 151,
+              "pct": 0.98
+            },
+            {
+              "secuencia": "FFOFF",
+              "n": 146,
+              "pct": 0.95
+            },
+            {
+              "secuencia": "FFFFO",
+              "n": 136,
+              "pct": 0.88
+            },
+            {
+              "secuencia": "FOOOO",
+              "n": 134,
+              "pct": 0.87
+            },
+            {
+              "secuencia": "OOFFF",
+              "n": 131,
+              "pct": 0.85
+            }
+          ]
+        },
+        "exposicion_contra_la_foto": {
+          "nota": "La tasa de desocupación mide un instante; la trayectoria mide a cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la lectura: los dos niveles vienen de una submuestra sesgada y no son estimaciones poblacionales.",
+          "desocupado_en_el_ultimo_punto_pct": 4.99,
+          "paso_por_la_desocupacion_alguna_vez_pct": 14.04,
+          "razon_exposicion_sobre_foto": 2.81,
+          "desocupado_en_todos_los_puntos_pct": 0.18
+        },
+        "retencion_de_formalidad": {
+          "nota": "Solo entre quienes están ocupados en los cinco puntos y declaran formalidad en todos: fuera del empleo la variable no existe, así que este bloque NO habla de quien entra o sale del empleo.",
+          "n": 5524,
+          "formal_en_todos_los_puntos_pct": 67.7,
+          "informal_en_todos_los_puntos_pct": 12.29,
+          "cambio_de_formalidad_alguna_vez_pct": 20.0,
+          "segun_el_primer_punto": {
+            "nota": "La asimetría es la lectura: las dos filas se comparan entre sí, no con el total.",
+            "desde_formal": {
+              "n": 4312,
+              "termina_formal_pct": 94.13,
+              "termina_informal_pct": 5.87
+            },
+            "desde_informal": {
+              "n": 1212,
+              "termina_formal_pct": 26.9,
+              "termina_informal_pct": 73.1
+            }
+          }
+        },
+        "persistencia_de_categoria": {
+          "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
+          "n": 5524,
+          "categorias_distintas_pct": {
+            "1": 80.52,
+            "2": 17.51,
+            "3": 1.94,
+            "4": 0.04
+          }
+        },
+        "historia_de_los_ocupados_del_ultimo_punto": {
+          "n": 7575,
+          "estado_en_el_primer_punto_pct": {
+            "ocupado": 86.44,
+            "desocupado": 4.07,
+            "fuera_de_la_fuerza_de_trabajo": 9.49
+          },
+          "racha_ocupada_hacia_atras_pct": {
+            "nota": "Puntos consecutivos ocupado contando desde el último hacia atrás. `5` es la ventana completa; `1` es quien no estaba ocupado tres meses antes.",
+            "por_puntos": {
+              "1": 11.33,
+              "2": 7.21,
+              "3": 5.21,
+              "4": 3.33,
+              "5": 72.92
+            }
+          },
+          "entran_en_el_ultimo_tramo": {
+            "nota": "No estaba ocupado en el punto anterior —tres meses antes— y lo está en el del release. El perfil va junto al de quienes llevan la ventana completa ocupados: una composición de entrantes solo significa algo contra la del empleo que ya existía.",
+            "n": 858,
+            "pct_de_los_ocupados_del_ultimo_punto": 11.33,
+            "origen_pct": {
+              "desde_desocupado": 28.44,
+              "desde_fuera_de_la_fuerza_de_trabajo": 71.56
+            },
+            "perfil_de_los_que_entran": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 1.52,
+                  "cuenta_propia": 45.8,
+                  "asalariado_sector_privado": 42.31,
+                  "asalariado_sector_publico": 3.61,
+                  "servicio_domestico": 4.31,
+                  "familiar_no_remunerado": 2.45
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 64.69,
+                "n_con_formalidad_declarada": 858
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 1.49,
+                  "cuenta_propia": 43.58,
+                  "asalariado_sector_privado": 45.8,
+                  "asalariado_sector_publico": 2.97,
+                  "servicio_domestico": 3.95,
+                  "familiar_no_remunerado": 2.21
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 63.23,
+                "n_con_formalidad_declarada": 858
+              }
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+              "sin_ponderar": {
+                "categoria_pct": {
+                  "empleador": 3.2,
+                  "cuenta_propia": 16.24,
+                  "asalariado_sector_privado": 61.93,
+                  "asalariado_sector_publico": 16.13,
+                  "servicio_domestico": 2.24,
+                  "familiar_no_remunerado": 0.25
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 20.62,
+                "n_con_formalidad_declarada": 5524
+              },
+              "ponderado_por_factor_del_trimestre_de_llegada": {
+                "categoria_pct": {
+                  "empleador": 3.17,
+                  "cuenta_propia": 14.81,
+                  "asalariado_sector_privado": 64.91,
+                  "asalariado_sector_publico": 15.03,
+                  "servicio_domestico": 1.94,
+                  "familiar_no_remunerado": 0.15
+                },
+                "sin_categoria_declarada_pct": 0.0,
+                "informalidad_pct": 17.5,
+                "n_con_formalidad_declarada": 5524
+              }
+            }
+          }
+        }
+      }
+    ]
   }
 }

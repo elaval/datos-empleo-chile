@@ -1,6 +1,6 @@
 {
- "version": "3.9",
- "actualizado": "2026-11-27",
+ "version": "3.10",
+ "actualizado": "2026-12-02",
  "nota": "Hallazgos = insights CURADOS sobre la evidencia. Cada uno enlaza la evidencia que lo respalda y declara su confianza y sus caveats. Un hallazgo NO es un hecho crudo (eso está en evidencia/): es una interpretación verificable. Regla de rigor: no citar un hallazgo sin su ventana_temporal y sus caveats. El campo no_implica marca explícitamente lo que el hallazgo NO permite concluir.",
  "esquema": {
   "tipo": [
@@ -66,7 +66,9 @@
     "precision-solo-desde-2019": "Los intervalos de confianza existen desde NDE 2019: antes, los microdatos públicos no traen la variable de conglomerado y la varianza de diseño no es computable. Los trimestres anteriores no se rellenan con una fórmula de muestreo aleatorio simple, que subestimaría el error.",
     "celdas-chicas-en-el-corte-por-edad": "El corte por edad de los flujos parte las ~21 mil personas enlazadas en dieciocho filas, así que la fila de los desocupados de un tramo ronda las decenas. Cada fila declara su `n` y si alcanza los 60 casos muestrales que el INE exige para leer una cifra; bajo ese umbral se publica con el aviso puesto, no escondida. Comparar dos tramos exige el intervalo de la DIFERENCIA, no el de cada uno.",
     "seccion-caenes-bajo-el-minimo-de-casos": "Una sección CAENES puede descansar sobre menos de 60 casos muestrales, el umbral bajo el cual el propio INE no lee una celda. El nivel se publica igual, con sus casos a la vista y con alcanza_el_minimo_de_casos_del_ine en falso: esconderlo diría menos que mostrarlo marcado. Esa cifra no se cita, no se ordena contra las demás y no entra a un gráfico junto a secciones que sí se sostienen. En JAS 2026 ocurre en «Organizaciones y órganos extraterritoriales», con siete casos.",
-    "horizonte-de-tres-meses-no-de-uno": "El flujo corto del panel es de TRES meses, no de uno: la ENE revisita a la misma persona cada tres meses y el reenlace a uno y a dos meses es cero. Describe qué pasó entre el trimestre móvil de hace un trimestre y el vigente, así que no responde qué pasó en el último mes publicado ni permite abrir su variación en entradas y salidas."
+    "horizonte-de-tres-meses-no-de-uno": "El flujo corto del panel es de TRES meses, no de uno: la ENE revisita a la misma persona cada tres meses y el reenlace a uno y a dos meses es cero. Describe qué pasó entre el trimestre móvil de hace un trimestre y el vigente, así que no responde qué pasó en el último mes publicado ni permite abrir su variación en entradas y salidas.",
+    "trayectorias-del-panel-no-dan-niveles": "Las trayectorias de cinco puntos describen la ESTRUCTURA de las transiciones de una submuestra que sobrevive doce meses en el panel, y esa submuestra es más vieja y menos activa que la muestra del trimestre. `fact_cal` NO lo corrige: está calibrado a la muestra completa, y aplicarlo a la submuestra abre un poco más la brecha. El bloque publica las dos versiones para que eso se vea. Nada de ahí es un nivel poblacional, y para niveles está la evidencia transversal de la capa.",
+    "atricion-del-panel-no-es-mercado-laboral": "El porcentaje de trayectorias completas cae de alrededor del 34 % en las ventanas de 2010-2017 a alrededor del 19 % en las recientes, porque la permanencia del panel a doce meses bajó de ~35 % a ~25 % con el corte en 2018-2019. Es atrición del operativo del INE, NO un cambio en la estabilidad del empleo. Entre ventanas se compara la estructura —estabilidad, razón de exposición, retención—, nunca el tamaño de la submuestra."
    }
   }
  },

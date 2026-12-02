@@ -1748,6 +1748,474 @@ def build_flujos_3m(base_micro, dest_micro, mes_central: int):
 
 
 # --------------------------------------------------------------------------
+# 6-ter. TRAYECTORIAS — la misma persona en cinco puntos seguidos del panel
+# --------------------------------------------------------------------------
+# Los dos bloques anteriores miden PARES: un origen y un destino. Un par no distingue
+# a quien estuvo ocupado todo el año de quien entró y salió tres veces y volvió a estar
+# ocupado al final: los dos aparecen como «ocupado → ocupado». La trayectoria sí, porque
+# usa las SEIS entrevistas del panel —aquí las cinco que caben en doce meses— como una
+# secuencia y no como dos extremos.
+#
+# Lo que esto agrega y los pares no pueden dar:
+#   · ESTABILIDAD. Qué parte del empleo es el mismo empleo todo el año y qué parte es
+#     rotación. Un par lo esconde por construcción.
+#   · EXPOSICIÓN contra FOTO. La tasa de desocupación mide un instante; la trayectoria
+#     mide a cuánta gente le pasó en doce meses. Son cifras de distinto orden y la
+#     diferencia entre las dos es un hecho, no un matiz.
+#   · RETENCIÓN ASIMÉTRICA de la formalidad: la pregunta no es cuántos cambiaron, sino
+#     desde dónde. Un par da el flujo neto entre formal e informal; la secuencia da la
+#     probabilidad de salir de cada uno.
+#
+# ESTO NO ES UN HORIZONTE PAREADO NUEVO. El ADR-0005 postergó los pares de 6 y 9 meses
+# por falta de una pregunta que los pidiera, y esa postergación sigue en pie: aquí los
+# desfases de 6 y 9 meses aparecen como puntos INTERMEDIOS de una ventana de doce, no
+# como matrices origen-destino propias. Quien necesite la matriz a seis meses no la
+# encontrará acá.
+#
+# COBERTURA, y es la parte contraintuitiva: una persona puede haber sido entrevistada en
+# los cinco puntos y NO tener trayectoria completa. El módulo de actividad de la ENE
+# empieza a los 15 años, así que quien cumplió 15 durante la ventana no tiene estado en
+# los puntos previos —fue entrevistado, pero estaba fuera del universo—. En el release
+# 2026-09-aso son 254 personas de 15.699. No es pérdida de enlace: es el universo de la
+# encuesta, y por eso va declarado en `enlace.nota_de_cobertura` en vez de quedar como
+# una diferencia inexplicada entre dos conteos.
+
+LAGS_TRAYECTORIA = (12, 9, 6, 3, 0)  # orden CRONOLÓGICO: p0 el más antiguo, p4 el release
+ESTADO_LETRA = {1: "O", 2: "D", 3: "F"}
+VARS_TRAYECTORIA = ("activ", "ocup_form", "categoria_ocupacion")
+TOP_SECUENCIAS = 12
+
+
+def _dist_pct(serie, total, claves=None):
+    """Distribución en % de una serie de conteos, con las claves como texto."""
+    if not total:
+        return None
+    vc = serie.value_counts()
+    claves = claves if claves is not None else sorted(vc.index)
+    return {str(k): _round(100 * int(vc.get(k, 0)) / total, 2) for k in claves}
+
+
+def _secuencias(tray):
+    """La secuencia de estados de cada persona como texto: 'OOOOO', 'OFFFF', …"""
+    cols = [f"activ_p{k}" for k in range(len(LAGS_TRAYECTORIA))]
+    letras = [tray[c].map(ESTADO_LETRA) for c in cols]
+    return letras[0].str.cat(letras[1:])
+
+
+def _retencion_formalidad(sub):
+    """Retención de la formalidad entre quienes están ocupados en TODOS los puntos.
+
+    La formalidad no está definida fuera del empleo, así que esto solo se puede leer en
+    quien no sale del empleo en la ventana. La cifra que importa no es cuántos cambian
+    —son pocos— sino la ASIMETRÍA: la probabilidad de terminar formal viniendo de formal
+    contra la de terminar formal viniendo de informal.
+    """
+    n = len(LAGS_TRAYECTORIA)
+    cols = [f"ocup_form_p{k}" for k in range(n)]
+    val = sub[sub[cols].isin([1, 2]).all(axis=1)]
+    if not len(val):
+        # Un null sin explicación en la evidencia se lee como un hueco de la capa. La razón
+        # casi siempre es la fuente: `ocup_form` no existe en los microdatos de la ENE antes
+        # de 2017, así que las ventanas que terminan antes no tienen formalidad que seguir.
+        falta = not sub[cols].notna().any().any()
+        return {"no_derivable": (
+            "`ocup_form` (formalidad) no está en los microdatos de la ENE en esta ventana: la "
+            "variable aparece desde 2017. Sin ella en los cinco puntos no hay retención que "
+            "medir." if falta else
+            "Nadie de esta ventana declara formalidad en los cinco puntos.")}
+    es_formal = val[cols] == 1
+    todos_f = int(es_formal.all(axis=1).sum())
+    todos_i = int((val[cols] == 2).all(axis=1).sum())
+    tot = len(val)
+    f0 = val[val[cols[0]] == 1]
+    i0 = val[val[cols[0]] == 2]
+    ult = cols[-1]
+    return {
+        "nota": ("Solo entre quienes están ocupados en los cinco puntos y declaran "
+                 "formalidad en todos: fuera del empleo la variable no existe, así que "
+                 "este bloque NO habla de quien entra o sale del empleo."),
+        "n": tot,
+        "formal_en_todos_los_puntos_pct": _round(100 * todos_f / tot, 2),
+        "informal_en_todos_los_puntos_pct": _round(100 * todos_i / tot, 2),
+        "cambio_de_formalidad_alguna_vez_pct": _round(100 * (tot - todos_f - todos_i) / tot, 2),
+        "segun_el_primer_punto": {
+            "nota": ("La asimetría es la lectura: las dos filas se comparan entre sí, no "
+                     "con el total."),
+            "desde_formal": ({"n": len(f0),
+                              "termina_formal_pct": _round(100 * float((f0[ult] == 1).mean()), 2),
+                              "termina_informal_pct": _round(100 * float((f0[ult] == 2).mean()), 2)}
+                             if len(f0) else None),
+            "desde_informal": ({"n": len(i0),
+                                "termina_formal_pct": _round(100 * float((i0[ult] == 1).mean()), 2),
+                                "termina_informal_pct": _round(100 * float((i0[ult] == 2).mean()), 2)}
+                               if len(i0) else None),
+        },
+    }
+
+
+def _persistencia_categoria(sub):
+    """Cuántas categorías ocupacionales distintas tuvo en la ventana quien no sale del empleo."""
+    n = len(LAGS_TRAYECTORIA)
+    cols = [f"categoria_ocupacion_p{k}" for k in range(n)]
+    val = sub[sub[cols].notna().all(axis=1)]
+    if not len(val):
+        return None
+    # Los códigos 5 y 6 son el mismo grupo en el resto de la capa: se fusionan antes de
+    # contar distintas, o un cambio de puertas afuera a puertas adentro contaría como
+    # cambio de categoría cuando la capa publica una sola.
+    fus = val[cols].replace({6: 5})
+    distintas = fus.nunique(axis=1)
+    return {
+        "nota": ("Categorías CISE-93 distintas que ocupó la misma persona en la ventana, "
+                 "entre quienes están ocupados en los cinco puntos y declaran categoría en "
+                 "todos. Servicio doméstico puertas afuera y puertas adentro cuentan como "
+                 "una sola categoría, igual que en el resto de la capa."),
+        "n": len(val),
+        "categorias_distintas_pct": _dist_pct(distintas, len(val)),
+    }
+
+
+def _historia_de_los_ocupados(tray, seqs):
+    """De dónde vienen los ocupados del último punto, y quiénes acaban de entrar.
+
+    `entran_en_el_ultimo_tramo` va SIEMPRE contra el perfil de quienes llevan la ventana
+    completa ocupados, por la misma razón que en el bloque a tres meses (ADR-0005): una
+    composición de entrantes aislada invita a la lectura que no se sostiene.
+    """
+    n_pt = len(LAGS_TRAYECTORIA)
+    oc = tray[seqs.str[-1] == "O"]
+    n = len(oc)
+    if not n:
+        return None
+    s = seqs[oc.index]
+    # Racha ocupada contada desde el último punto hacia atrás: 5 es la ventana completa.
+    racha = pd.Series(0, index=oc.index, dtype=int)
+    activa = pd.Series(True, index=oc.index)
+    for k in range(n_pt - 1, -1, -1):
+        activa &= oc[f"activ_p{k}"] == 1
+        racha += activa.astype(int)
+    ent = oc[s.str[-2] != "O"]
+    siempre = oc[s == "O" * n_pt]
+    return {
+        "n": n,
+        "estado_en_el_primer_punto_pct": {
+            "ocupado": _round(100 * float((s.str[0] == "O").mean()), 2),
+            "desocupado": _round(100 * float((s.str[0] == "D").mean()), 2),
+            "fuera_de_la_fuerza_de_trabajo": _round(100 * float((s.str[0] == "F").mean()), 2),
+        },
+        "racha_ocupada_hacia_atras_pct": {
+            "nota": ("Puntos consecutivos ocupado contando desde el último hacia atrás. "
+                     f"`{n_pt}` es la ventana completa; `1` es quien no estaba ocupado tres "
+                     "meses antes."),
+            "por_puntos": _dist_pct(racha, n, claves=range(1, n_pt + 1)),
+        },
+        "entran_en_el_ultimo_tramo": ({
+            "nota": ("No estaba ocupado en el punto anterior —tres meses antes— y lo está en "
+                     "el del release. El perfil va junto al de quienes llevan la ventana "
+                     "completa ocupados: una composición de entrantes solo significa algo "
+                     "contra la del empleo que ya existía."),
+            "n": len(ent),
+            "pct_de_los_ocupados_del_ultimo_punto": _round(100 * len(ent) / n, 2),
+            "origen_pct": {
+                "desde_desocupado": _round(100 * float((s[ent.index].str[-2] == "D").mean()), 2),
+                "desde_fuera_de_la_fuerza_de_trabajo":
+                    _round(100 * float((s[ent.index].str[-2] == "F").mean()), 2),
+            },
+            "perfil_de_los_que_entran": {
+                "sin_ponderar": _perfil_ocupados(ent, f"_p{n_pt - 1}"),
+                "ponderado_por_factor_del_trimestre_de_llegada":
+                    _perfil_ocupados(ent, f"_p{n_pt - 1}", "fact_cal"),
+            },
+            "perfil_de_los_ocupados_en_todos_los_puntos": {
+                "sin_ponderar": _perfil_ocupados(siempre, f"_p{n_pt - 1}"),
+                "ponderado_por_factor_del_trimestre_de_llegada":
+                    _perfil_ocupados(siempre, f"_p{n_pt - 1}", "fact_cal"),
+            },
+        } if len(ent) else None),
+    }
+
+
+def _perfil_transversal(d, suf="", peso=None):
+    """TO, TD, TP, informalidad y edad media de un conjunto, para medir el sesgo."""
+    w = d[peso] if peso else pd.Series(1.0, index=d.index)
+    tot = w.sum()
+    if not tot:
+        return None
+    a = d["activ" + suf]
+    o, do = w[a == 1].sum(), w[a == 2].sum()
+    ft = o + do
+    val = d[(a == 1) & d["ocup_form" + suf].isin([1, 2])]
+    wv = val[peso] if peso else pd.Series(1.0, index=val.index)
+    tv = wv.sum()
+    return {
+        "to": _round(100 * o / tot, 2),
+        "td": _round(100 * do / ft, 2) if ft else None,
+        "tp": _round(100 * ft / tot, 2),
+        "informalidad": (_round(100 * wv[val["ocup_form" + suf] == 2].sum() / tv, 2)
+                         if tv else None),
+        "edad_promedio": _round(float((d["edad" + suf] * w).sum() / tot), 1),
+    }
+
+
+def _sesgo_de_la_submuestra(completa, tray):
+    """Cuánto se aparta la submuestra con trayectoria completa de la muestra del trimestre.
+
+    Sobrevivir cinco entrevistas no es aleatorio: selecciona hogares que no se mudan. El
+    bloque mide la dirección y el tamaño del desvío, y comprueba de paso lo que NO se puede
+    hacer con él: `fact_cal` está calibrado a la muestra completa del trimestre, así que
+    aplicarlo a la submuestra no corrige el sesgo. Se publican las dos versiones para que
+    eso se vea en la evidencia en vez de quedar como advertencia de prosa.
+    """
+    n_pt = len(LAGS_TRAYECTORIA) - 1
+    a = _perfil_transversal(completa)
+    b = _perfil_transversal(tray, f"_p{n_pt}")
+    aw = _perfil_transversal(completa, peso="fact_cal")
+    bw = _perfil_transversal(tray, f"_p{n_pt}", "fact_cal")
+    if not (a and b and aw and bw):
+        return None
+
+    def brecha(x, y):
+        return {k: (_round(y[k] - x[k], 2) if (x.get(k) is not None and y.get(k) is not None)
+                    else None) for k in x}
+
+    return {
+        "nota": ("Indicadores del TRIMESTRE DEL RELEASE calculados sobre la submuestra con "
+                 "trayectoria completa, contra la muestra completa del mismo trimestre. Es la "
+                 "dirección y el tamaño del sesgo, no una corrección aplicable."),
+        "sin_ponderar": {"muestra_completa": a, "trayectorias": b, "brecha_pp": brecha(a, b)},
+        "ponderado_por_fact_cal": {"muestra_completa": aw, "trayectorias": bw,
+                                   "brecha_pp": brecha(aw, bw)},
+        "fact_cal_no_corrige": ("Comparar las dos brechas: `fact_cal` es un ponderador "
+                                "TRANSVERSAL calibrado a la muestra completa del trimestre, no "
+                                "a quien permanece doce meses. Aplicarlo a la submuestra no "
+                                "cierra la brecha. Por eso las cifras de este bloque se leen "
+                                "como ESTRUCTURA de transiciones y nunca como niveles: para "
+                                "niveles está la evidencia transversal de la capa."),
+        "unidad": "Brechas en puntos porcentuales, salvo `edad_promedio`, que va en años.",
+    }
+
+
+def _reenlace_por_ano(P, lags=(3, 6, 9, 12)):
+    """Reenlace de la misma persona por desfase Y por año de la entrevista base.
+
+    Se recomputa en cada release, por la razón del ADR-0005: el panel es un hecho del
+    operativo del INE, no una constante. Y aquí hace falta por algo más: la permanencia a
+    doce meses CAYÓ de ~35 % (2010-2017) a ~25 % (2021-2026), con el corte en 2018-2019. Sin
+    esta tabla, la caída del porcentaje de trayectorias completas entre las ventanas viejas y
+    las nuevas se lee como si hubiera cambiado el mercado laboral, cuando lo que cambió es
+    cuánta gente retiene el panel.
+    """
+    por_mes = P.groupby("t")["idrph"].apply(set)
+    meses = sorted(int(x) for x in por_mes.index)
+    conj = {t: por_mes[t] for t in meses}
+    disponible = set(meses)
+    out = {}
+    for t in meses:
+        out.setdefault(str(t // 12), {})
+    for lag in lags:
+        acc = {}
+        for t in meses:
+            if (t + lag) not in disponible:
+                continue
+            a = acc.setdefault(t // 12, [0, 0])
+            a[0] += len(conj[t])
+            a[1] += len(conj[t] & conj[t + lag])
+        for y, (b, e) in acc.items():
+            if b:
+                out[str(y)][f"{lag}m"] = _round(100 * e / b, 1)
+    return {y: v for y, v in out.items() if v}
+
+
+def build_trayectorias(panel_micro, mes_central: int):
+    """Trayectorias de cinco puntos seguidos del panel, una ventana por año."""
+    P = _prep_panel(panel_micro)
+    n_pt = len(LAGS_TRAYECTORIA)
+    idx = P.set_index(["idrph", "t"])[list(VARS_TRAYECTORIA) + ["edad"]].sort_index()
+    meses_con_datos = set(P["t"].unique())
+    reenlace_ano = _reenlace_por_ano(P)
+    ventanas, no_derivable = [], {}
+
+    # `int()` a propósito: `t` viene de numpy y un int64 en una clave del JSON hace
+    # fallar la serialización al final de la corrida, no aquí.
+    anos = sorted({int(t) // 12 for t in meses_con_datos})
+    for y in anos:
+        dest_t = {a * 12 + m for a, m in _meses_del_trimestre(y, mes_central)}
+        d = P[P["t"].isin(dest_t)]
+        if not len(d):
+            continue
+        etiqueta = (f"{MESES_CENTRALES[mes_central][0]} {y - 1} → "
+                    f"{MESES_CENTRALES[mes_central][0]} {y}")
+        # Si el punto más antiguo no tiene ni un mes de entrevista en los datos, la ventana
+        # no existe: no es una pérdida de enlace, es que la serie no llega tan atrás.
+        if not any((t - LAGS_TRAYECTORIA[0]) in meses_con_datos for t in dest_t):
+            continue
+
+        # Cada punto se busca por DESFASE EXACTO sobre (`idrph`, mes de entrevista): la
+        # clave (persona, t − desfase). Así el intervalo entre puntos es de tres meses por
+        # construcción y no hay nada que suponer ni que descartar después.
+        tray = d[["idrph", "t", "fact_cal"]].copy()
+        for k, lag in enumerate(LAGS_TRAYECTORIA):
+            sub = idx.reindex(pd.MultiIndex.from_arrays([tray["idrph"], tray["t"] - lag]))
+            for v in list(VARS_TRAYECTORIA) + ["edad"]:
+                tray[f"{v}_p{k}"] = sub[v].to_numpy()
+
+        cols_activ = [f"activ_p{k}" for k in range(n_pt)]
+        completas = tray[tray[cols_activ].notna().all(axis=1)].copy()
+        for c in cols_activ:
+            completas[c] = completas[c].astype(int)
+        n_dest, n_tray = len(d), len(completas)
+
+        # Permanencia según cuántos puntos consecutivos se exijan hacia atrás: tiene que
+        # decaer, y el valor de dos puntos es el mismo reenlace a tres meses que mide el
+        # bloque anterior. Es el centinela del enlace: si no decae, algo está cruzando
+        # personas distintas.
+        por_exigidos, viva = {}, pd.Series(True, index=tray.index)
+        for k in range(n_pt - 1, -1, -1):
+            viva &= tray[f"activ_p{k}"].notna()
+            exigidos = n_pt - k
+            if exigidos >= 2:
+                por_exigidos[str(exigidos)] = _round(100 * int(viva.sum()) / n_dest, 2)
+
+        enlace = {
+            "n_muestra_destino": n_dest,
+            "n_trayectorias_completas": n_tray,
+            "pct_del_destino": _round(100 * n_tray / n_dest, 2) if n_dest else None,
+            "intervalo": ("cinco puntos separados por exactamente tres meses, buscados por "
+                          "desfase sobre (`idrph`, mes de entrevista) y no supuestos"),
+            "permanencia_por_puntos_exigidos_pct": por_exigidos,
+            "nota_de_cobertura": ("Una persona puede haber sido entrevistada en los cinco "
+                                  "puntos y no tener trayectoria completa: el módulo de "
+                                  "actividad de la ENE empieza a los 15 años, así que quien "
+                                  "cumplió 15 durante la ventana queda sin estado en los "
+                                  "puntos previos. No es pérdida de enlace, es el universo "
+                                  "de la encuesta."),
+        }
+        if n_tray < MIN_ENLACES:
+            no_derivable[etiqueta] = (
+                f"No enlazable: {n_tray} trayectorias completas de {n_dest:,} en la muestra "
+                f"del trimestre. Sin secuencias para esta ventana.".replace(",", ".")
+            )
+            ventanas.append({"ano": y, "etiqueta": etiqueta, "enlace": enlace,
+                             "sesgo_de_la_submuestra": None, "estabilidad": None,
+                             "secuencias": None})
+            continue
+
+        seqs = _secuencias(completas)
+        cambios = sum((seqs.str[k] != seqs.str[k + 1]).astype(int) for k in range(n_pt - 1))
+        iguales = int((cambios == 0).sum())
+        vc = seqs.value_counts()
+        siempre_oc = completas[seqs == "O" * n_pt]
+        paso_d = float(seqs.str.contains("D").mean())
+        foto_d = float((seqs.str[-1] == "D").mean())
+
+        ventanas.append({
+            "ano": y,
+            "etiqueta": etiqueta,
+            "puntos": [{"p": k, "ano": (y * 12 + mes_central - 1 - lag) // 12,
+                        "desfase_en_meses": lag,
+                        "mes_central": ((y * 12 + mes_central - 1 - lag) % 12) + 1}
+                       for k, lag in enumerate(LAGS_TRAYECTORIA)],
+            "enlace": enlace,
+            "sesgo_de_la_submuestra": _sesgo_de_la_submuestra(d, completas),
+            "estabilidad": {
+                "nota": ("Un par origen-destino no distingue a quien no se movió de quien "
+                         "volvió al mismo estado: la secuencia sí."),
+                "mismo_estado_en_todos_los_puntos_pct": _round(100 * iguales / n_tray, 2),
+                "cambios_de_estado_pct": _dist_pct(cambios, n_tray, claves=range(n_pt)),
+                "promedio_de_cambios": _round(float(cambios.mean()), 2),
+            },
+            "secuencias": {
+                "nota": ("El primer carácter es el punto más antiguo y el último el trimestre "
+                         "del release. Se publican las más frecuentes, no las "
+                         f"{3 ** n_pt} posibles."),
+                "distintas_observadas": int(seqs.nunique()),
+                "posibles": 3 ** n_pt,
+                "mas_frecuentes": [{"secuencia": s, "n": int(v),
+                                    "pct": _round(100 * int(v) / n_tray, 2)}
+                                   for s, v in vc.head(TOP_SECUENCIAS).items()],
+            },
+            "exposicion_contra_la_foto": {
+                "nota": ("La tasa de desocupación mide un instante; la trayectoria mide a "
+                         "cuánta gente le pasó en doce meses. La RAZÓN entre las dos es la "
+                         "lectura: los dos niveles vienen de una submuestra sesgada y no son "
+                         "estimaciones poblacionales."),
+                "desocupado_en_el_ultimo_punto_pct": _round(100 * foto_d, 2),
+                "paso_por_la_desocupacion_alguna_vez_pct": _round(100 * paso_d, 2),
+                "razon_exposicion_sobre_foto": _round(paso_d / foto_d, 2) if foto_d else None,
+                "desocupado_en_todos_los_puntos_pct":
+                    _round(100 * float((seqs == "D" * n_pt).mean()), 2),
+            },
+            "retencion_de_formalidad": _retencion_formalidad(siempre_oc),
+            "persistencia_de_categoria": _persistencia_categoria(siempre_oc),
+            "historia_de_los_ocupados_del_ultimo_punto":
+                _historia_de_los_ocupados(completas, seqs),
+        })
+
+    return {
+        "mes_central_destino": mes_central,
+        "puntos": n_pt,
+        "desfases_en_meses": list(LAGS_TRAYECTORIA),
+        "nota": ("La MISMA persona en cinco puntos seguidos del panel rotativo de la ENE, "
+                 "separados por tres meses, cubriendo doce: del trimestre móvil "
+                 f"{MESES_CENTRALES[mes_central][1]} de un año al del siguiente. Mide "
+                 "secuencias, no pares: estabilidad, exposición acumulada y retención. No es "
+                 "una estimación poblacional: ver advertencias."),
+        "metodo": ("Cada punto se busca por desfase exacto sobre (`idrph`, mes de entrevista) "
+                   "—la clave (persona, t − desfase)—, así que el intervalo entre puntos es "
+                   "de tres meses por construcción. Se publican solo las trayectorias con "
+                   "estado de actividad en los cinco puntos."),
+        "glosario_de_estados": {
+            "O": "ocupado",
+            "D": "desocupado",
+            "F": "fuera de la fuerza de trabajo",
+            "orden": ("El primer carácter es el punto más antiguo —doce meses antes del "
+                      "release— y el último es el trimestre del release."),
+        },
+        "que_no_agrega": ("No son horizontes pareados nuevos. Los desfases de 6 y 9 meses "
+                          "aparecen aquí como puntos INTERMEDIOS de una ventana de doce, no "
+                          "como matrices origen-destino propias: esas siguen postergadas "
+                          "(ADR-0005). Quien necesite la matriz a seis meses no la encontrará "
+                          "en este bloque."),
+        "advertencias": [
+            "`fact_cal` es un ponderador TRANSVERSAL y NO corrige el sesgo de esta "
+            "submuestra: el bloque `sesgo_de_la_submuestra` publica las brechas con y sin "
+            "ponderar justamente para que eso se vea. Ninguna cifra de aquí es un nivel "
+            "poblacional; para niveles está la evidencia transversal de la capa.",
+            "Sobrevivir cinco entrevistas selecciona hogares estables: la submuestra es más "
+            "vieja y menos activa que la muestra del trimestre. Todo lo que sigue se lee como "
+            "ESTRUCTURA de transiciones, no como magnitud.",
+            "La exposición acumulada a la desocupación es mucho mayor que la tasa del "
+            "trimestre, y esa diferencia no es un error de ninguna de las dos: miden cosas "
+            "distintas. La razón entre ambas es lo citable; los dos niveles, no.",
+            "`retencion_de_formalidad` y `persistencia_de_categoria` se calculan SOLO entre "
+            "quienes están ocupados en los cinco puntos. No describen a quien entra o sale "
+            "del empleo, que es justamente el grupo con más informalidad.",
+            "Las secuencias describen qué pasó con esas personas, no por qué. Una secuencia "
+            "OFFFF no dice si fue despido, estudio, cuidado o jubilación.",
+        ],
+        "comparabilidad_entre_ventanas": {
+            "nota": ("Las ventanas NO son comparables en su tamaño. La permanencia del panel a "
+                     "doce meses cayó de alrededor del 35 % en 2010-2017 a alrededor del 25 % "
+                     "en 2021-2026, con el corte en 2018-2019. Por eso el porcentaje de "
+                     "trayectorias completas baja de ~34 % a ~19 % entre las ventanas viejas y "
+                     "las nuevas: cambió cuánta gente retiene el panel, no el mercado "
+                     "laboral. Lo comparable entre ventanas es la ESTRUCTURA —estabilidad, "
+                     "razón de exposición, retención—, no el tamaño de la submuestra."),
+            "reenlace_por_desfase_y_ano_pct": reenlace_ano,
+            "como_leerlo": ("Porcentaje de personas de 15 años o más entrevistadas en un mes de "
+                            "ese año que vuelven a aparecer `n` meses después. Recomputado en "
+                            "cada release sobre los cuatro trimestres móviles de la ventana, no "
+                            "transcrito."),
+            "ojo_con_2019": ("El año 2019 cae a cero a doce meses: el operativo presencial se "
+                             "suspendió en 2020. Es la misma razón por la que la ventana que "
+                             "cruza ese período va en `no_derivable`."),
+        },
+        "no_derivable": no_derivable,
+        "ventanas": ventanas,
+    }
+
+
+# --------------------------------------------------------------------------
 # 7. PRECISIÓN — error estándar bajo el diseño muestral
 # --------------------------------------------------------------------------
 # Hasta aquí la capa publicaba cifras sin decir cuánta de su variación es muestreo.
@@ -2015,6 +2483,23 @@ def main():
                  "idrph", "categoria_ocupacion", "ocup_form", "estrato", "conglomerado"],
     )
     flujos_3m = build_flujos_3m(base_micro, micro, mc)
+
+    # Las trayectorias de cinco puntos necesitan CUATRO trimestres móviles: el del release
+    # y los centrados tres, seis y nueve meses antes. El punto de hace doce meses cae en el
+    # mismo trimestre que el release pero del año anterior, así que no agrega un archivo.
+    # Esos cuatro trimestres cubren los doce meses de entrevista sin solaparse —están
+    # separados por tres meses—, así que cada entrevista entra una sola vez.
+    COLS_PANEL = ["ano_trimestre", "ano_encuesta", "mes_encuesta", "edad", "activ", "fact_cal",
+                  "idrph", "categoria_ocupacion", "ocup_form"]
+    extra = [pd.read_parquet(MICRO_DIR / f"{MESES_CENTRALES[((mc - k - 1) % 12) + 1][2]}.parquet",
+                             columns=COLS_PANEL)
+             for k in (6, 9)]
+    panel_micro = pd.concat([micro[COLS_PANEL], base_micro[COLS_PANEL], *extra],
+                            ignore_index=True)
+    del extra
+    trayectorias = build_trayectorias(panel_micro, mc)
+    del panel_micro
+
     precision = build_precision(micro, mc, int(ult['ano']))
 
     meta = {
@@ -2054,7 +2539,8 @@ def main():
         "cortes": tendencias_cortes,
     })
     write("descomposicion.json", {"release": release, **descomposicion})
-    write("flujos.json", {"release": release, **flujos, "tres_meses": flujos_3m})
+    write("flujos.json", {"release": release, **flujos, "tres_meses": flujos_3m,
+                         "trayectorias": trayectorias})
     write("precision.json", {"release": release, **precision})
     print("Listo.")
 

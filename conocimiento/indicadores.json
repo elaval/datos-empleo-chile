@@ -1,6 +1,6 @@
 {
- "version": "1.5",
- "actualizado": "2026-11-28",
+ "version": "1.6",
+ "actualizado": "2026-12-02",
  "nota": "Catálogo de indicadores = CONTRATO del dominio. Define qué significa cada indicador, su unidad, escala y cómo se computa. Es estable: cambia solo si cambia la definición, no en cada release. La evidencia (conocimiento/evidencia/) se computa según estas definiciones. Para provenance, escalas y advertencias, ver conocimiento/metodologia.md.",
  "identidades": {
   "fuerza_de_trabajo": "ft = o + do",
@@ -446,6 +446,27 @@
     "flujos-no-son-estimacion-poblacional",
     "sesgo-de-permanencia-del-panel",
     "horizonte-de-tres-meses-no-de-uno",
+    "identidad-aritmetica-no-causal"
+   ]
+  },
+  "trayectorias_del_panel": {
+   "nombre": "Trayectorias de la misma persona en cinco puntos del panel",
+   "definicion": "La misma persona en cinco puntos seguidos del panel, separados por tres meses y cubriendo doce, como una SECUENCIA en vez de un par. Mide lo que un par origen-destino esconde por construcción: cuánta gente no se movió en todo el año, a cuánta le pasó la desocupación alguna vez contra cuánta aparece desocupada en la foto, y la retención asimétrica de la formalidad —la probabilidad de salir de formal contra la de salir de informal—. Una ventana por año.",
+   "unidad": "porcentaje de las trayectorias completas",
+   "escala": "proporcion",
+   "formula_microdatos": "Cada punto se busca por desfase exacto sobre la clave (`idrph`, mes de entrevista menos el desfase), con desfases 12, 9, 6, 3 y 0 meses respecto del trimestre del release, así que el intervalo entre puntos es de tres meses por construcción y no hay nada que suponer. Se publican solo las trayectorias con `activ` en los cinco puntos. La secuencia se codifica con un carácter por punto —`O` ocupado, `D` desocupado, `F` fuera de la fuerza de trabajo— del punto más antiguo al trimestre del release.",
+   "no_es_un_horizonte_pareado": "Los desfases de 6 y 9 meses aparecen aquí como puntos INTERMEDIOS de una ventana de doce, no como matrices origen-destino propias: esas siguen postergadas (ADR-0005). Quien necesite la matriz a seis meses no la encontrará en este bloque.",
+   "fuente_nacional": "conocimiento/evidencia/flujos.json → `trayectorias`",
+   "cobertura_temporal": "Dieciséis ventanas, una por año. La que cruza 2019-2020 no existe —cero trayectorias completas— y va declarada en `no_derivable`. La retención de formalidad empieza en las ventanas que terminan en 2018: `ocup_form` no está en los microdatos antes de 2017, y las ventanas anteriores lo declaran en vez de dejar un `null`.",
+   "comparabilidad_entre_ventanas": "El TAMAÑO de las ventanas no se compara: la permanencia del panel a doce meses cayó de ~35 % (2010-2017) a ~25 % (desde 2021), con el corte en 2018-2019, así que el porcentaje de trayectorias completas baja de ~34 % a ~19 % por atrición del panel y no por un cambio del mercado laboral. La tabla de reenlace por desfase y año se RECOMPUTA en cada release. Lo comparable es la estructura: estabilidad, razón de exposición y retención se mantienen en rangos estrechos a lo largo de las dieciséis ventanas.",
+   "lo_que_no_es": "No es una estimación poblacional, y aquí el punto es más fuerte que en los pares: `fact_cal` NO corrige el sesgo de esta submuestra —aplicarlo abre la brecha en vez de cerrarla—, y el bloque publica los indicadores con y sin ponderar para que se vea. La exposición acumulada a la desocupación y la tasa del trimestre miden cosas distintas: la RAZÓN entre ambas es lo citable, los dos niveles no. Y la retención de formalidad y la persistencia de categoría se calculan SOLO entre quienes están ocupados en los cinco puntos, así que no describen a quien entra o sale del empleo, que es el grupo con más informalidad.",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "flujos-no-son-estimacion-poblacional",
+    "trayectorias-del-panel-no-dan-niveles",
+    "atricion-del-panel-no-es-mercado-laboral",
+    "sesgo-de-permanencia-del-panel",
+    "panel-cortado-en-2020",
     "identidad-aritmetica-no-causal"
    ]
   },

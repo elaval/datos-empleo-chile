@@ -10,3 +10,4 @@ numerado (`NNNN-titulo.md`), con estado (Propuesta / Aceptada / Reemplazada / Ob
 | [0003](0003-extremos-de-serie.md) | Los extremos de una serie se computan, no se heredan | Aceptada |
 | [0004](0004-la-variable-se-verifica-contra-la-fuente.md) | Qué variable es un indicador se verifica contra la fuente externa | Aceptada |
 | [0005](0005-horizontes-de-flujo-del-panel.md) | Un horizonte de flujo nuevo entra como clave hermana, y lo que el panel no permite se publica | Aceptada |
+| [0006](0006-trayectorias-del-panel.md) | La secuencia es un objeto propio: las trayectorias entran como tercera clave hermana, y la atrición del panel se publica | Aceptada |

@@ -430,6 +430,144 @@ def main() -> int:
             check(p3 > p12, "flujos 3m · la permanencia supera la del par anual",
                   f"3 meses {p3} % contra 12 meses {p12} %")
 
+        # Trayectorias: lo que puede fallar en silencio aquí NO es una suma, es el ENLACE.
+        # Si la búsqueda por desfase cruzara personas distintas, las secuencias saldrían
+        # igual de plausibles —sumarían 100 %, tendrían forma de secuencia— y describirían a
+        # nadie. Los centinelas son dos: la permanencia tiene que DECAER al exigir más
+        # puntos, y el reenlace tiene que decaer con el desfase en cada año. Las dos cosas
+        # son necesarias si el panel es lo que dice ser, y las dos se rompen si el enlace
+        # está mal.
+        tr = fl.get("trayectorias")
+        if tr:
+            n_pt = tr["puntos"]
+            malosT, n_seq, peorT = [], 0, 0.0
+            no_decae, mal_secuencia = [], []
+            letras = set(k for k in tr["glosario_de_estados"] if len(k) == 1)
+            for v_ in tr["ventanas"]:
+                e = v_["enlace"]
+                et = v_["etiqueta"]
+                if e["n_trayectorias_completas"] > e["n_muestra_destino"]:
+                    malosT.append(f"{et}: más trayectorias que muestra")
+                perm = e["permanencia_por_puntos_exigidos_pct"]
+                seq_perm = [perm[str(k)] for k in range(2, n_pt + 1) if perm.get(str(k))]
+                if any(a < b for a, b in zip(seq_perm, seq_perm[1:])):
+                    no_decae.append(f"{et}: {perm}")
+                if perm.get(str(n_pt)) is not None and e["pct_del_destino"] is not None:
+                    if abs(perm[str(n_pt)] - e["pct_del_destino"]) > 0.02:
+                        malosT.append(f"{et}: exigir {n_pt} puntos no da el total publicado")
+                if not v_.get("secuencias"):
+                    if et not in tr["no_derivable"]:
+                        malosT.append(f"{et}: sin secuencias y sin declararse no derivable")
+                    continue
+                s = v_["secuencias"]
+                if s["distintas_observadas"] > s["posibles"]:
+                    malosT.append(f"{et}: más secuencias distintas que posibles")
+                acum = 0.0
+                for item in s["mas_frecuentes"]:
+                    n_seq += 1
+                    if len(item["secuencia"]) != n_pt or set(item["secuencia"]) - letras:
+                        mal_secuencia.append(f"{et}/{item['secuencia']}")
+                    acum += item["pct"]
+                    esperado = 100 * item["n"] / e["n_trayectorias_completas"]
+                    peorT = max(peorT, abs(esperado - item["pct"]))
+                if acum > 100.05:
+                    malosT.append(f"{et}: las secuencias publicadas suman {acum:.2f} %")
+                est = v_["estabilidad"]
+                tot = sum(x for x in est["cambios_de_estado_pct"].values() if x is not None)
+                if abs(tot - 100) > 0.05:
+                    malosT.append(f"{et}: los cambios de estado suman {tot}")
+                if abs(est["cambios_de_estado_pct"]["0"]
+                       - est["mismo_estado_en_todos_los_puntos_pct"]) > 0.02:
+                    malosT.append(f"{et}: cero cambios ≠ mismo estado en todos los puntos")
+                # Necesario por construcción: haber pasado por la desocupación alguna vez no
+                # puede ser menos que estarlo en el último punto. Si se invierte, la
+                # secuencia no se está leyendo en el orden que declara el glosario.
+                ex = v_["exposicion_contra_la_foto"]
+                if (ex["paso_por_la_desocupacion_alguna_vez_pct"]
+                        < ex["desocupado_en_el_ultimo_punto_pct"] - 0.01):
+                    malosT.append(f"{et}: la exposición es menor que la foto")
+                rf = v_.get("retencion_de_formalidad")
+                if rf and "no_derivable" not in rf:
+                    sfm = (rf["formal_en_todos_los_puntos_pct"]
+                           + rf["informal_en_todos_los_puntos_pct"]
+                           + rf["cambio_de_formalidad_alguna_vez_pct"])
+                    if abs(sfm - 100) > 0.05:
+                        malosT.append(f"{et}: la retención de formalidad suma {sfm}")
+                pc = v_.get("persistencia_de_categoria")
+                if pc:
+                    spc = sum(x for x in pc["categorias_distintas_pct"].values()
+                              if x is not None)
+                    if abs(spc - 100) > 0.05:
+                        malosT.append(f"{et}: las categorías distintas suman {spc}")
+                h = v_.get("historia_de_los_ocupados_del_ultimo_punto")
+                if h:
+                    s0 = sum(x for x in h["estado_en_el_primer_punto_pct"].values()
+                             if x is not None)
+                    if abs(s0 - 100) > 0.05:
+                        malosT.append(f"{et}: el estado del primer punto suma {s0}")
+                    sr = sum(x for x in h["racha_ocupada_hacia_atras_pct"]["por_puntos"].values()
+                             if x is not None)
+                    if abs(sr - 100) > 0.05:
+                        malosT.append(f"{et}: la racha ocupada suma {sr}")
+                    en = h.get("entran_en_el_ultimo_tramo")
+                    if en:
+                        so = sum(x for x in en["origen_pct"].values() if x is not None)
+                        if abs(so - 100) > 0.05:
+                            malosT.append(f"{et}: el origen de los entrantes suma {so}")
+                        # La regla del ADR-0005: el perfil de los entrantes NUNCA va solo.
+                        if not en.get("perfil_de_los_ocupados_en_todos_los_puntos"):
+                            malosT.append(f"{et}: entrantes sin perfil de contraste")
+                        for cual in ("perfil_de_los_que_entran",
+                                     "perfil_de_los_ocupados_en_todos_los_puntos"):
+                            for version, perfil in (en[cual] or {}).items():
+                                if not perfil:
+                                    continue
+                                tc = sum(x for x in perfil["categoria_pct"].values()
+                                         if x is not None)
+                                tc += perfil["sin_categoria_declarada_pct"] or 0
+                                if abs(tc - 100) > 0.05:
+                                    malosT.append(
+                                        f"{et}/{cual}/{version}: categorías suman {tc}")
+            check(not malosT, "trayectorias · ventanas, enlaces y composiciones declaradas",
+                  "; ".join(malosT[:3]) if malosT else f"{len(tr['ventanas'])} ventanas")
+            check(not no_decae,
+                  "trayectorias · la permanencia decae al exigir más puntos del panel",
+                  "; ".join(no_decae[:2]) if no_decae
+                  else f"{len(tr['ventanas'])} ventanas con decaimiento monótono")
+            check(not mal_secuencia,
+                  "trayectorias · cada secuencia tiene un estado por punto y del glosario",
+                  "; ".join(mal_secuencia[:3]) if mal_secuencia
+                  else f"{n_seq} secuencias de {n_pt} caracteres en "
+                       f"{sorted(letras)}")
+            check(peorT < 0.02, "trayectorias · el n de cada secuencia cuadra con su %",
+                  f"peor desvío {peorT:.4f} pp")
+            # El reenlace tiene que decaer con el desfase DENTRO de cada año. Si en algún año
+            # el reenlace a doce meses supera al de tres, el enlace está cruzando personas:
+            # nadie puede reaparecer más veces a mayor distancia.
+            re_ano = tr["comparabilidad_entre_ventanas"]["reenlace_por_desfase_y_ano_pct"]
+            invertidos = []
+            for y, fila in re_ano.items():
+                vals = [fila[k] for k in ("3m", "6m", "9m", "12m") if fila.get(k) is not None]
+                if any(a < b - 0.05 for a, b in zip(vals, vals[1:])):
+                    invertidos.append(f"{y}: {fila}")
+            check(not invertidos,
+                  "trayectorias · el reenlace decae con el desfase en cada año",
+                  "; ".join(invertidos[:2]) if invertidos
+                  else f"{len(re_ano)} años, de {min(f['3m'] for f in re_ano.values())} % a "
+                       f"{max(f['3m'] for f in re_ano.values())} % a tres meses")
+            uT = tr["ventanas"][-1]
+            check(uT["ano"] == ano and tr["mes_central_destino"] == fl["mes_central"],
+                  "trayectorias · la última ventana llega al release",
+                  f"{uT['etiqueta']}, destino mes central {tr['mes_central_destino']}, "
+                  f"release {ano}-{fl['mes_central']:02d}")
+            # Los desfases son los del panel: múltiplos de tres, en orden cronológico, y el
+            # último punto es el trimestre del release (desfase cero).
+            lags = tr["desfases_en_meses"]
+            check(lags == sorted(lags, reverse=True) and lags[-1] == 0
+                  and all(x % 3 == 0 for x in lags) and len(lags) == n_pt,
+                  "trayectorias · los puntos van en orden cronológico cada tres meses",
+                  f"desfases {lags}")
+
     # Precisión: los intervalos tienen que colgar de las MISMAS cifras que publica la capa,
     # y el efecto de diseño tiene que ser mayor que 1. Ese último chequeo es el centinela:
     # si alguien calcula la varianza ignorando estratos y conglomerados, los intervalos
