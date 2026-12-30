@@ -1,6 +1,6 @@
 {
- "version": "3.10",
- "actualizado": "2026-12-02",
+ "version": "3.11",
+ "actualizado": "2026-12-30",
  "nota": "Hallazgos = insights CURADOS sobre la evidencia. Cada uno enlaza la evidencia que lo respalda y declara su confianza y sus caveats. Un hallazgo NO es un hecho crudo (eso está en evidencia/): es una interpretación verificable. Regla de rigor: no citar un hallazgo sin su ventana_temporal y sus caveats. El campo no_implica marca explícitamente lo que el hallazgo NO permite concluir.",
  "esquema": {
   "tipo": [
@@ -74,6 +74,490 @@
  },
  "hallazgos": [
   {
+   "id": "h-2026-10-el-empleo-vuelve-a-crecer",
+   "tipo": "nivel",
+   "enunciado": "El empleo vuelve a crecer a doce meses: +32.472 ocupados (+0,35 %), hasta 9.434.054. Rompe una racha de cuatro trimestres móviles de caída (MJJ −16.292, JJA −81.352, JAS −102.875, ASO −35.413). El alza es chica: la población en edad de trabajar creció más (+142.891) y la tasa de ocupación bajó −0,29 pp, a 56,42 %, variación que no se distingue de cero.",
+   "cifras": {
+    "o": 9434054,
+    "delta_o": 32472,
+    "delta_rel_o": 0.35,
+    "racha_previa": {
+     "2026-06": -16292,
+     "2026-07": -81352,
+     "2026-08": -102875,
+     "2026-09": -35413
+    },
+    "trimestres_de_caida_previos": 4,
+    "to": 56.42,
+    "delta_pp_to": -0.29,
+    "ic95_delta_to": [
+     -1.03,
+     0.45
+    ],
+    "delta_pet": 142891,
+    "trimestres_negativos_en_la_serie": 17,
+    "trimestres_con_variacion": 189
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/nacional",
+    "evidencia/series-nacional.json#/serie",
+    "evidencia/precision.json#/nacional/to"
+   ],
+   "confianza": "media",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "La capa calcula el intervalo de las tasas, no el de la variación en personas: no se puede afirmar que +32.472 exceda el muestreo. La variación de la tasa de ocupación, que sí tiene intervalo, no se distingue de cero.",
+    "Los trimestres móviles vecinos comparten dos meses: el cambio de signo respecto de ASO descansa en un solo mes nuevo (noviembre entra, agosto sale)."
+   ],
+   "no_implica": "No implica que el mercado laboral se haya recuperado ni que la racha de caídas no vaya a volver: es un trimestre, el alza es pequeña y la desocupación sigue subiendo. Tampoco implica una causa.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-desocupacion-sigue-alta",
+   "tipo": "nivel",
+   "enunciado": "La tasa de desocupación es 9,66 %, +1,24 pp en doce meses (intervalo 0,66 a 1,82): la más alta de un trimestre SON desde 2010 salvo 2020 (10,76 %), y la mayor alza interanual de un SON salvo la de 2020. Los desocupados son 1.008.358 (+143.476; +16,6 %), el nivel más alto de la serie SON, por sobre los 954.352 de 2020. Con ajuste estacional el INE informa 9,8 %, −0,1 pp respecto del trimestre móvil anterior.",
+   "cifras": {
+    "td": 9.66,
+    "delta_pp_td": 1.24,
+    "ic95_delta_td": [
+     0.66,
+     1.82
+    ],
+    "do": 1008358,
+    "delta_do": 143476,
+    "delta_rel_do": 16.59,
+    "td_son_2020": 10.76,
+    "do_son_2020": 954352,
+    "td_desestacionalizada_ine": 9.8,
+    "delta_pp_td_desest_vs_trimestre_anterior_ine": -0.1
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/nacional",
+    "evidencia/series-nacional.json#/serie",
+    "evidencia/precision.json#/nacional/td",
+    "referencia-ine.json#/releases/2026-10-son"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "La tasa con ajuste estacional (9,8 %; −0,1 pp) es cifra del boletín 338 del INE, no recomputada en esta capa: la serie ajustada de la capa termina en ASO 2026.",
+    "El máximo de desocupados es de nivel: la fuerza de trabajo de 2026 es mayor que la de 2020, por eso la tasa queda 1,10 pp bajo la de ese año."
+   ],
+   "no_implica": "No implica que la desocupación esté acelerando: el alza interanual de SON (+1,24 pp) es menor que la de ASO (+1,53) y la tasa ajustada por estacionalidad bajó una décima. Tampoco implica una causa.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-la-fuerza-de-trabajo-corre-mas",
+   "tipo": "identidad",
+   "enunciado": "Cambió el mecanismo del alza de la desocupación. La fuerza de trabajo creció +175.947 personas (+1,71 %); el empleo absorbió 32.472 —el 18 %— y las otras 143.476 quedaron desocupadas. En ASO la desocupación subía con el empleo cayendo; ahora sube con el empleo creciendo, porque entra más gente de la que encuentra trabajo. De esa entrada, 127.927 son mujeres y 48.020 hombres.",
+   "cifras": {
+    "delta_ft": 175947,
+    "delta_rel_ft": 1.71,
+    "delta_o": 32472,
+    "delta_do": 143476,
+    "pct_absorbido_por_empleo": 18.5,
+    "tp": 62.45,
+    "delta_pp_tp": 0.53,
+    "delta_ft_mujeres": 127927,
+    "delta_o_mujeres": 51214,
+    "delta_do_mujeres": 76713,
+    "delta_ft_hombres": 48020,
+    "delta_o_hombres": -18743,
+    "delta_do_hombres": 66763
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/nacional",
+    "evidencia/snapshot.json#/cortes/sexo",
+    "evidencia/precision.json#/nacional/tp"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "identidad-aritmetica-no-causal",
+    "La tasa de participación nacional sube +0,53 pp, variación que no se distingue de cero; la femenina (+1,05 pp) sí excede su muestreo."
+   ],
+   "no_implica": "No implica que quienes entraron a la fuerza de trabajo sean los mismos que quedaron desocupados: la identidad reparte saldos, no sigue personas. Tampoco dice por qué entra más gente.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-cuenta-propia-sostiene-el-empleo",
+   "tipo": "composicion",
+   "enunciado": "El empleo crece por la cuenta propia, no por el empleo asalariado. Los trabajadores por cuenta propia suben +117.382 (+6,18 %) hasta 2.018.296, el nivel más alto de toda la serie desde 2010. Los asalariados caen −66.107 (−0,95 %): públicos −48.660 (−3,99 %), la mayor caída de un SON en la serie, y privados −17.447 (−0,30 %).",
+   "cifras": {
+    "cuenta_propia": 2018296,
+    "delta_o_cuenta_propia": 117382,
+    "delta_rel_o_cuenta_propia": 6.18,
+    "delta_o_asalariados": -66107,
+    "delta_rel_o_asalariados": -0.95,
+    "delta_o_asalariado_publico": -48660,
+    "delta_rel_o_asalariado_publico": -3.99,
+    "delta_o_asalariado_privado": -17447,
+    "delta_rel_o_asalariado_privado": -0.3,
+    "delta_o_independientes": 107583,
+    "ine_ciso18_delta_rel": {
+     "contratistas_dependientes": 9.6,
+     "cuenta_propia": 2.5,
+     "asalariados_publicos": -5.0,
+     "asalariados_privados": -0.1
+    }
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/composicion_ocupados",
+    "evidencia/series-nacional.json#/serie/*/composicion_ocupados",
+    "referencia-ine.json#/releases/2026-10-son"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "Estas categorías son CISE-93. El boletín 338 del INE narra la situación ocupacional con CISO-18, que separa a los contratistas dependientes (+9,6 % según el INE) desde cuenta propia y asalariados: por eso allí la cuenta propia crece +2,5 % y aquí +6,18 %. No son cifras contradictorias sino clasificaciones distintas."
+   ],
+   "no_implica": "No implica que el empleo por cuenta propia sea precario ni informal: la categoría ocupacional y la formalidad son dimensiones distintas. Tampoco que los asalariados que salieron sean quienes hoy trabajan por cuenta propia.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-el-crecimiento-es-femenino",
+   "tipo": "composicion",
+   "enunciado": "Todo el crecimiento del empleo es femenino: las mujeres suman +51.214 ocupadas (+1,25 %) y los hombres pierden −18.743 (−0,35 %), la primera caída del empleo masculino en un SON fuera de 2020. La participación femenina llega a 54,01 %, máximo de la serie SON, con un alza de +1,05 pp que excede el muestreo. Aun así la desocupación femenina sube más: 10,24 % (+1,42 pp) contra 9,19 % (+1,07 pp) de los hombres.",
+   "cifras": {
+    "delta_o_mujeres": 51214,
+    "delta_rel_o_mujeres": 1.25,
+    "delta_o_hombres": -18743,
+    "delta_rel_o_hombres": -0.35,
+    "tp_mujeres": 54.01,
+    "delta_pp_tp_mujeres": 1.05,
+    "tp_hombres": 71.23,
+    "td_mujeres": 10.24,
+    "delta_pp_td_mujeres": 1.42,
+    "td_hombres": 9.19,
+    "delta_pp_td_hombres": 1.07,
+    "n_mujeres": 43060,
+    "n_hombres": 37278
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/cortes/sexo",
+    "evidencia/series-cortes.json#/cortes/sexo",
+    "evidencia/precision.json#/cortes/sexo"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "precision-solo-desde-2019",
+    "La capa no calcula el intervalo de la variación del empleo en personas por sexo: la caída masculina (−0,35 %) es pequeña y su signo podría no exceder el muestreo."
+   ],
+   "no_implica": "No implica que las mujeres estén mejor en el mercado laboral: su desocupación es más alta y sube más que la masculina. Más participación con más desocupación es entrada a buscar, no necesariamente a trabajar.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-los-desocupados-son-cesantes",
+   "tipo": "composicion",
+   "enunciado": "El alza de la desocupación sigue siendo de gente que tuvo empleo: los cesantes son 911.129, el 90,4 % de los desocupados, y suben +132.830 (+17,1 %). Quienes buscan trabajo por primera vez son 97.229 (+10.646; +12,3 %): crecen, pero explican apenas el 7 % del aumento.",
+   "cifras": {
+    "cesantes": 911129,
+    "pct_cesantes": 90.36,
+    "delta_cesantes": 132830,
+    "delta_rel_cesantes": 17.07,
+    "primera_vez": 97229,
+    "delta_primera_vez": 10646,
+    "delta_rel_primera_vez": 12.3
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/composicion_desocupados"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "Cesante es quien tuvo un empleo alguna vez, no necesariamente quien lo perdió en el último año: una persona que vuelve a buscar tras años de inactividad también cuenta como cesante."
+   ],
+   "no_implica": "No implica que los 132.830 cesantes adicionales hayan sido despedidos en el año: con el empleo creciendo y la fuerza de trabajo expandiéndose, parte puede ser reingreso de personas con experiencia laboral previa.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-presion-laboral-maxima",
+   "tipo": "nivel",
+   "enunciado": "La presión laboral llega a 17,91 %, el valor más alto de la serie SON desde 2010, por encima del 16,13 % de 2020. Sube +2,51 pp en el año, el doble que la tasa de desocupación (+1,24). La empujan los ocupados que buscan otro empleo: 836.673, +148.282 en doce meses (+21,5 %). El tiempo parcial involuntario también sube (+65.906; +10,9 %) y la SU4 queda en 23,10 %.",
+   "cifras": {
+    "tpl": 17.91,
+    "delta_pp_tpl": 2.51,
+    "maximo_previo_son": {
+     "ano": 2020,
+     "valor": 16.13
+    },
+    "ocupados_que_buscaron_empleo": 836673,
+    "delta_ocupados_que_buscaron": 148282,
+    "delta_rel_ocupados_que_buscaron": 21.54,
+    "parcial_involuntario": 670323,
+    "delta_parcial_involuntario": 65906,
+    "su1": 9.92,
+    "su2": 16.32,
+    "su3": 17.22,
+    "su4": 23.1,
+    "delta_pp_su4": 1.34
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/subutilizacion",
+    "evidencia/series-nacional.json#/serie/*/subutilizacion"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "su-dependen-de-iniciadores-disponibles",
+    "La presión laboral suma a la SU1 los ocupados que buscaron otro empleo: es la única de estas tasas que incluye a gente con trabajo, y por eso puede marcar máximo mientras SU2 y SU4 siguen bajo sus valores de 2020."
+   ],
+   "no_implica": "No implica que la situación sea peor que en 2020 en conjunto: es un máximo de esta tasa, no de la subutilización. Buscar otro empleo teniendo uno puede expresar insatisfacción, pero también expectativa de mejora.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-juventud-sobre-25-por-ciento",
+   "tipo": "brecha",
+   "enunciado": "La desocupación de los 15-24 años es 25,14 %, +3,72 pp en el año (intervalo 0,98 a 6,46): el valor más alto de la serie SON, sobre el 24,37 % de 2020. Su empleo casi no se mueve (−410); lo que cambia es que entran 34.329 jóvenes a la fuerza de trabajo y todos quedan buscando. En el tramo 25-34 el empleo cae −61.923 y la tasa sube a 11,26 %, alza que no excede su intervalo. Entre los demás tramos solo 45-54 tiene un alza legible (+1,40 pp).",
+   "cifras": {
+    "td_15_24": 25.14,
+    "delta_pp_td_15_24": 3.72,
+    "ic95_delta_15_24": [
+     0.98,
+     6.46
+    ],
+    "maximo_previo_son": {
+     "ano": 2020,
+     "valor": 24.37
+    },
+    "delta_o_15_24": -410,
+    "delta_ft_15_24": 34329,
+    "delta_do_15_24": 34739,
+    "td_25_34": 11.26,
+    "delta_o_25_34": -61923,
+    "td_45_54": 7.83,
+    "delta_pp_td_45_54": 1.4,
+    "n_fuerza_trabajo_15_24": 3556
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/cortes/edad",
+    "evidencia/series-cortes.json#/cortes/edad",
+    "evidencia/precision.json#/cortes/edad"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "precision-solo-desde-2019",
+    "comparar-exige-el-intervalo-de-la-diferencia",
+    "La tasa juvenil se calcula sobre los jóvenes que están en la fuerza de trabajo (participación 29,02 %), no sobre todos los jóvenes: la mayoría estudia y no cuenta ni como ocupada ni como desocupada."
+   ],
+   "no_implica": "No implica que uno de cada cuatro jóvenes esté desocupado: es uno de cada cuatro de los que trabajan o buscan trabajo. Tampoco que el máximo exceda con certeza al de 2020: la diferencia entre 25,14 % y 24,37 % es menor que el margen de la estimación.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-el-alza-es-chilena",
+   "tipo": "brecha",
+   "enunciado": "El alza de la desocupación es chilena: los chilenos suben a 10,00 % (+1,47 pp, excede el muestreo) y suman 151.708 desocupados. Entre los extranjeros la tasa es 6,71 % (−0,86 pp), pero su intervalo va de −3,58 a 1,86: no se puede afirmar que haya bajado. Del crecimiento del empleo, 25.298 son ocupados extranjeros y 7.175 chilenos.",
+   "cifras": {
+    "td_chilenos": 10.0,
+    "delta_pp_td_chilenos": 1.47,
+    "delta_do_chilenos": 151708,
+    "delta_o_chilenos": 7175,
+    "td_extranjeros": 6.71,
+    "delta_pp_td_extranjeros": -0.86,
+    "ic95_delta_extranjeros": [
+     -3.58,
+     1.86
+    ],
+    "delta_o_extranjeros": 25298,
+    "n_extranjeros": 4039,
+    "n_chilenos": 76299
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/cortes/nacionalidad",
+    "evidencia/precision.json#/cortes/nacionalidad"
+   ],
+   "confianza": "media",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "precision-solo-desde-2019",
+    "comparar-exige-el-intervalo-de-la-diferencia",
+    "El corte de extranjeros descansa en 4.039 casos muestrales: su nivel es fiable, pero sus variaciones anuales tienen un margen de ±2,72 pp."
+   ],
+   "no_implica": "No implica que los extranjeros desplacen a los chilenos ni lo contrario: son saldos de dos poblaciones con edades y participación muy distintas. Tampoco que la desocupación extranjera haya bajado.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-dispersion-regional",
+   "tipo": "brecha",
+   "enunciado": "De las dieciséis regiones, solo tres tienen un alza de la desocupación que excede su propio intervalo: Maule +2,52 pp, O'Higgins +2,47 y Valparaíso +2,13. En ASO eran cuatro; la Metropolitana salió del grupo: su alza (+1,06 pp) ya no se distingue del muestreo. Biobío encabeza el nivel con 10,84 % y Aysén lo cierra con 4,13 %; seis regiones están sobre 10 %.",
+   "cifras": {
+    "regiones_con_alza_legible": 3,
+    "maule": 2.52,
+    "ohiggins": 2.47,
+    "valparaiso": 2.13,
+    "metropolitana": {
+     "delta_pp": 1.06,
+     "ic95_pp": [
+      -0.08,
+      2.2
+     ]
+    },
+    "td_mas_alta": {
+     "region": "Biobío",
+     "td": 10.84
+    },
+    "td_mas_baja": {
+     "region": "Aysén",
+     "td": 4.13
+    },
+    "regiones_sobre_10": 6,
+    "legibles": [
+     "O'Higgins",
+     "Maule",
+     "Valparaíso"
+    ]
+   },
+   "evidencia_refs": [
+    "evidencia/precision.json#/cortes/region",
+    "evidencia/snapshot.json#/cortes/region"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "error-muestral-mayor-en-regiones-chicas",
+    "comparar-exige-el-intervalo-de-la-diferencia",
+    "precision-solo-desde-2019"
+   ],
+   "no_implica": "No implica que las otras trece regiones no se hayan movido, sino que su movimiento no se distingue del muestreo. El orden entre las tres legibles tampoco está establecido, ni el orden de nivel entre regiones vecinas en el ranking.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-jornada-45h",
+   "tipo": "composicion",
+   "enunciado": "La jornada de exactamente 45 horas sigue vaciándose: quedan 426.708 ocupados que la declaran, −417.996 en doce meses (−49,5 %); en SON 2022 eran 3.791.777. El traspaso va a las 40 horas exactas (+315.722; +27,1 %) y a las 41-44 (+59.738). El promedio de horas habituales baja a 38,59 (−0,90 h).",
+   "cifras": {
+    "h_45": 426708,
+    "delta_h_45": -417996,
+    "delta_rel_h_45": -49.48,
+    "h_45_son_2022": 3791777,
+    "h_40": 1478654,
+    "delta_h_40": 315722,
+    "delta_rel_h_40": 27.15,
+    "delta_h_41_44": 59738,
+    "promedio_horas_habituales": 38.59,
+    "delta_promedio": -0.9
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/jornada",
+    "evidencia/series-nacional.json#/serie/*/jornada"
+   ],
+   "confianza": "alta",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "horas-son-declaradas",
+    "jornada-transicion-en-curso"
+   ],
+   "no_implica": "No implica que todas esas personas trabajen menos por efecto de la ley: son horas declaradas y el tramo de 40 exactas ya crecía antes de la fase de 42 h. Tampoco dice nada sobre salarios ni productividad.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-educacion-superior-en-puestos-no-calificados",
+   "tipo": "composicion",
+   "enunciado": "El empleo con educación superior completa sube +109.721 (+2,78 %), pero casi todo en puestos que no son de alta calificación: +105.614 ahí contra +4.107 en puestos de alta calificación, cuyo total cae −42.163. La tasa de desajuste llega a 32,21 % (+1,78 pp), el valor más alto de la serie SON, sobre el 31,98 % de 2018. Dentro de la superior, sube la universitaria (+141.539) y cae el instituto profesional (−34.838).",
+   "cifras": {
+    "delta_o_superior": 109721,
+    "delta_rel_o_superior": 2.78,
+    "delta_sup_no_alta": 105614,
+    "delta_sup_alta": 4107,
+    "delta_puestos_alta_calificacion": -42163,
+    "tasa_desajuste": 32.21,
+    "delta_pp_desajuste": 1.78,
+    "maximo_previo_son": {
+     "ano": 2018,
+     "valor": 31.98
+    },
+    "delta_universitaria": 141539,
+    "delta_ip": -34838,
+    "delta_sin_basica": -50316
+   },
+   "evidencia_refs": [
+    "evidencia/snapshot.json#/educacion",
+    "evidencia/series-nacional.json#/serie/*/desajuste_educativo"
+   ],
+   "confianza": "media",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "niveles-educacion-no-cierran",
+    "desajuste-es-convencion-ciuo",
+    "La serie de desajuste no es monótona: entre 2017 y 2025 osciló entre 29,8 % y 32,0 %. El máximo de 2026 supera al de 2018 por 0,23 pp, y la capa no calcula el intervalo de esta tasa."
+   ],
+   "no_implica": "No implica que esas personas estén «sobrecalificadas» en sentido estricto ni que su título no les sirva: la correspondencia entre nivel educativo y puesto es una convención de la CIUO. Tampoco es un máximo establecido con holgura.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
+   "id": "h-2026-10-informalidad-nueva-medicion",
+   "tipo": "nivel",
+   "enunciado": "El INE cambió la medición de la informalidad laboral en este release (directrices de la OIT, CIET 21 de 2023). Con la nueva definición la tasa de ocupación informal es 22,6 %, +0,4 pp en doce meses, con 2.130.332 ocupados informales (+1,9 %), según el boletín 338. No es comparable con la serie anterior de esta capa, que hace un año marcaba 26,57 %: la diferencia de unos cuatro puntos es de definición, no de mercado laboral.",
+   "cifras": {
+    "toi_ine": 22.6,
+    "delta_pp_toi_ine": 0.4,
+    "o_informal_ine": 2130332,
+    "delta_rel_o_informal_ine": 1.9,
+    "tosi_ine": 16.3,
+    "toi_definicion_anterior_son_2025": 26.57,
+    "variable_microdatos": "ocup_form_ciso",
+    "variantes_en_microdatos_pct": {
+     "ocup_form_cise": 26.72,
+     "ocup_form_cise_jub": 25.33,
+     "ocup_form_ciso": 22.58,
+     "ocup_form_ciso_sinjub": 23.99
+    }
+   },
+   "evidencia_refs": [
+    "referencia-ine.json#/releases/2026-10-son"
+   ],
+   "confianza": "media",
+   "caveats": [
+    "recalibracion-censo-2017",
+    "media-movil-trimestral",
+    "El nivel (2.130.332) se reprodujo al individuo desde los microdatos de SON 2026 con la variable ocup_form_ciso. Las variaciones a doce meses (+0,4 pp; +1,9 %) son cifras del boletín del INE: los microdatos de SON 2025 que usa esta capa traen solo la definición anterior y no permiten recomputarlas.",
+    "El bloque formalidad de la evidencia de este release (snapshot.json#/formalidad) NO es válido: el pipeline aún busca la variable anterior (ocup_form), que el INE retiró, y deja formales e informales en cero. No citar ese bloque hasta adaptar el pipeline.",
+    "El archivo de microdatos trae cuatro variantes de la variable (según CISE o CISO, y según el tratamiento de los jubilados), con tasas entre 22,6 % y 26,7 %: la oficial del boletín es ocup_form_ciso."
+   ],
+   "no_implica": "No implica que la informalidad haya caído cuatro puntos: es un quiebre de serie por cambio de definición. Los hallazgos anteriores sobre empleo formal e informal (hasta ASO 2026) están medidos con la definición previa y no se pueden encadenar con esta cifra.",
+   "release": "2026-10-son",
+   "vigencia": "vigente",
+   "ventana_temporal": "SON 2026 vs SON 2025"
+  },
+  {
    "id": "h-2026-09-cuarto-trimestre-de-caida",
    "tipo": "nivel",
    "enunciado": "Los ocupados caen por cuarto trimestre móvil consecutivo a doce meses: −35.413 personas (−0,38 %), hasta 9.350.997. La racha empezó en MJJ 2026 (−16.292) y pasó por JJA (−81.352) y JAS (−102.875); en AMJ 2026 el empleo todavía crecía (+81.778). La caída de este trimestre es la más chica de las cuatro, pero sigue siendo caída.",
@@ -106,7 +590,7 @@
    ],
    "no_implica": "No implica una causa ni que la racha vaya a continuar. Tampoco que el empleo esté cayendo mes a mes: cada cifra compara con el mismo trimestre del año anterior.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -150,7 +634,7 @@
    ],
    "no_implica": "No es comparable en severidad con 2020: entonces el millón de desocupados convivía con 7,7 millones de ocupados y hoy con 9,4 millones. No implica una causa.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -174,7 +658,7 @@
    ],
    "no_implica": "No dice de qué sector ni de qué tipo de contrato venían esos cesantes; la partición es por situación previa, no por origen.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -247,7 +731,7 @@
    ],
    "no_implica": "No implica una causa del alza, ni que la fuerza de trabajo no haya crecido: creció +134.780 personas. Implica que el movimiento de la tasa no se explica por un cambio en los pesos de los grupos, y que una fuerza de trabajo más grande sube la tasa solo en la medida en que quienes entran no encuentran empleo —si la encontraran, suben numerador y denominador y la tasa baja—. Tampoco implica que la participación no haya subido: implica que su alza de este trimestre no se distingue del muestreo, y que no puede sostener por sí sola el alza de la desocupación, que sí lo hace. Para el reparto por sexo, que va en direcciones opuestas, ver h-2026-09-el-alza-tambien-es-femenina.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -278,7 +762,7 @@
    ],
    "no_implica": "No implica que las mismas personas hayan pasado de asalariadas a cuenta propia: son dos fotos de stock, no un seguimiento. Para transiciones individuales está el bloque de flujos.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -304,7 +788,7 @@
    ],
    "no_implica": "No implica que la informalidad sea alta en términos históricos: 27,00 % está por debajo del 28,96 % de 2017. Lo que cambia es la dirección, no el nivel récord.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -339,7 +823,7 @@
    ],
    "no_implica": "No implica que la situación sea peor que en 2020 en conjunto: en los demás indicadores de subutilización 2020 sigue muy por encima. Es un máximo de esta tasa, no del malestar.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -384,7 +868,7 @@
    ],
    "no_implica": "No implica que los otros tres tramos no se hayan movido: implica que su movimiento no se distingue del azar de la muestra. Tampoco una causa del deterioro juvenil.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -454,7 +938,7 @@
    ],
    "no_implica": "No implica que el empleo femenino esté bien: implica que su desocupación sube por el lado de la oferta y la masculina por el lado de la destrucción de empleo. Tampoco implica que los hombres que dejaron de participar sean desalentados: salir de la fuerza de trabajo puede ser estudio, cuidado o jubilación, y cuál de ellos no es derivable de esta capa. Y que la variación femenina de participación no se distinga de cero no dice que no haya subido: dice que una sola medición no basta para afirmarlo, mientras la trayectoria de seis años sí.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -496,7 +980,7 @@
    ],
    "no_implica": "No implica que los extranjeros estén mejor: implica que su variación no es legible con esta muestra. Tampoco implica sustitución entre unos y otros.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -536,7 +1020,7 @@
    ],
    "no_implica": "No implica que las otras doce regiones no se hayan movido, sino que su movimiento no se distingue del muestreo. El orden entre las cuatro legibles tampoco está establecido.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -567,7 +1051,7 @@
    ],
    "no_implica": "No implica que la gente trabaje menos por decisión propia ni que el empleo haya caído por la ley: el movimiento entre tramos es, en lo esencial, el ajuste legal de la jornada.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -596,7 +1080,7 @@
    ],
    "no_implica": "No implica que la calidad del empleo del país se mantenga: el empleo que se destruye es asalariado y el que aparece es cuenta propia, que queda fuera de este universo.",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "superado",
    "ventana_temporal": "ASO 2026 vs ASO 2025"
   },
   {
@@ -1732,7 +2216,7 @@
    "enunciado": "La sobrecalificación llega a 32,34 %, el valor más alto de la serie ASO, apenas por encima del 32,21 % de 2018 —una diferencia de 0,13 pp que el muestreo no distingue, así que se lee como empate en el máximo, no como récord—. La serie NO es monótona: creció con fuerza en 2017-2018, retrocedió hasta 2023 y volvió a subir. La dirección de largo plazo sí es clara: +5,2 pp desde 2010.",
    "tipo": "tendencia",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "revisar",
    "cifras": {
     "valor": 32.34,
     "delta_pp": 1.8,
@@ -1763,7 +2247,7 @@
    "enunciado": "Entre 2010 y 2026 el empleo extranjero pasó de 119 mil ocupados (1,6 % del total) a 1,03 millones (11,0 %); el grueso del salto ocurrió entre 2015 y 2019 y desde 2021 la participación está en meseta en torno al 11 %. Este trimestre el nivel vuelve a subir (+12.133 personas), mientras el empleo chileno cae −47.546: el total del país baja sostenido solo por la parte chilena.",
    "tipo": "tendencia",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "revisar",
    "cifras": {
     "o_extranjeros_2010": 119186,
     "pct_2010": 1.6,
@@ -1789,7 +2273,7 @@
    "enunciado": "La brecha de participación entre hombres y mujeres alcanzó su mínimo de la serie ASO: 17,12 pp, desde 27,24 pp en 2010. La mitad del cierre es alza femenina (47,02 % → 53,77 %, máximo de la serie) y la otra mitad es caída masculina (74,26 % → 70,89 %), así que la brecha se cierra tanto por arriba como por abajo y conviene no leerla sola.",
    "tipo": "tendencia",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "revisar",
    "cifras": {
     "brecha_pp_2010": 27.24,
     "brecha_pp_2026": 17.12,
@@ -1815,7 +2299,7 @@
    "enunciado": "El empleo envejece por sus extremos: los ocupados de 65 y más casi se duplicaron entre 2010 y 2026 (319.595 → 625.004, +95,6 %) y son el único tramo cuya desocupación baja este trimestre, mientras la desocupación juvenil (15-24) llega a 25,38 %, a 0,06 pp del máximo de la serie ASO (25,44 % en 2020) y muy lejos de su mínimo de 14,04 % en 2016. Esos 0,06 pp no distinguen un año del otro: para efectos prácticos, la desocupación juvenil está en su peor nivel registrado en un trimestre ASO.",
    "tipo": "tendencia",
    "release": "2026-09-aso",
-   "vigencia": "vigente",
+   "vigencia": "revisar",
    "cifras": {
     "o_65_mas_2010": 319595,
     "o_65_mas_2026": 625004,

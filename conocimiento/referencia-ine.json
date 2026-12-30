@@ -8,6 +8,39 @@
     "referencia-ine-ajuste-estacional.json": "Series de FUERZA DE TRABAJO, PERSONAS OCUPADAS y PERSONAS DESOCUPADAS CON AJUSTE ESTACIONAL por trimestre móvil 2010-2026, de la planilla de ajuste estacional, cada una con su columna sin ajustar. El ajuste lo calcula el INE: no es reproducible desde los microdatos, y se revisa completa en cada publicación. La tasa de desocupación ajustada no está transcrita porque es derivable de estas series (`do_ajustada / ft_ajustada`); la desagregación por sexo sí falta."
   },
   "releases": {
+    "2026-10-son": {
+      "boletin": "338",
+      "publicado": "2026-12-30",
+      "trimestre": "septiembre-noviembre 2026",
+      "niveles": {
+        "ft": 10442412,
+        "o": 9434054,
+        "do": 1008358,
+        "o_informal": 2130332,
+        "fft": 6279797
+      },
+      "tasas": {
+        "td": 9.7,
+        "tp": 62.4,
+        "to": 56.4
+      },
+      "variaciones_12m_pct": {
+        "ft": 1.7,
+        "o": 0.3,
+        "do": 16.6,
+        "o_informal": 1.9
+      },
+      "informalidad": {
+        "nota": "Desde este boletín el INE mide la informalidad con las directrices OIT de la CIET 21 (2023). No comparable con o_informal de boletines anteriores. En microdatos: ocup_form_ciso y sector_ciso.",
+        "toi": 22.6,
+        "delta_pp_toi": 0.4,
+        "tosi": 16.3
+      },
+      "ajuste_estacional": {
+        "td": 9.8,
+        "delta_pp_vs_trimestre_anterior": -0.1
+      }
+    },
     "2026-09-aso": {
       "boletin": "337",
       "publicado": "2026-11-27",

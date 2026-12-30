@@ -1,201 +1,201 @@
 {
-  "release": "2026-09-aso",
-  "nota": "Serie nacional del mes central 9 (ASO), año contra año.",
-  "mes_central": 9,
+  "release": "2026-10-son",
+  "nota": "Serie nacional del mes central 10 (SON), año contra año.",
+  "mes_central": 10,
   "indicadores": {
     "td": {
       "primero": {
         "ano": 2010,
-        "valor": 7.82
+        "valor": 7.22
       },
       "ultimo": {
         "ano": 2026,
-        "valor": 9.98
+        "valor": 9.66
       },
       "hace_1_ano": {
         "ano": 2025,
-        "valor": 8.45
+        "valor": 8.42
       },
       "hace_5_anos": {
         "ano": 2021,
-        "valor": 8.08
+        "valor": 7.53
       },
       "maximo": {
         "ano": 2020,
-        "valor": 11.58
+        "valor": 10.76
       },
       "minimo": {
         "ano": 2013,
-        "valor": 5.95
+        "valor": 5.87
       },
       "direccion_1_ano": "sube",
       "cambio_largo_plazo": {
         "desde": 2010,
         "hasta": 2026,
-        "delta_pp": 2.16
+        "delta_pp": 2.44
       }
     },
     "tp": {
       "primero": {
         "ano": 2010,
-        "valor": 60.29
+        "valor": 60.55
       },
       "ultimo": {
         "ano": 2026,
-        "valor": 62.16
+        "valor": 62.45
       },
       "hace_1_ano": {
         "ano": 2025,
-        "valor": 61.88
+        "valor": 61.92
       },
       "hace_5_anos": {
         "ano": 2021,
-        "valor": 57.62
+        "valor": 57.92
       },
       "maximo": {
         "ano": 2017,
-        "valor": 62.65
+        "valor": 62.99
       },
       "minimo": {
         "ano": 2020,
-        "valor": 55.01
+        "valor": 56.21
       },
       "direccion_1_ano": "sube",
       "cambio_largo_plazo": {
         "desde": 2010,
         "hasta": 2026,
-        "delta_pp": 1.87
+        "delta_pp": 1.9
       }
     },
     "to": {
       "primero": {
         "ano": 2010,
-        "valor": 55.58
+        "valor": 56.17
       },
       "ultimo": {
         "ano": 2026,
-        "valor": 55.96
+        "valor": 56.42
       },
       "hace_1_ano": {
         "ano": 2025,
-        "valor": 56.66
+        "valor": 56.71
       },
       "hace_5_anos": {
         "ano": 2021,
-        "valor": 52.97
+        "valor": 53.56
       },
       "maximo": {
         "ano": 2017,
-        "valor": 58.27
+        "valor": 58.77
       },
       "minimo": {
         "ano": 2020,
-        "valor": 48.64
+        "valor": 50.16
       },
       "direccion_1_ano": "baja",
       "cambio_largo_plazo": {
         "desde": 2010,
         "hasta": 2026,
-        "delta_pp": 0.38
+        "delta_pp": 0.25
       }
     },
     "o": {
       "primero": {
         "ano": 2010,
-        "valor": 7414430.0
+        "valor": 7503092.0
       },
       "ultimo": {
         "ano": 2026,
-        "valor": 9350997.0
+        "valor": 9434054.0
       },
       "hace_1_ano": {
         "ano": 2025,
-        "valor": 9386410.0
+        "valor": 9401582.0
       },
       "hace_5_anos": {
         "ano": 2021,
-        "valor": 8456511.0
+        "valor": 8558362.0
       },
       "maximo": {
-        "ano": 2025,
-        "valor": 9386410.0
+        "ano": 2026,
+        "valor": 9434054.0
       },
       "minimo": {
         "ano": 2010,
-        "valor": 7414430.0
+        "valor": 7503092.0
       },
-      "direccion_1_ano": "baja",
+      "direccion_1_ano": "sube",
       "cambio_largo_plazo": {
         "desde": 2010,
         "hasta": 2026,
-        "delta": 1936567.0,
-        "delta_rel": 26.12
+        "delta": 1930962.0,
+        "delta_rel": 25.74
       }
     },
     "ft": {
       "primero": {
         "ano": 2010,
-        "valor": 8042963.0
+        "valor": 8087412.0
       },
       "ultimo": {
         "ano": 2026,
-        "valor": 10387288.0
+        "valor": 10442412.0
       },
       "hace_1_ano": {
         "ano": 2025,
-        "valor": 10252508.0
+        "valor": 10266465.0
       },
       "hace_5_anos": {
         "ano": 2021,
-        "valor": 9199520.0
+        "valor": 9255050.0
       },
       "maximo": {
         "ano": 2026,
-        "valor": 10387288.0
+        "valor": 10442412.0
       },
       "minimo": {
         "ano": 2010,
-        "valor": 8042963.0
+        "valor": 8087412.0
       },
       "direccion_1_ano": "sube",
       "cambio_largo_plazo": {
         "desde": 2010,
         "hasta": 2026,
-        "delta": 2344325.0,
-        "delta_rel": 29.15
+        "delta": 2355000.0,
+        "delta_rel": 29.12
       }
     },
     "do": {
       "primero": {
         "ano": 2010,
-        "valor": 628533.0
+        "valor": 584320.0
       },
       "ultimo": {
         "ano": 2026,
-        "valor": 1036291.0
+        "valor": 1008358.0
       },
       "hace_1_ano": {
         "ano": 2025,
-        "valor": 866097.0
+        "valor": 864882.0
       },
       "hace_5_anos": {
         "ano": 2021,
-        "valor": 743008.0
+        "valor": 696688.0
       },
       "maximo": {
         "ano": 2026,
-        "valor": 1036291.0
+        "valor": 1008358.0
       },
       "minimo": {
         "ano": 2013,
-        "valor": 508228.0
+        "valor": 502601.0
       },
       "direccion_1_ano": "sube",
       "cambio_largo_plazo": {
         "desde": 2010,
         "hasta": 2026,
-        "delta": 407758.0,
-        "delta_rel": 64.87
+        "delta": 424038.0,
+        "delta_rel": 72.57
       }
     }
   }
