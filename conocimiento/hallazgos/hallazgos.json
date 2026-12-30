@@ -1,5 +1,5 @@
 {
- "version": "3.11",
+ "version": "3.12",
  "actualizado": "2026-12-30",
  "nota": "Hallazgos = insights CURADOS sobre la evidencia. Cada uno enlaza la evidencia que lo respalda y declara su confianza y sus caveats. Un hallazgo NO es un hecho crudo (eso está en evidencia/): es una interpretación verificable. Regla de rigor: no citar un hallazgo sin su ventana_temporal y sus caveats. El campo no_implica marca explícitamente lo que el hallazgo NO permite concluir.",
  "esquema": {
@@ -42,7 +42,7 @@
     "recalibracion-censo-2017": "Las cifras provienen de microdatos recalibrados por el INE con proyecciones de población posteriores al Censo 2017 (efecto ~+0,2 a +0,3 pp en la tasa histórica). Las comparaciones dentro de esta base son homogéneas, pero no coinciden con los boletines originales de cada año.",
     "media-movil-trimestral": "El dato corresponde a un trimestre móvil: es una media de tres meses, no una medición puntual del mes central.",
     "identidad-aritmetica-no-causal": "La relación es una identidad aritmética (FT = O + DO): describe cómo se reparte una variación, no por qué ocurrió.",
-    "serie-formalidad-desde-2017": "La serie de formalidad/informalidad es consistente desde 2017, cuando el INE adoptó la definición de la OIT.",
+    "serie-formalidad-desde-2017": "La serie de formalidad/informalidad es consistente desde 2017, cuando el INE adoptó la definición de la OIT. Desde SON 2026 la definición cambió (ver quiebre-formalidad-ciet21).",
     "error-muestral-mayor-en-regiones-chicas": "Las regiones con menor población tienen un tamaño muestral bajo y, por tanto, mayor error muestral: sus valores extremos deben leerse con cautela.",
     "niveles-educacion-no-cierran": "Los niveles educacionales no suman exactamente el total de ocupados: hay casos sin dato de nivel (el residuo se reporta en snapshot.json → educacion._cobertura).",
     "desajuste-es-convencion-ciuo": "La correspondencia entre nivel educativo y calificación del puesto es una convención de la clasificación de ocupaciones CIUO, no una medición directa de si ese empleo 'requiere' el título.",
@@ -68,7 +68,8 @@
     "seccion-caenes-bajo-el-minimo-de-casos": "Una sección CAENES puede descansar sobre menos de 60 casos muestrales, el umbral bajo el cual el propio INE no lee una celda. El nivel se publica igual, con sus casos a la vista y con alcanza_el_minimo_de_casos_del_ine en falso: esconderlo diría menos que mostrarlo marcado. Esa cifra no se cita, no se ordena contra las demás y no entra a un gráfico junto a secciones que sí se sostienen. En JAS 2026 ocurre en «Organizaciones y órganos extraterritoriales», con siete casos.",
     "horizonte-de-tres-meses-no-de-uno": "El flujo corto del panel es de TRES meses, no de uno: la ENE revisita a la misma persona cada tres meses y el reenlace a uno y a dos meses es cero. Describe qué pasó entre el trimestre móvil de hace un trimestre y el vigente, así que no responde qué pasó en el último mes publicado ni permite abrir su variación en entradas y salidas.",
     "trayectorias-del-panel-no-dan-niveles": "Las trayectorias de cinco puntos describen la ESTRUCTURA de las transiciones de una submuestra que sobrevive doce meses en el panel, y esa submuestra es más vieja y menos activa que la muestra del trimestre. `fact_cal` NO lo corrige: está calibrado a la muestra completa, y aplicarlo a la submuestra abre un poco más la brecha. El bloque publica las dos versiones para que eso se vea. Nada de ahí es un nivel poblacional, y para niveles está la evidencia transversal de la capa.",
-    "atricion-del-panel-no-es-mercado-laboral": "El porcentaje de trayectorias completas cae de alrededor del 34 % en las ventanas de 2010-2017 a alrededor del 19 % en las recientes, porque la permanencia del panel a doce meses bajó de ~35 % a ~25 % con el corte en 2018-2019. Es atrición del operativo del INE, NO un cambio en la estabilidad del empleo. Entre ventanas se compara la estructura —estabilidad, razón de exposición, retención—, nunca el tamaño de la submuestra."
+    "atricion-del-panel-no-es-mercado-laboral": "El porcentaje de trayectorias completas cae de alrededor del 34 % en las ventanas de 2010-2017 a alrededor del 19 % en las recientes, porque la permanencia del panel a doce meses bajó de ~35 % a ~25 % con el corte en 2018-2019. Es atrición del operativo del INE, NO un cambio en la estabilidad del empleo. Entre ventanas se compara la estructura —estabilidad, razón de exposición, retención—, nunca el tamaño de la submuestra.",
+    "quiebre-formalidad-ciet21": "Desde SON 2026 el INE mide la formalidad con las directrices de la CIET 21 (2023). La serie de esta capa usa la definición previa hasta ASO 2026 y la nueva desde SON 2026 (campo `definicion` de cada período): los dos tramos no son comparables y la capa no publica variaciones que crucen el quiebre. El INE republicó las bases desde JAS 2017 con la definición nueva; cuando se incorporen, la serie completa quedará homogénea."
    }
   }
  },
@@ -539,17 +540,23 @@
      "ocup_form_cise_jub": 25.33,
      "ocup_form_ciso": 22.58,
      "ocup_form_ciso_sinjub": 23.99
-    }
+    },
+    "toi": 22.58,
+    "o_informal": 2130332,
+    "o_formal": 7303723,
+    "definicion": "ciet21"
    },
    "evidencia_refs": [
+    "evidencia/snapshot.json#/formalidad",
+    "evidencia/series-nacional.json#/serie/*/informalidad",
     "referencia-ine.json#/releases/2026-10-son"
    ],
    "confianza": "media",
    "caveats": [
     "recalibracion-censo-2017",
     "media-movil-trimestral",
-    "El nivel (2.130.332) se reprodujo al individuo desde los microdatos de SON 2026 con la variable ocup_form_ciso. Las variaciones a doce meses (+0,4 pp; +1,9 %) son cifras del boletín del INE: los microdatos de SON 2025 que usa esta capa traen solo la definición anterior y no permiten recomputarlas.",
-    "El bloque formalidad de la evidencia de este release (snapshot.json#/formalidad) NO es válido: el pipeline aún busca la variable anterior (ocup_form), que el INE retiró, y deja formales e informales en cero. No citar ese bloque hasta adaptar el pipeline.",
+    "quiebre-formalidad-ciet21",
+    "El nivel (2.130.332 informales; 22,58 %) sale de los microdatos de SON 2026 y calza al individuo con el boletín 338. Las variaciones a doce meses (+0,4 pp; +1,9 %) son cifras del boletín: la base de SON 2025 que usa esta capa trae solo la definición anterior, y la evidencia las declara no derivables.",
     "El archivo de microdatos trae cuatro variantes de la variable (según CISE o CISO, y según el tratamiento de los jubilados), con tasas entre 22,6 % y 26,7 %: la oficial del boletín es ocup_form_ciso."
    ],
    "no_implica": "No implica que la informalidad haya caído cuatro puntos: es un quiebre de serie por cambio de definición. Los hallazgos anteriores sobre empleo formal e informal (hasta ASO 2026) están medidos con la definición previa y no se pueden encadenar con esta cifra.",

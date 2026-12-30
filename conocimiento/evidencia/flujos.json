@@ -8349,7 +8349,10 @@
       },
       "entre_los_que_siguen_ocupados": {
         "n": 8777,
-        "cambio_de_categoria_ocupacional_pct": 13.98
+        "cambio_de_categoria_ocupacional_pct": 13.98,
+        "formalidad": {
+          "no_derivable": "Los dos períodos miden la formalidad con definiciones distintas: el INE adoptó en SON 2026 las directrices de la CIET 21 (variable ocup_form_ciso) y retiró la variable anterior. La diferencia entre ambos mezcla cambio de definición con cambio real y no es derivable de los microdatos que usa esta capa. El INE republicó las bases desde JAS 2017 con la definición nueva: al incorporarlas, esta comparación vuelve a existir."
+        }
       },
       "por_edad_del_ano_base": [
         {
@@ -20161,7 +20164,10 @@
         },
         "entre_los_que_siguen_ocupados": {
           "n": 25348,
-          "cambio_de_categoria_ocupacional_pct": 10.97
+          "cambio_de_categoria_ocupacional_pct": 10.97,
+          "formalidad": {
+            "no_derivable": "Los dos períodos miden la formalidad con definiciones distintas: el INE adoptó en SON 2026 las directrices de la CIET 21 (variable ocup_form_ciso) y retiró la variable anterior. La diferencia entre ambos mezcla cambio de definición con cambio real y no es derivable de los microdatos que usa esta capa. El INE republicó las bases desde JAS 2017 con la definición nueva: al incorporarlas, esta comparación vuelve a existir."
+          }
         },
         "quienes_entran_al_empleo": {
           "nota": "Proporciones dentro de la submuestra enlazada. El saldo neto de ocupados es la resta de dos flujos brutos mucho mayores: el `flujo_bruto_sobre_el_stock_ocupado_pct` lo pone a escala. Nada de esto se puede citar como un número de personas.",
@@ -20188,8 +20194,8 @@
                 "familiar_no_remunerado": 2.29
               },
               "sin_categoria_declarada_pct": 0.0,
-              "informalidad_pct": null,
-              "n_con_formalidad_declarada": 0
+              "informalidad_pct": 60.4,
+              "n_con_formalidad_declarada": 3530
             },
             "ponderado_por_factor_del_periodo_base": {
               "categoria_pct": {
@@ -20201,8 +20207,8 @@
                 "familiar_no_remunerado": 1.6
               },
               "sin_categoria_declarada_pct": 0.0,
-              "informalidad_pct": null,
-              "n_con_formalidad_declarada": 0
+              "informalidad_pct": 54.46,
+              "n_con_formalidad_declarada": 3530
             }
           },
           "perfil_de_los_que_siguen_ocupados": {
@@ -20216,8 +20222,8 @@
                 "familiar_no_remunerado": 0.55
               },
               "sin_categoria_declarada_pct": 0.0,
-              "informalidad_pct": null,
-              "n_con_formalidad_declarada": 0
+              "informalidad_pct": 21.06,
+              "n_con_formalidad_declarada": 25348
             },
             "ponderado_por_factor_del_periodo_base": {
               "categoria_pct": {
@@ -20229,8 +20235,8 @@
                 "familiar_no_remunerado": 0.43
               },
               "sin_categoria_declarada_pct": 0.0,
-              "informalidad_pct": null,
-              "n_con_formalidad_declarada": 0
+              "informalidad_pct": 18.47,
+              "n_con_formalidad_declarada": 25348
             }
           }
         },
@@ -25431,21 +25437,21 @@
               "to": 51.05,
               "td": 9.53,
               "tp": 56.43,
-              "informalidad": null,
+              "informalidad": 25.91,
               "edad_promedio": 47.6
             },
             "trayectorias": {
               "to": 49.22,
               "td": 9.28,
               "tp": 54.26,
-              "informalidad": null,
+              "informalidad": 25.89,
               "edad_promedio": 50.1
             },
             "brecha_pp": {
               "to": -1.83,
               "td": -0.25,
               "tp": -2.17,
-              "informalidad": null,
+              "informalidad": -0.02,
               "edad_promedio": 2.5
             }
           },
@@ -25454,21 +25460,21 @@
               "to": 56.42,
               "td": 9.66,
               "tp": 62.45,
-              "informalidad": null,
+              "informalidad": 22.58,
               "edad_promedio": 45.3
             },
             "trayectorias": {
               "to": 53.61,
               "td": 9.69,
               "tp": 59.36,
-              "informalidad": null,
+              "informalidad": 22.03,
               "edad_promedio": 47.9
             },
             "brecha_pp": {
               "to": -2.81,
               "td": 0.03,
               "tp": -3.09,
-              "informalidad": null,
+              "informalidad": -0.55,
               "edad_promedio": 2.6
             }
           },
@@ -25562,7 +25568,7 @@
           "desocupado_en_todos_los_puntos_pct": 0.21
         },
         "retencion_de_formalidad": {
-          "no_derivable": "Nadie de esta ventana declara formalidad en los cinco puntos."
+          "no_derivable": "Los dos períodos miden la formalidad con definiciones distintas: el INE adoptó en SON 2026 las directrices de la CIET 21 (variable ocup_form_ciso) y retiró la variable anterior. La diferencia entre ambos mezcla cambio de definición con cambio real y no es derivable de los microdatos que usa esta capa. El INE republicó las bases desde JAS 2017 con la definición nueva: al incorporarlas, esta comparación vuelve a existir."
         },
         "persistencia_de_categoria": {
           "nota": "Categorías CISE-93 distintas que ocupó la misma persona en la ventana, entre quienes están ocupados en los cinco puntos y declaran categoría en todos. Servicio doméstico puertas afuera y puertas adentro cuentan como una sola categoría, igual que en el resto de la capa.",
@@ -25609,8 +25615,8 @@
                   "familiar_no_remunerado": 2.6
                 },
                 "sin_categoria_declarada_pct": 0.0,
-                "informalidad_pct": null,
-                "n_con_formalidad_declarada": 0
+                "informalidad_pct": 62.85,
+                "n_con_formalidad_declarada": 961
               },
               "ponderado_por_factor_del_trimestre_de_llegada": {
                 "categoria_pct": {
@@ -25622,8 +25628,8 @@
                   "familiar_no_remunerado": 2.0
                 },
                 "sin_categoria_declarada_pct": 0.0,
-                "informalidad_pct": null,
-                "n_con_formalidad_declarada": 0
+                "informalidad_pct": 59.24,
+                "n_con_formalidad_declarada": 961
               }
             },
             "perfil_de_los_ocupados_en_todos_los_puntos": {
@@ -25637,8 +25643,8 @@
                   "familiar_no_remunerado": 0.28
                 },
                 "sin_categoria_declarada_pct": 0.0,
-                "informalidad_pct": null,
-                "n_con_formalidad_declarada": 0
+                "informalidad_pct": 15.75,
+                "n_con_formalidad_declarada": 5454
               },
               "ponderado_por_factor_del_trimestre_de_llegada": {
                 "categoria_pct": {
@@ -25650,8 +25656,8 @@
                   "familiar_no_remunerado": 0.16
                 },
                 "sin_categoria_declarada_pct": 0.0,
-                "informalidad_pct": null,
-                "n_con_formalidad_declarada": 0
+                "informalidad_pct": 13.63,
+                "n_con_formalidad_declarada": 5454
               }
             }
           }

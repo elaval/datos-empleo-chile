@@ -280,9 +280,18 @@ def main() -> int:
     check(abs(suma_deltas(comp) - d_nac) <= TOL_PERSONAS,
           "Δ composición por categoría suma la Δ nacional",
           f"{suma_deltas(comp) - d_nac:+.0f}")
-    check(abs((f["o_formal"]["delta_o"] + f["o_informal"]["delta_o"]) - d_nac) <= TOL_PERSONAS,
-          "Δ formal + Δ informal = Δ nacional",
-          f"{f['o_formal']['delta_o'] + f['o_informal']['delta_o'] - d_nac:+.0f}")
+    if "quiebre" in f:
+        # Quiebre de definición (SON 2026, CIET 21): los dos períodos no son comparables.
+        # Lo que se exige entonces es que NO haya variación publicada y que esté la razón.
+        sin_delta = all("delta_o" not in f[k] for k in ("o_formal", "o_informal")) and \
+            "delta_pp" not in f["tasa_ocupacion_informal"]
+        check(sin_delta and bool(f["quiebre"]["variacion_interanual"].get("no_derivable")),
+              "formalidad · a través del quiebre de definición no se publica variación",
+              f"{f['quiebre']['definicion_hace_un_ano']} → {f['quiebre']['definicion_actual']}")
+    else:
+        check(abs((f["o_formal"]["delta_o"] + f["o_informal"]["delta_o"]) - d_nac) <= TOL_PERSONAS,
+              "Δ formal + Δ informal = Δ nacional",
+              f"{f['o_formal']['delta_o'] + f['o_informal']['delta_o'] - d_nac:+.0f}")
     for dim, obj in snap["cortes"].items():
         s = sum(g["delta_yoy"]["delta_o"] for g in obj["grupos"]
                 if g.get("delta_yoy", {}).get("delta_o") is not None)

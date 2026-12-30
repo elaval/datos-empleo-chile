@@ -26,9 +26,10 @@ def main():
     print(f"Processing {len(parquet_files)} files...")
     
     # Create union of all files
-    union_query = " UNION ALL ".join([
-        f"SELECT * FROM read_parquet('{file}')" for file in parquet_files
-    ])
+    # union_by_name: los Parquet reconstruidos desde SON 2026 traen columnas nuevas
+    # (ocup_form_def y las variantes CIET 21) que los anteriores no tienen.
+    lista = ", ".join(f"'{file}'" for file in parquet_files)
+    union_query = f"SELECT * FROM read_parquet([{lista}], union_by_name=true)"
     
     con.execute(f"CREATE OR REPLACE VIEW empRaw AS ({union_query})")
     
@@ -83,6 +84,12 @@ def main():
         SUM(CASE WHEN ocup_form = 2 THEN fact_cal ELSE 0 END)::INT AS O_informal,
         SUM(CASE WHEN ocup_form = 2 THEN fact_cal ELSE 0 END)::FLOAT / 
           NULLIF(SUM(CASE WHEN activ = 1 THEN fact_cal ELSE 0 END)::FLOAT, 0) AS Porcentaje_informal,
+        -- Definición con que se midió la formalidad en el período (previa | ciet21).
+        -- Desde SON 2026 el INE usa la CIET 21; las dos definiciones NO son comparables.
+        -- Un Parquet anterior al cambio no trae la marca: si mide formalidad, es la previa.
+        COALESCE(MAX(ocup_form_def),
+                 CASE WHEN SUM(CASE WHEN ocup_form IN (1, 2) THEN 1 ELSE 0 END) > 0
+                      THEN 'previa' END) AS Definicion_formalidad,
 
         -- Sector
         SUM(CASE WHEN categoria_ocupacion = 1 THEN fact_cal ELSE 0 END)::INT AS O_empleador,
@@ -112,7 +119,7 @@ def main():
       t1.O_mujer, t1.DO_mujer, t1.TD_mujer, t1.Porcentaje_mujer,
       t1.O_chileno, t1.DO_chileno, t1.TD_chileno,
       t1.O_extranjero, t1.DO_extranjero, t1.TD_extranjero, t1.Porcentaje_extranjero,
-      t1.O_formal, t1.O_informal, t1.Porcentaje_informal,
+      t1.O_formal, t1.O_informal, t1.Porcentaje_informal, t1.Definicion_formalidad,
       t1.O_empleador, t1.O_cuenta_propia, t1.O_sector_privado, t1.O_sector_publico,
       t1.O_domestico_afuera, t1.O_domestico_adentro, t1.O_familiar_no_remunerado,
       t1.Porcentaje_sector_publico,
@@ -152,13 +159,15 @@ def main():
       (t1.TD_extranjero - t2.TD_extranjero) AS delta_TD_extranjero,
       (t1.Porcentaje_extranjero - t2.Porcentaje_extranjero) AS delta_pp_Porcentaje_extranjero,
 
-      (t1.O_formal - t2.O_formal) AS delta_O_formal,
-      (t1.O_formal - t2.O_formal)::Float / NULLIF(t2.O_formal, 0) AS delta_relativo_O_formal,
+      -- Las variaciones de formalidad solo existen si los dos períodos usan la misma
+      -- definición: a través del quiebre de SON 2026 quedan nulas (no derivables).
+      CASE WHEN t1.Definicion_formalidad IS NOT DISTINCT FROM t2.Definicion_formalidad THEN (t1.O_formal - t2.O_formal) END AS delta_O_formal,
+      CASE WHEN t1.Definicion_formalidad IS NOT DISTINCT FROM t2.Definicion_formalidad THEN (t1.O_formal - t2.O_formal)::Float / NULLIF(t2.O_formal, 0) END AS delta_relativo_O_formal,
 
-      (t1.O_informal - t2.O_informal) AS delta_O_informal,
-      (t1.O_informal - t2.O_informal)::Float / NULLIF(t2.O_informal, 0) AS delta_relativo_O_informal,
+      CASE WHEN t1.Definicion_formalidad IS NOT DISTINCT FROM t2.Definicion_formalidad THEN (t1.O_informal - t2.O_informal) END AS delta_O_informal,
+      CASE WHEN t1.Definicion_formalidad IS NOT DISTINCT FROM t2.Definicion_formalidad THEN (t1.O_informal - t2.O_informal)::Float / NULLIF(t2.O_informal, 0) END AS delta_relativo_O_informal,
 
-      (t1.Porcentaje_informal - t2.Porcentaje_informal) AS delta_pp_Porcentaje_informal,
+      CASE WHEN t1.Definicion_formalidad IS NOT DISTINCT FROM t2.Definicion_formalidad THEN (t1.Porcentaje_informal - t2.Porcentaje_informal) END AS delta_pp_Porcentaje_informal,
 
       (t1.O_empleador - t2.O_empleador) AS delta_O_empleador,
       (t1.O_cuenta_propia - t2.O_cuenta_propia) AS delta_O_cuenta_propia,

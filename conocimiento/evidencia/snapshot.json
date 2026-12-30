@@ -711,19 +711,22 @@
     }
   },
   "formalidad": {
+    "definicion": "ciet21",
     "o_formal": {
-      "o": 0.0,
-      "delta_o": -6903292.0,
-      "delta_rel_o": -100.0
+      "o": 7303723.0
     },
     "o_informal": {
-      "o": 0.0,
-      "delta_o": -2498291.0,
-      "delta_rel_o": -100.0
+      "o": 2130332.0
     },
     "tasa_ocupacion_informal": {
-      "toi": 0.0,
-      "delta_pp": -26.57
+      "toi": 22.58
+    },
+    "quiebre": {
+      "definicion_actual": "ciet21",
+      "definicion_hace_un_ano": "previa",
+      "variacion_interanual": {
+        "no_derivable": "Los dos períodos miden la formalidad con definiciones distintas: el INE adoptó en SON 2026 las directrices de la CIET 21 (variable ocup_form_ciso) y retiró la variable anterior. La diferencia entre ambos mezcla cambio de definición con cambio real y no es derivable de los microdatos que usa esta capa. El INE republicó las bases desde JAS 2017 con la definición nueva: al incorporarlas, esta comparación vuelve a existir."
+      }
     }
   },
   "educacion": {

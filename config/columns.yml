@@ -42,6 +42,15 @@ subset_columns:
   - cd
   - ocup_form
   - sector
+  # Definición con que se midió ocup_form en cada fila: previa | ciet21 (ver construir_panel_microdatos.py)
+  - ocup_form_def
+  # Variantes de formalidad y sector que el INE publica desde SON 2026 (CIET 21)
+  - ocup_form_cise
+  - ocup_form_cise_jub
+  - ocup_form_ciso
+  - ocup_form_ciso_sinjub
+  - sector_cise
+  - sector_ciso
   - obe
   - tpi
   - id

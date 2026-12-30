@@ -22,7 +22,8 @@
       "tasas": {
         "td": 9.7,
         "tp": 62.4,
-        "to": 56.4
+        "to": 56.4,
+        "toi": 22.6
       },
       "variaciones_12m_pct": {
         "ft": 1.7,
@@ -31,7 +32,7 @@
         "o_informal": 1.9
       },
       "informalidad": {
-        "nota": "Desde este boletín el INE mide la informalidad con las directrices OIT de la CIET 21 (2023). No comparable con o_informal de boletines anteriores. En microdatos: ocup_form_ciso y sector_ciso.",
+        "nota": "Desde este boletín el INE mide la informalidad con las directrices OIT de la CIET 21 (2023) y republicó las bases desde JAS 2017. No comparable con o_informal de boletines anteriores. En microdatos: ocup_form_ciso y sector_ciso, que el pipeline lee como ocup_form y sector y marca en ocup_form_def = ciet21.",
         "toi": 22.6,
         "delta_pp_toi": 0.4,
         "tosi": 16.3
@@ -39,6 +40,37 @@
       "ajuste_estacional": {
         "td": 9.8,
         "delta_pp_vs_trimestre_anterior": -0.1
+      },
+      "rama_variaciones_12m_pct": {
+        "r01": -7.3,
+        "r06": 2.4
+      },
+      "rama_variaciones_12m_pct_no_reconcilia": {
+        "r08": {
+          "ine": 12.3,
+          "base": 13.44,
+          "nota": "Misma brecha conocida de «transporte» que en ASO 2026 (8,3 % contra 8,94 %), ahora de 1,14 pp. Hipótesis NO verificada: el INE republicó el 29-12-2026 todas las bases desde JAS 2017 (incluida SON 2025, la base de comparación); esta capa calcula la variación contra la descarga anterior de SON 2025. Los niveles y variaciones nacionales de SON 2026 calzan al individuo, así que la diferencia, si viene de ahí, estaría en la clasificación de rama del año base. Se resuelve al volver a descargar las bases republicadas."
+        },
+        "r07": {
+          "ine": 3.3,
+          "base": 3.23,
+          "nota": "Comercio: 0,07 pp, apenas fuera de la tolerancia de 0,06. Hipótesis NO verificada: el INE republicó el 29-12-2026 todas las bases desde JAS 2017 (incluida SON 2025, la base de comparación); esta capa calcula la variación contra la descarga anterior de SON 2025. Los niveles y variaciones nacionales de SON 2026 calzan al individuo, así que la diferencia, si viene de ahí, estaría en la clasificación de rama del año base. Se resuelve al volver a descargar las bases republicadas."
+        },
+        "r14": {
+          "ine": -11.1,
+          "base": -11.19,
+          "nota": "Servicios administrativos y de apoyo: 0,09 pp. Hipótesis NO verificada: el INE republicó el 29-12-2026 todas las bases desde JAS 2017 (incluida SON 2025, la base de comparación); esta capa calcula la variación contra la descarga anterior de SON 2025. Los niveles y variaciones nacionales de SON 2026 calzan al individuo, así que la diferencia, si viene de ahí, estaría en la clasificación de rama del año base. Se resuelve al volver a descargar las bases republicadas."
+        },
+        "r16": {
+          "ine": 4.4,
+          "base": 4.31,
+          "nota": "Enseñanza: 0,09 pp. Hipótesis NO verificada: el INE republicó el 29-12-2026 todas las bases desde JAS 2017 (incluida SON 2025, la base de comparación); esta capa calcula la variación contra la descarga anterior de SON 2025. Los niveles y variaciones nacionales de SON 2026 calzan al individuo, así que la diferencia, si viene de ahí, estaría en la clasificación de rama del año base. Se resuelve al volver a descargar las bases republicadas."
+        },
+        "r19": {
+          "ine": -11.7,
+          "base": -11.83,
+          "nota": "Otras actividades de servicios: 0,13 pp. Hipótesis NO verificada: el INE republicó el 29-12-2026 todas las bases desde JAS 2017 (incluida SON 2025, la base de comparación); esta capa calcula la variación contra la descarga anterior de SON 2025. Los niveles y variaciones nacionales de SON 2026 calzan al individuo, así que la diferencia, si viene de ahí, estaría en la clasificación de rama del año base. Se resuelve al volver a descargar las bases republicadas."
+        }
       }
     },
     "2026-09-aso": {

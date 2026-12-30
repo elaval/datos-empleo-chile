@@ -172,7 +172,8 @@
    "fuente_nacional": "columnas o_formal, o_informal de la tabla maestra",
    "caveats": [
     "recalibracion-censo-2017",
-    "serie-formalidad-desde-2017"
+    "serie-formalidad-desde-2017",
+    "quiebre-formalidad-ciet21"
    ]
   },
   "subutilizacion": {
@@ -334,7 +335,8 @@
    "fuente_nacional": "columna toi de la tabla maestra (en snapshot.json → formalidad.tasa_ocupacion_informal)",
    "caveats": [
     "recalibracion-censo-2017",
-    "serie-formalidad-desde-2017"
+    "serie-formalidad-desde-2017",
+    "quiebre-formalidad-ciet21"
    ]
   },
   "composicion_desocupados": {

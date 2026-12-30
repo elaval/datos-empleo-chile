@@ -102,6 +102,30 @@ errores: son cambios de estándar internacional que el INE adopta.
   **solo** al contrastar contra la fuente externa, y por eso el validador recomputa la rama
   desde `b14` y verifica seis variaciones del boletín n°336 una por una. Ver ADR-0004.
 
+### ⚠️ Quiebre de la formalidad: SON 2026 (CIET 21)
+
+En el boletín 338 (30-12-2026) el INE actualizó la medición de la informalidad laboral según
+las directrices de la OIT de la CIET 21 (2023). En los microdatos retiró `ocup_form` y `sector`
+y publica cuatro variantes de la primera (`ocup_form_cise`, `ocup_form_cise_jub`,
+`ocup_form_ciso`, `ocup_form_ciso_sinjub`) y dos de la segunda (`sector_cise`, `sector_ciso`).
+Las oficiales son **`ocup_form_ciso`** y **`sector_ciso`**: reproducen al individuo el
+2.130.332 y el 16,3 % del boletín.
+
+- El pipeline conserva los nombres `ocup_form` y `sector`, los llena desde la variante oficial
+  **solo cuando el crudo no trae la variable antigua**, y marca la definición fila a fila en
+  `ocup_form_def` (`previa` | `ciet21`). Las otras variantes se conservan como columnas.
+- **Los dos tramos no son comparables**: con la definición previa SON 2025 marcaba 26,57 %;
+  con la nueva, SON 2026 marca 22,58 %. Esa diferencia es de definición.
+- Por eso la capa **no publica ninguna cifra que cruce el quiebre**: la variación interanual de
+  `snapshot.json → formalidad`, las transiciones formal↔informal de `flujos.json` y la
+  `retencion_de_formalidad` de las trayectorias salen como `no_derivable` con la razón. Cada
+  período de `series-nacional.json` declara su `informalidad.definicion`.
+- El INE **republicó todas las bases desde JAS 2017** con las variables nuevas. Mientras los
+  crudos locales anteriores a SON 2026 sean la descarga antigua, la serie tiene el quiebre;
+  al volver a descargarlos y reconstruir los microdatos, toda la serie queda en `ciet21` y
+  las comparaciones vuelven a existir **sin tocar código**. Antes de reemplazarlos conviene
+  archivar los crudos actuales: son la única copia de la definición previa.
+
 ## 3-ter. ⚠️ El vínculo contractual tiene universo propio y dos denominadores
 
 El bloque `vinculo_contractual` no describe a los ocupados: describe a los **dependientes**
@@ -416,7 +440,7 @@ la tabla maestra (misma ponderación `fact_cal`).
   variación, no por qué la economía generó (o no) los empleos.
 - **Muestral:** cortes muy finos (ej. una región × un grupo etario × un año) pueden tener
   alto error muestral. Los cortes de esta capa son de una sola dimensión por eso.
-- **Formalidad e informalidad** tienen serie consistente **desde 2017** (definición OIT).
+- **Formalidad e informalidad** tienen serie consistente **desde 2017** (definición OIT). **Desde SON 2026 la definición cambió** (CIET 21): ver §3-bis, «Quiebre de la formalidad».
 - **No permite abrir en entradas y salidas la variación de un mes.** El panel revisita a la
   misma persona cada tres meses, nunca al mes siguiente: el reenlace a uno y a dos meses es
   CERO. «Quiénes son los empleos nuevos del último mes» no tiene respuesta con esta encuesta;

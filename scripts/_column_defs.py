@@ -466,8 +466,8 @@ VARIABLE_META = {
     "o_informal": {
         "label": "Ocupados informales",
         "description": "Dependientes sin cotización de salud ni pensión asociada a su empleador; independientes cuyo negocio pertenece al sector informal o familiares no remunerados.",
-        "notes": "Disponible desde 2017-08.",
-        "source": "Glosario ENE 2019, «Ocupación informal»"
+        "notes": "Disponible desde 2017-08. Quiebre en 2026-10 (SON 2026): el INE adoptó la definición CIET 21 (ocup_form_ciso); los períodos anteriores usan la definición previa y no son comparables con los posteriores.",
+        "source": "Glosario ENE 2019, «Ocupación informal»; Boletín ENE n.° 338 (2026)"
     },
 
     "td": {

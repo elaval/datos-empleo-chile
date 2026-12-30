@@ -30,6 +30,7 @@ import statistics
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
@@ -421,7 +422,54 @@ def yoy(actual: dict, previo: dict | None) -> dict:
 # --------------------------------------------------------------------------
 # 1. NACIONAL — desde la tabla maestra (serie completa, autoritativa)
 # --------------------------------------------------------------------------
-def build_nacional(maestra: pd.DataFrame):
+# --- Quiebre de la medición de formalidad (SON 2026, CIET 21) -----------------------------
+# Desde SON 2026 el INE mide la informalidad con las directrices de la CIET 21 y retiró la
+# variable anterior. `construir_panel_microdatos.py` conserva el nombre `ocup_form` y marca
+# en `ocup_form_def` con qué definición viene cada fila (previa | ciet21). Las dos NO son
+# comparables: toda cifra que compare dos períodos exige que la definición coincida, y si no
+# coincide se publica `no_derivable` con la razón, nunca una variación fabricada.
+DEF_PREVIA, DEF_CIET21 = "previa", "ciet21"
+NO_DERIVABLE_QUIEBRE_FORMALIDAD = (
+    "Los dos períodos miden la formalidad con definiciones distintas: el INE adoptó en SON "
+    "2026 las directrices de la CIET 21 (variable ocup_form_ciso) y retiró la variable "
+    "anterior. La diferencia entre ambos mezcla cambio de definición con cambio real y no es "
+    "derivable de los microdatos que usa esta capa. El INE republicó las bases desde JAS 2017 "
+    "con la definición nueva: al incorporarlas, esta comparación vuelve a existir.")
+
+
+def _leer_micro(path, columns):
+    """Lee un Parquet de microdatos tolerando los construidos antes del quiebre.
+
+    Un Parquet anterior al cambio no trae `ocup_form_def`: por construcción todo lo que
+    mide formalidad en él usa la definición previa.
+    """
+    disponibles = set(pq.read_schema(path).names)
+    df = pd.read_parquet(path, columns=[c for c in columns if c in disponibles])
+    if "ocup_form_def" in columns and "ocup_form_def" not in df.columns:
+        df["ocup_form_def"] = pd.Series(pd.NA, index=df.index, dtype="string")
+        df.loc[df["ocup_form"].isin([1, 2]), "ocup_form_def"] = DEF_PREVIA
+    return df
+
+
+def definiciones_formalidad():
+    """{(año, mes_central): definición} leyendo la marca de los doce Parquet de microdatos."""
+    out = {}
+    for _, (_, _, nombre) in MESES_CENTRALES.items():
+        path = MICRO_DIR / f"{nombre}.parquet"
+        if not path.exists():
+            continue
+        d = _leer_micro(path, ["ano_trimestre", "mes_central", "ocup_form", "ocup_form_def"])
+        d = d[d["ocup_form_def"].notna()]
+        for (ano, mc), g in d.groupby(["ano_trimestre", "mes_central"]):
+            defs = sorted(g["ocup_form_def"].unique())
+            # Un período con dos definiciones a la vez sería un crudo mal armado.
+            assert len(defs) == 1, f"formalidad con dos definiciones en {ano}-{mc}: {defs}"
+            out[(int(ano), int(mc))] = defs[0]
+    return out
+
+
+def build_nacional(maestra: pd.DataFrame, defs_formalidad: dict | None = None):
+    defs_formalidad = defs_formalidad or {}
     m = maestra.sort_values(["ano_trimestre", "mes_central"]).copy()
     m["ano"] = m["ano_trimestre"].astype(int)
     m["mes_central"] = m["mes_central"].astype(int)
@@ -450,6 +498,9 @@ def build_nacional(maestra: pd.DataFrame):
                 "o_formal": _round(r["o_formal"]) if "o_formal" in m.columns else None,
                 "o_informal": _round(r["o_informal"]) if "o_informal" in m.columns else None,
                 "toi": _round(r["toi"], 2) if "toi" in m.columns else None,
+                # previa | ciet21 | None (antes de JAS 2017). Dos períodos con definición
+                # distinta NO son comparables: ver `quiebre` en snapshot.json → formalidad.
+                "definicion": defs_formalidad.get((int(r["ano"]), int(r["mes_central"]))),
             },
             "sexo_ocupados": {
                 "hombres": _round(r["o_hombres"]) if "o_hombres" in m.columns else None,
@@ -669,13 +720,23 @@ def build_snapshot(serie_nac, cortes, release, generado, casos_rama=None):
     # Formalidad del empleo (partición de ocupados; serie robusta desde 2017).
     inf_ult = ult["informalidad"]
     inf_prev = prev["informalidad"] if prev else None
+    # La variación interanual solo existe si los dos períodos usan la misma definición.
+    comparable = bool(inf_prev) and inf_prev.get("definicion") == inf_ult.get("definicion")
+    base_inf = inf_prev if comparable else None
     formalidad = {
-        "o_formal": _comp_entry(inf_ult.get("o_formal"), inf_prev.get("o_formal") if inf_prev else None),
-        "o_informal": _comp_entry(inf_ult.get("o_informal"), inf_prev.get("o_informal") if inf_prev else None),
+        "definicion": inf_ult.get("definicion"),
+        "o_formal": _comp_entry(inf_ult.get("o_formal"), base_inf.get("o_formal") if base_inf else None),
+        "o_informal": _comp_entry(inf_ult.get("o_informal"), base_inf.get("o_informal") if base_inf else None),
         "tasa_ocupacion_informal": {"toi": inf_ult.get("toi")},
     }
-    if inf_prev and inf_prev.get("toi") is not None and inf_ult.get("toi") is not None:
-        formalidad["tasa_ocupacion_informal"]["delta_pp"] = _round(inf_ult["toi"] - inf_prev["toi"], 2)
+    if base_inf and base_inf.get("toi") is not None and inf_ult.get("toi") is not None:
+        formalidad["tasa_ocupacion_informal"]["delta_pp"] = _round(inf_ult["toi"] - base_inf["toi"], 2)
+    if inf_prev and not comparable:
+        formalidad["quiebre"] = {
+            "definicion_actual": inf_ult.get("definicion"),
+            "definicion_hace_un_ano": inf_prev.get("definicion"),
+            "variacion_interanual": {"no_derivable": NO_DERIVABLE_QUIEBRE_FORMALIDAD},
+        }
 
     # Composición de la desocupación: cesantía vs. primera búsqueda. Partición exacta
     # de `do`, así que el residuo de `_cobertura` debe ser 0.
@@ -1425,6 +1486,12 @@ def _sigue_ocupado(par):
             _round(100 * cambio.sum() / base, 2) if base else None)
     if "ocup_form0" in oo.columns:
         val = oo[oo.ocup_form0.isin([1, 2]) & oo.ocup_form1.isin([1, 2])]
+        if "ocup_form_def0" in val.columns and len(val):
+            # Formal → informal entre dos definiciones distintas no es una transición.
+            misma = val[val.ocup_form_def0 == val.ocup_form_def1]
+            if not len(misma):
+                out["formalidad"] = {"no_derivable": NO_DERIVABLE_QUIEBRE_FORMALIDAD}
+            val = misma
         if len(val):
             out["formalidad"] = {
                 "n": len(val),
@@ -1782,7 +1849,7 @@ def build_flujos_3m(base_micro, dest_micro, mes_central: int):
 
 LAGS_TRAYECTORIA = (12, 9, 6, 3, 0)  # orden CRONOLÓGICO: p0 el más antiguo, p4 el release
 ESTADO_LETRA = {1: "O", 2: "D", 3: "F"}
-VARS_TRAYECTORIA = ("activ", "ocup_form", "categoria_ocupacion")
+VARS_TRAYECTORIA = ("activ", "ocup_form", "ocup_form_def", "categoria_ocupacion")
 TOP_SECUENCIAS = 12
 
 
@@ -1813,6 +1880,13 @@ def _retencion_formalidad(sub):
     n = len(LAGS_TRAYECTORIA)
     cols = [f"ocup_form_p{k}" for k in range(n)]
     val = sub[sub[cols].isin([1, 2]).all(axis=1)]
+    cols_def = [f"ocup_form_def_p{k}" for k in range(n)]
+    if len(val) and all(c in val.columns for c in cols_def):
+        # La retención solo se lee si los cinco puntos usan la misma definición.
+        misma = val[val[cols_def].nunique(axis=1) == 1]
+        if not len(misma):
+            return {"no_derivable": NO_DERIVABLE_QUIEBRE_FORMALIDAD}
+        val = misma
     if not len(val):
         # Un null sin explicación en la evidencia se lee como un hueco de la capa. La razón
         # casi siempre es la fuente: `ocup_form` no existe en los microdatos de la ENE antes
@@ -2451,17 +2525,17 @@ def main():
     generado = datetime.date.today().isoformat()
 
     maestra = pd.read_parquet(MAESTRA)
-    serie_nac = build_nacional(maestra)
+    serie_nac = build_nacional(maestra, definiciones_formalidad())
     ult = serie_nac[-1]
     mc = ult["mes_central"]
     release = f"{ult['ano']}-{mc:02d}-{MESES_CENTRALES[mc][0].lower()}"
 
     micro_path = MICRO_DIR / f"{MESES_CENTRALES[mc][2]}.parquet"
-    micro = pd.read_parquet(
+    micro = _leer_micro(
         micro_path,
-        columns=["ano_trimestre", "ano_encuesta", "mes_encuesta", "edad", "sexo", "region",
+        ["ano_trimestre", "ano_encuesta", "mes_encuesta", "edad", "sexo", "region",
                  "nacionalidad", "activ", "fact_cal", "idrph", "categoria_ocupacion",
-                 "ocup_form", "estrato", "conglomerado", "b14_rev4cl_caenes"],
+                 "ocup_form", "ocup_form_def", "estrato", "conglomerado", "b14_rev4cl_caenes"],
     )
     cortes, anos_cortes = build_cortes(micro)
 
@@ -2477,10 +2551,10 @@ def main():
     # dando la vuelta al año cuando hace falta (mes central 1 → 10 del año anterior).
     mc_base = ((mc - 3 - 1) % 12) + 1
     base_path = MICRO_DIR / f"{MESES_CENTRALES[mc_base][2]}.parquet"
-    base_micro = pd.read_parquet(
+    base_micro = _leer_micro(
         base_path,
-        columns=["ano_trimestre", "ano_encuesta", "mes_encuesta", "edad", "activ", "fact_cal",
-                 "idrph", "categoria_ocupacion", "ocup_form", "estrato", "conglomerado"],
+        ["ano_trimestre", "ano_encuesta", "mes_encuesta", "edad", "activ", "fact_cal",
+                 "idrph", "categoria_ocupacion", "ocup_form", "ocup_form_def", "estrato", "conglomerado"],
     )
     flujos_3m = build_flujos_3m(base_micro, micro, mc)
 
@@ -2490,9 +2564,9 @@ def main():
     # Esos cuatro trimestres cubren los doce meses de entrevista sin solaparse —están
     # separados por tres meses—, así que cada entrevista entra una sola vez.
     COLS_PANEL = ["ano_trimestre", "ano_encuesta", "mes_encuesta", "edad", "activ", "fact_cal",
-                  "idrph", "categoria_ocupacion", "ocup_form"]
-    extra = [pd.read_parquet(MICRO_DIR / f"{MESES_CENTRALES[((mc - k - 1) % 12) + 1][2]}.parquet",
-                             columns=COLS_PANEL)
+                  "idrph", "categoria_ocupacion", "ocup_form", "ocup_form_def"]
+    extra = [_leer_micro(MICRO_DIR / f"{MESES_CENTRALES[((mc - k - 1) % 12) + 1][2]}.parquet",
+                         COLS_PANEL)
              for k in (6, 9)]
     panel_micro = pd.concat([micro[COLS_PANEL], base_micro[COLS_PANEL], *extra],
                             ignore_index=True)
